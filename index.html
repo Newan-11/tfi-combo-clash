@@ -1877,6 +1877,112 @@
     }
   };
 </script>
+<!-- Floating Online Room Bar -->
+<div id="tfi-room-bar" style="
+  position: fixed; bottom: 12px; right: 12px; z-index: 9999;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: rgba(14, 14, 18, 0.92); backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 12px;
+  padding: 8px 10px; font-family: system-ui, sans-serif; color: #f5f5f5;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 13px;">
+  <button id="tfi-create-room-btn" style="
+    background: #d4af37; color: #111; border: none; border-radius: 8px;
+    padding: 6px 10px; font-weight: 700; cursor: pointer;">
+    Create Room
+  </button>
+  <input id="tfi-room-code-input" placeholder="CODE" maxlength="6" style="
+    width: 68px; text-transform: uppercase; background: #1c1c24;
+    border: 1px solid #3a3a4a; border-radius: 8px; color: #fff;
+    padding: 6px 8px; font-weight: 600; text-align: center;" />
+  <button id="tfi-join-room-btn" style="
+    background: #2b2b38; color: #fff; border: 1px solid #4a4a5e;
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;">
+    Join
+  </button>
+  <button id="tfi-copy-link-btn" style="
+    display: none; background: #1e3a2f; color: #7ef2b6;
+    border: 1px solid #2e6b52; border-radius: 8px; padding: 6px 10px;
+    cursor: pointer;">
+    Copy Link
+  </button>
+  <span id="tfi-room-status" style="color: #aaa; font-size: 12px;"></span>
+</div>
+
+<script>
+  (function () {
+    const createBtn = document.getElementById("tfi-create-room-btn");
+    const joinBtn = document.getElementById("tfi-join-room-btn");
+    const copyBtn = document.getElementById("tfi-copy-link-btn");
+    const codeInput = document.getElementById("tfi-room-code-input");
+    const statusEl = document.getElementById("tfi-room-status");
+
+    function makeCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    }
+
+    function setActiveRoom(code) {
+      codeInput.value = code;
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", code);
+      window.history.replaceState({}, "", url.toString());
+      copyBtn.style.display = "inline-block";
+      statusEl.textContent = "Room: " + code;
+
+      if (window.tfiCloud && window.tfiCloud.enabled) {
+        window.tfiCloud.subscribeRoom(code, (data) => {
+          statusEl.textContent = "Synced (" + code + ")";
+          if (typeof window.applyRemoteSnapshot === "function") {
+            window.applyRemoteSnapshot(data);
+          }
+        });
+      }
+    }
+
+    createBtn.addEventListener("click", async () => {
+      const code = makeCode();
+      setActiveRoom(code);
+      if (window.tfiCloud && window.tfiCloud.enabled) {
+        await window.tfiCloud.saveRoom(code, {
+          rev: 0,
+          createdAt: Date.now(),
+          status: "lobby"
+        });
+        statusEl.textContent = "Created: " + code;
+      } else {
+        statusEl.textContent = "Cloud not loaded";
+      }
+    });
+
+    joinBtn.addEventListener("click", async () => {
+      const code = (codeInput.value || "").trim().toUpperCase();
+      if (!code) return;
+      setActiveRoom(code);
+      if (window.tfiCloud && window.tfiCloud.enabled) {
+        const room = await window.tfiCloud.loadRoom(code);
+        statusEl.textContent = room ? "Joined: " + code : "No room found";
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        statusEl.textContent = "Link copied!";
+      } catch {
+        prompt("Copy this invite link:", url);
+      }
+    });
+
+    // Auto-fill if someone opened a ?room=CODE link
+    const params = new URLSearchParams(window.location.search);
+    const roomParam = params.get("room");
+    if (roomParam) {
+      codeInput.value = roomParam.toUpperCase();
+      setActiveRoom(roomParam.toUpperCase());
+    }
+  })();
+</script>
 
 </body>
 </html>
