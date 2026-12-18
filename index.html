@@ -43,9 +43,8 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Glassmorphic Surfaces */
     .glass-panel {
-      background: rgba(18, 18, 22, 0.72);
+      background: rgba(18, 18, 22, 0.76);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -65,7 +64,6 @@
       z-index: 20;
     }
 
-    /* Film-strip perforation side accents */
     .film-strip-left,
     .film-strip-right {
       position: absolute;
@@ -86,7 +84,6 @@
     .film-strip-left { left: 4px; }
     .film-strip-right { right: 4px; }
 
-    /* Portrait frame covering ~65% of the card */
     .portrait-frame {
       position: relative;
       width: 100%;
@@ -112,58 +109,28 @@
       transform: scale(1.06);
     }
 
-    /* Inspect / Zoom button */
     .inspect-btn {
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
-      background: rgba(5, 5, 7, 0.82);
+      background: rgba(5, 5, 7, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.5);
       color: #fbbf24;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      opacity: 0.88;
-      transition: transform 0.15s ease, background 0.15s ease;
       z-index: 5;
     }
-    .inspect-btn:hover {
-      transform: scale(1.15);
-      background: rgba(212, 175, 55, 0.95);
-      color: #050507;
-      opacity: 1;
-    }
 
-    /* Category neon accents */
-    .cat-Actor {
-      --cat-color: #f59e0b;
-      --cat-glow: rgba(245, 158, 11, 0.38);
-      --cat-bg: rgba(245, 158, 11, 0.15);
-    }
-    .cat-Actress {
-      --cat-color: #ec4899;
-      --cat-glow: rgba(236, 72, 153, 0.38);
-      --cat-bg: rgba(236, 72, 153, 0.15);
-    }
-    .cat-Director {
-      --cat-color: #3b82f6;
-      --cat-glow: rgba(59, 130, 246, 0.38);
-      --cat-bg: rgba(59, 130, 246, 0.15);
-    }
-    .cat-Music {
-      --cat-color: #10b981;
-      --cat-glow: rgba(16, 185, 129, 0.38);
-      --cat-bg: rgba(16, 185, 129, 0.15);
-    }
-    .cat-Comedian {
-      --cat-color: #a855f7;
-      --cat-glow: rgba(168, 85, 247, 0.38);
-      --cat-bg: rgba(168, 85, 247, 0.15);
-    }
+    .cat-Actor { --cat-color: #f59e0b; --cat-glow: rgba(245, 158, 11, 0.38); --cat-bg: rgba(245, 158, 11, 0.15); }
+    .cat-Actress { --cat-color: #ec4899; --cat-glow: rgba(236, 72, 153, 0.38); --cat-bg: rgba(236, 72, 153, 0.15); }
+    .cat-Director { --cat-color: #3b82f6; --cat-glow: rgba(59, 130, 246, 0.38); --cat-bg: rgba(59, 130, 246, 0.15); }
+    .cat-Music { --cat-color: #10b981; --cat-glow: rgba(16, 185, 129, 0.38); --cat-bg: rgba(16, 185, 129, 0.15); }
+    .cat-Comedian { --cat-color: #a855f7; --cat-glow: rgba(168, 85, 247, 0.38); --cat-bg: rgba(168, 85, 247, 0.15); }
 
     .tfi-card[class*="cat-"] {
       border-color: color-mix(in srgb, var(--cat-color) 42%, rgba(255,255,255,0.12));
@@ -181,147 +148,170 @@
       border: 1px solid color-mix(in srgb, var(--cat-color) 42%, transparent);
     }
 
-    /* Hint Pulse for Valid Match Cards (only shown when Hints: ON) */
     @keyframes validPulse {
-      0%, 100% {
-        box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85), 0 0 0 0 rgba(212, 175, 55, 0.65), 0 0 18px -2px var(--cat-glow);
-      }
-      50% {
-        box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.92), 0 0 0 5px rgba(212, 175, 55, 0.16), 0 0 28px 2px rgba(212, 175, 55, 0.55);
-      }
+      0%, 100% { box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85), 0 0 0 0 rgba(212, 175, 55, 0.65); }
+      50% { box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.92), 0 0 0 5px rgba(212, 175, 55, 0.16); }
     }
     .hint-match {
       animation: validPulse 1.8s infinite ease-in-out;
       border-color: var(--gold) !important;
     }
 
-    /* Shake Animation */
     @keyframes shakeError {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-1.5deg); }
-      40% { transform: translateX(8px) rotate(1.5deg); }
-      60% { transform: translateX(-6px) rotate(-1deg); }
-      80% { transform: translateX(6px) rotate(1deg); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
     }
     .shake {
-      animation: shakeError 0.42s cubic-bezier(.36,.07,.19,.97) both;
+      animation: shakeError 0.4s ease both;
       border-color: #ef4444 !important;
     }
 
-    /* Gold Flash on Valid Match */
     @keyframes goldFlash {
-      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.9); }
-      50% { transform: scale(1.06); box-shadow: 0 0 55px 14px rgba(212, 175, 55, 0.65); }
-      100% { transform: scale(1); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.85), 0 0 26px -4px var(--cat-glow); }
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.06); box-shadow: 0 0 40px 10px rgba(212, 175, 55, 0.55); }
+      100% { transform: scale(1); }
     }
     .flash-match {
       animation: goldFlash 0.6s ease-out;
     }
 
-    /* Skip Button Pulse when timer expires */
     @keyframes skipAlert {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); transform: scale(1); }
-      50% { box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.45); transform: scale(1.04); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { box-shadow: 0 0 22px 6px rgba(239, 68, 68, 0.4); }
     }
     .skip-ready {
       animation: skipAlert 1.2s infinite ease-in-out;
     }
 
-    /* Card Back Design */
     .card-back {
       background:
         repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.07) 0, rgba(212, 175, 55, 0.07) 6px, transparent 6px, transparent 14px),
         linear-gradient(145deg, #18181c 0%, #070709 100%);
       border: 1.5px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.88), inset 0 0 18px rgba(212, 175, 55, 0.08);
     }
 
-    /* Custom Scrollbar */
     .custom-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 999px; }
-    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
   </style>
 </head>
 <body class="flex flex-col min-h-screen justify-between">
 
   <!-- ========================================================= -->
-  <!-- 1. SETUP LOBBY SCREEN (2–8 PLAYERS)                       -->
+  <!-- 1. ROOM LOBBY / NAME MODAL (ONLINE MULTIPLAYER)           -->
   <!-- ========================================================= -->
   <div id="lobbyScreen" class="fixed inset-0 z-50 bg-[#050507]/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-8 border border-amber-400/25 shadow-2xl my-auto">
-      <!-- Lobby Header -->
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/45 flex items-center justify-center shadow-lg mb-3">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-7 border border-amber-400/30 shadow-2xl my-auto">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/45 flex items-center justify-center mb-2.5">
           <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="16" rx="2"/>
             <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/>
           </svg>
         </div>
-        <h1 class="font-display font-bold text-2xl sm:text-4xl tracking-tight text-white">
+        <h1 class="font-display font-bold text-2xl sm:text-3xl text-white">
           TFI <span class="text-amber-400">Combo Clash</span>
         </h1>
-        <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-md">
-          2–8 Player Telugu Cinema Trading Card Game • Real Cast Portraits • AI Movie Judge • 30s Turn Timer
-        </p>
+        <p class="text-xs text-zinc-400 mt-1">Real-time 2–8 Player Rooms • Host controls &amp; options • Live synced moves</p>
       </div>
 
-      <!-- Player Count Selector (2–8) -->
-      <div class="mb-5">
-        <div class="flex items-center justify-between mb-2">
-          <label class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Number of Players</label>
-          <span id="lobbyDealInfo" class="text-[11px] text-amber-300/90 font-medium">5 cards each • 46-card balanced deck</span>
-        </div>
-        <div id="playerCountBtns" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-          <!-- Buttons 2..8 injected by JS -->
-        </div>
+      <!-- Player Name -->
+      <div class="mb-4">
+        <label for="lobbyNameInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Your Name</label>
+        <input id="lobbyNameInput" type="text" maxlength="18" placeholder="Enter your name"
+          class="w-full px-4 py-3 rounded-2xl bg-zinc-900/90 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white" />
       </div>
 
-      <!-- Player Names & Human/CPU Toggles -->
-      <div class="mb-5">
-        <div class="flex items-center justify-between mb-2">
-          <label class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Players Roster</label>
-          <button id="mixCpuBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-amber-300 transition">
-            Fill Others with CPU
+      <!-- Create or Join Room -->
+      <div id="lobbyEntryActions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        <button id="lobbyCreateRoomBtn" type="button"
+          class="min-h-[48px] rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-zinc-950 font-display font-bold text-sm hover:brightness-110 transition">
+          Create Room (Host)
+        </button>
+        <div class="flex gap-2">
+          <input id="lobbyCodeInput" type="text" maxlength="6" placeholder="CODE"
+            class="w-28 uppercase text-center font-display font-bold tracking-widest rounded-2xl bg-zinc-900 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white px-2" />
+          <button id="lobbyJoinRoomBtn" type="button"
+            class="flex-1 min-h-[48px] rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-amber-400/35 text-amber-300 font-bold text-sm transition">
+            Join
           </button>
         </div>
-        <div id="lobbyPlayersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto custom-scroll pr-1">
-          <!-- Injected by JS -->
+      </div>
+
+      <!-- Active Room Card -->
+      <div id="lobbyRoomPanel" class="hidden rounded-2xl bg-zinc-950/80 border border-amber-400/30 p-4 mb-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-zinc-400">Room Code</div>
+            <div id="lobbyRoomCodeDisplay" class="font-display font-bold text-xl text-amber-400 tracking-widest">------</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="lobbyCopyLinkBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition">
+              Copy Invite Link
+            </button>
+            <button id="lobbyLeaveRoomBtn" type="button"
+              class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-zinc-300 font-semibold text-xs transition">
+              Leave
+            </button>
+          </div>
+        </div>
+
+        <!-- Synced Players -->
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+            Joined Players (<span id="lobbyPlayerCount">0</span>/8)
+          </div>
+          <div id="lobbySyncedPlayers" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Host-Only Options -->
+        <div id="lobbyHostOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-white/10">
+          <label class="flex flex-col gap-1 text-xs text-zinc-300">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400">Cards / Player</span>
+            <select id="optHandSize" class="bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-2 text-white font-semibold">
+              <option value="4">4 cards</option>
+              <option value="5">5 cards</option>
+              <option value="6" selected>6 cards</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs text-zinc-300">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400">Turn Timer</span>
+            <select id="optTimerSec" class="bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-2 text-white font-semibold">
+              <option value="30">30s</option>
+              <option value="45" selected>45s</option>
+              <option value="60">60s</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-xs text-zinc-300">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400">Rules</span>
+            <div class="flex gap-1.5">
+              <button id="optHintsBtn" type="button" class="flex-1 py-2 rounded-xl text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">Hints ON</button>
+              <button id="optPenaltyBtn" type="button" class="flex-1 py-2 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Pen ON</button>
+            </div>
+          </label>
+        </div>
+
+        <button id="startGameBtn" type="button"
+          class="hidden w-full min-h-[54px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-extrabold text-base tracking-wide transition shadow-lg shadow-emerald-500/20">
+          START GAME FOR ALL PLAYERS
+        </button>
+        <div id="lobbyWaitingNote" class="hidden text-center text-xs text-amber-300/90 py-1">
+          Waiting for the Host to start the match...
         </div>
       </div>
 
-      <!-- Game Options -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-        <button id="lobbyHintsToggle" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900/80 border border-amber-400/30 hover:border-amber-400/60 transition">
-          <div class="text-left">
-            <div class="text-xs font-semibold text-white">Match Hints</div>
-            <div class="text-[10px] text-zinc-400">Highlight valid cards & show movie hint</div>
-          </div>
-          <span id="lobbyHintsPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">ON</span>
-        </button>
-
-        <button id="lobbyPenaltyToggle" type="button" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-white/25 transition">
-          <div class="text-left">
-            <div class="text-xs font-semibold text-white">Skip Penalty</div>
-            <div class="text-[10px] text-zinc-400">Draw 1 card when skipped after 30s</div>
-          </div>
-          <span id="lobbyPenaltyPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ON</span>
-        </button>
-      </div>
-
-      <!-- Start Button -->
-      <button id="startGameBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:brightness-110 text-zinc-950 font-display font-bold text-base tracking-wide transition shadow-xl shadow-amber-500/20">
-        Start Game & Shuffle Deck
-      </button>
+      <div id="lobbyStatusText" class="text-center text-xs text-zinc-400">Connecting to Firestore...</div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- 2. TOP BAR & 2–8 PLAYERS SCOREBOARD                       -->
+  <!-- 2. TOP BAR & PLAYERS SCOREBOARD                           -->
   <!-- ========================================================= -->
   <header class="w-full glass-panel border-b border-white/10 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand -->
       <div class="flex items-center gap-2">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-400/40 flex items-center justify-center">
           <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -330,14 +320,17 @@
           </svg>
         </div>
         <div>
-          <h1 class="font-display font-bold text-sm sm:text-base tracking-tight text-white leading-none">
+          <h1 class="font-display font-bold text-sm sm:text-base text-white leading-none">
             TFI <span class="text-amber-400">Combo Clash</span>
           </h1>
-          <p class="text-[10px] text-zinc-400">Deck: <span id="deckCountTop" class="text-white font-bold">0</span> • Discard: <span id="discardCountTop" class="text-zinc-300 font-semibold">0</span></p>
+          <p class="text-[10px] text-zinc-400">
+            Room: <span id="headerRoomCode" class="text-amber-300 font-bold">—</span> •
+            Deck: <span id="deckCountTop" class="text-white font-bold">0</span> •
+            Discard: <span id="discardCountTop" class="text-zinc-300 font-semibold">0</span>
+          </p>
         </div>
       </div>
 
-      <!-- Timer + Skip Player Action -->
       <div class="flex items-center gap-2 flex-wrap justify-center">
         <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-white/10">
           <span class="text-[11px] font-medium text-zinc-400">Timer</span>
@@ -353,28 +346,27 @@
         </button>
       </div>
 
-      <!-- Utility Controls -->
       <div class="flex items-center gap-1.5">
-        <button id="soundToggleBtn" title="Toggle Sound" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/80 hover:bg-zinc-700/80 border border-white/10 text-zinc-200 transition">
+        <button id="headerCopyBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+          Copy Link
+        </button>
+        <button id="soundToggleBtn" type="button" title="Toggle Sound" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/80 border border-white/10 text-zinc-200">
           🔊
         </button>
-        <button id="hintToggleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 transition">
+        <button id="hintToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-400/15 border border-amber-400/40 text-amber-300">
           Hints: ON
         </button>
-        <button id="rulesBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/80 hover:bg-zinc-700/80 border border-white/10 text-zinc-200 transition">
+        <button id="rulesBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-800/80 border border-white/10 text-zinc-200">
           Rules
         </button>
-        <button id="openLobbyBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-amber-400/30 text-amber-300 transition">
-          Lobby
+        <button id="openLobbyBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-amber-400/30 text-amber-300">
+          Room
         </button>
       </div>
     </div>
 
-    <!-- Compact Horizontal 2–8 Players Bar -->
     <div class="border-t border-white/5 bg-black/30">
-      <div id="playersBar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto custom-scroll">
-        <!-- Populated by JS -->
-      </div>
+      <div id="playersBar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto custom-scroll"></div>
     </div>
   </header>
 
@@ -382,21 +374,16 @@
   <!-- 3. MAIN GAME ARENA                                        -->
   <!-- ========================================================= -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col justify-between gap-3">
-
-    <!-- CENTER ARENA -->
     <section class="flex-1 flex flex-col items-center justify-center gap-3 my-1">
-      <!-- AI Verdict / Status Toast -->
       <div id="comboToast" class="w-full max-w-2xl min-h-[52px] glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-center text-center border border-amber-400/20 shadow-xl transition-all duration-300">
         <p id="comboToastText" class="text-xs sm:text-sm text-zinc-200 font-medium">
-          Select a card from your hand and <span class="text-amber-400 font-semibold">type the connecting TFI movie</span> for the AI Judge!
+          Create or join a room to start playing with your friends.
         </p>
       </div>
 
-      <!-- Deck + Table Card -->
       <div class="flex items-center justify-center gap-5 sm:gap-12 w-full">
-        <!-- Draw Deck Pile -->
         <div class="flex flex-col items-center gap-2">
-          <button id="drawDeckBtn" class="relative group focus:outline-none" title="Draw a card from the deck & pass turn">
+          <button id="drawDeckBtn" type="button" class="relative group focus:outline-none" title="Draw a card from the deck & pass turn">
             <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-2xl card-back opacity-45"></div>
             <div class="absolute inset-0 translate-x-0.5 translate-y-0.5 rounded-2xl card-back opacity-80"></div>
             <div class="relative w-28 h-40 sm:w-36 sm:h-52 rounded-2xl card-back flex flex-col items-center justify-center p-3 group-hover:-translate-y-1 transition-transform">
@@ -409,10 +396,9 @@
               <span id="deckCountPile" class="text-[11px] text-zinc-400 mt-1">0 left</span>
             </div>
           </button>
-          <span class="text-[11px] text-zinc-400">Can't match? Draw & Pass</span>
+          <span class="text-[11px] text-zinc-400">Can't match? Draw &amp; Pass</span>
         </div>
 
-        <!-- Connector Indicator -->
         <div class="hidden sm:flex flex-col items-center justify-center gap-1 text-zinc-500">
           <svg class="w-6 h-6 text-amber-400/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M5 12h14M13 5l7 7-7 7"/>
@@ -420,26 +406,19 @@
           <span class="text-[10px] uppercase tracking-widest font-semibold text-zinc-500">Table Card</span>
         </div>
 
-        <!-- Table (Active Center) Card -->
         <div class="flex flex-col items-center gap-2">
-          <div id="centerCardSlot" class="w-32 h-44 sm:w-44 sm:h-60">
-            <!-- Populated by JS -->
-          </div>
+          <div id="centerCardSlot" class="w-32 h-44 sm:w-44 sm:h-60"></div>
           <span id="centerLabel" class="text-[11px] text-amber-300/90 font-medium">Match with this card</span>
         </div>
       </div>
 
-      <!-- Recent Verified Combos -->
-      <div id="comboHistory" class="flex flex-wrap items-center justify-center gap-1.5 max-w-3xl px-2">
-        <!-- Populated by JS -->
-      </div>
+      <div id="comboHistory" class="flex flex-wrap items-center justify-center gap-1.5 max-w-3xl px-2"></div>
     </section>
 
-    <!-- ACTIVE PLAYER HAND AREA -->
     <section class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5 border border-white/10">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <h2 id="playerLabel" class="text-sm font-semibold text-white">Player 1's Hand</h2>
+          <h2 id="playerLabel" class="text-sm font-semibold text-white">Your Hand</h2>
           <span id="playerCount" class="text-xs px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-semibold">0</span>
           <span id="validCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hidden">0 matches</span>
         </div>
@@ -448,39 +427,15 @@
           <button id="drawPassBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-400/30 transition">
             + Draw Card (Pass)
           </button>
-          <div class="hidden md:flex text-[11px] text-zinc-400 items-center gap-2 ml-1">
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Actor</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-500"></span>Actress</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span>Dir</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Music</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Comedian</span>
-          </div>
         </div>
       </div>
 
-      <!-- Cards Scrollable Strip -->
-      <div id="playerHand" class="custom-scroll flex items-center gap-3 overflow-x-auto pb-2 pt-3 px-1 min-h-[215px] sm:min-h-[238px]">
-        <!-- Populated by JS -->
-      </div>
+      <div id="playerHand" class="custom-scroll flex items-center gap-3 overflow-x-auto pb-2 pt-3 px-1 min-h-[215px] sm:min-h-[238px]"></div>
     </section>
   </main>
 
   <!-- ========================================================= -->
-  <!-- 4. PASS & PLAY TURN TRANSITION BANNER                     -->
-  <!-- ========================================================= -->
-  <div id="turnBannerModal" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-3xl max-w-sm w-full p-7 border border-amber-400/40 text-center shadow-2xl">
-      <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-1">Next Turn</div>
-      <h2 id="turnBannerName" class="font-display font-bold text-3xl text-white mb-2">Player 2</h2>
-      <p id="turnBannerSub" class="text-xs text-zinc-400 mb-6">Pass the device so only they can see their hand.</p>
-      <button id="readyTurnBtn" type="button" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-display font-bold text-sm tracking-wide transition shadow-lg">
-        I'm Ready — Show My Hand
-      </button>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 5. MOVIE VERIFICATION MODAL (AI JUDGE)                    -->
+  <!-- 4. MOVIE VERIFICATION MODAL (AI JUDGE)                    -->
   <!-- ========================================================= -->
   <div id="verifyModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-amber-400/40 shadow-2xl relative my-auto">
@@ -493,34 +448,24 @@
         <h3 class="font-display font-bold text-lg sm:text-xl text-white">Name the Connecting TFI Film</h3>
       </div>
 
-      <!-- Side-by-side Cards -->
       <div class="flex items-center justify-center gap-3 sm:gap-6 mb-4">
         <div id="verifyTableCardSlot" class="flex flex-col items-center gap-1"></div>
-        <div class="flex flex-col items-center justify-center">
-          <div class="w-8 h-8 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-sm">+</div>
-        </div>
+        <div class="w-8 h-8 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-sm">+</div>
         <div id="verifySelectedCardSlot" class="flex flex-col items-center gap-1"></div>
       </div>
 
-      <!-- Input Form -->
       <form id="verifyForm" class="space-y-3">
-        <div>
-          <label for="movieInput" class="sr-only">Movie Name</label>
-          <input
-            id="movieInput"
-            type="text"
-            autocomplete="off"
-            placeholder="e.g. Magadheera, Baahubali, RRR, Athadu..."
-            class="w-full px-4 py-3 rounded-2xl bg-zinc-900/90 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-zinc-500 transition"
-          />
-        </div>
-
-        <!-- AI Verdict Feedback Box -->
+        <input id="movieInput" type="text" autocomplete="off"
+          placeholder="e.g. Magadheera, Baahubali, RRR, Athadu..."
+          class="w-full px-4 py-3 rounded-2xl bg-zinc-900/90 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-zinc-500" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition">
+          Verify Match
+        </button>
         <div id="aiVerdictBox" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
         <div id="challengeOverrideRow" class="hidden items-center justify-between gap-2 rounded-xl px-3 py-2 bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200">
           <span>Know it's a real TFI combo?</span>
           <button id="challengeOverrideBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 transition">
-            Host / Challenge Accept
+            Challenge Accept
           </button>
         </div>
       </form>
@@ -528,83 +473,152 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 6. CARD INSPECT / ZOOM MODAL                              -->
+  <!-- 5. CARD INSPECT / RULES / WINNER MODALS                   -->
   <!-- ========================================================= -->
   <div id="inspectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-sm w-full p-5 border border-amber-400/40 shadow-2xl relative">
-      <button id="closeInspectBtn" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-lg">&times;</button>
+      <button id="closeInspectBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-zinc-800/90 text-zinc-200 flex items-center justify-center text-lg">&times;</button>
       <div id="inspectContent" class="flex flex-col items-center text-center"></div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 7. RULES MODAL                                            -->
-  <!-- ========================================================= -->
   <div id="rulesModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="glass-panel rounded-2xl max-w-lg w-full p-6 border border-amber-400/30 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-display font-bold text-xl text-white">How to Play <span class="text-amber-400">TFI Combo Clash</span></h3>
-        <button id="closeRulesBtn" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">&times;</button>
+        <button id="closeRulesBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">&times;</button>
       </div>
       <ul class="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
-        <li class="flex gap-2.5"><span class="text-amber-400 font-bold">1.</span><span>Play with <strong>2 to 8 players</strong> (Human Pass &amp; Play or mix in CPUs). Cards are Fisher-Yates shuffled and balanced across all 5 categories.</span></li>
-        <li class="flex gap-2.5"><span class="text-amber-400 font-bold">2.</span><span>Click a card from your hand to pair it with the <strong>Table Card</strong>.</span></li>
-        <li class="flex gap-2.5"><span class="text-amber-400 font-bold">3.</span><span><strong>Enter the Movie Name:</strong> Type the Telugu film connecting those two legends. Our <strong>AI Judge</strong> verifies your answer (ignoring small typos/case!).</span></li>
-        <li class="flex gap-2.5"><span class="text-amber-400 font-bold">4.</span><span><strong>30-Second Timer:</strong> If a player takes more than 30 seconds, the <strong>⏭️ Skip Player</strong> button unlocks for opponents to skip them and give the next player a turn!</span></li>
-        <li class="flex gap-2.5"><span class="text-amber-400 font-bold">5.</span><span>No match? Click <strong>Draw Card (Pass)</strong> to draw from the deck and end your turn. First player to reach <strong>0 cards</strong> wins!</span></li>
+        <li><strong class="text-amber-400">1.</strong> Host creates a room and shares the invite link. Each player enters their name.</li>
+        <li><strong class="text-amber-400">2.</strong> Only the Host sets options and taps <strong>Start Game for All Players</strong>.</li>
+        <li><strong class="text-amber-400">3.</strong> On your turn, tap a card from your hand and name a connecting Telugu movie.</li>
+        <li><strong class="text-amber-400">4.</strong> Can't match? Tap <strong>Draw Card (Pass)</strong>. After the timer hits 0s, anyone can skip the active player.</li>
+        <li><strong class="text-amber-400">5.</strong> Every move syncs live across all connected phones. First to 0 cards wins!</li>
       </ul>
       <div class="mt-6 flex justify-end">
-        <button id="gotItRulesBtn" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition">Got it!</button>
+        <button id="gotItRulesBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-sm">Got it!</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 8. BOX OFFICE WINNER MODAL                                -->
-  <!-- ========================================================= -->
   <div id="endModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-md w-full p-7 border border-amber-400/40 text-center shadow-2xl">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl">
-        🏆
-      </div>
+      <div class="text-4xl mb-3">🏆</div>
       <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold mb-1">Box Office Winner</div>
-      <h2 id="endTitle" class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">Player 1 Wins!</h2>
+      <h2 id="endTitle" class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">Winner!</h2>
       <p id="endSubtitle" class="text-sm text-zinc-400 mb-5">Emptied their hand first!</p>
-
       <div class="grid grid-cols-3 gap-2.5 mb-6">
         <div class="rounded-xl bg-zinc-900/80 border border-white/10 p-3">
           <div id="statMovies" class="text-xl font-display font-bold text-amber-400">0</div>
-          <div class="text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">Movies Named</div>
+          <div class="text-[10px] text-zinc-400 uppercase">Movies</div>
         </div>
         <div class="rounded-xl bg-zinc-900/80 border border-white/10 p-3">
           <div id="statSkips" class="text-xl font-display font-bold text-rose-400">0</div>
-          <div class="text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">Skips</div>
+          <div class="text-[10px] text-zinc-400 uppercase">Skips</div>
         </div>
         <div class="rounded-xl bg-zinc-900/80 border border-white/10 p-3">
           <div id="statTurns" class="text-xl font-display font-bold text-emerald-400">0</div>
-          <div class="text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">Total Turns</div>
+          <div class="text-[10px] text-zinc-400 uppercase">Turns</div>
         </div>
       </div>
-
-      <div class="flex flex-col gap-2">
-        <button id="playAgainBtn" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm tracking-wide transition shadow-lg">
-          Play Again (Reshuffle)
-        </button>
-        <button id="changePlayersBtn" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-semibold text-xs transition">
-          Change Players / Lobby
-        </button>
-      </div>
+      <button id="playAgainBtn" type="button" class="hidden w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm mb-2">
+        Play Again (Host)
+      </button>
+      <button id="backToLobbyBtn" type="button" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-semibold text-xs">
+        Back to Room Lobby
+      </button>
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- 6. FIREBASE FIRESTORE SYNC BRIDGE                         -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyASyzR3A4chR7trHp6G4ORGBQIrrNSo5FU",
+      authDomain: "tfi-combo-clash.firebaseapp.com",
+      projectId: "tfi-combo-clash",
+      storageBucket: "tfi-combo-clash.firebasestorage.app",
+      messagingSenderId: "108797022830",
+      appId: "1:108797022830:web:3e6f162acd08c927c14c7f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let activeUnsub = null;
+    let lastWrittenRev = 0;
+
+    window.tfiCloud = {
+      enabled: true,
+
+      async saveRoom(roomCode, stateObj) {
+        if (!roomCode || !stateObj) return;
+        const code = String(roomCode).trim().toUpperCase();
+        const rev = (stateObj.rev || 0) + 1;
+        const payload = {
+          ...stateObj,
+          rev,
+          roomCode: code,
+          updatedAt: serverTimestamp()
+        };
+        lastWrittenRev = rev;
+        await setDoc(doc(db, "rooms", code), payload, { merge: true });
+        return payload;
+      },
+
+      async loadRoom(roomCode) {
+        const code = String(roomCode || "").trim().toUpperCase();
+        if (!code) return null;
+        const snap = await getDoc(doc(db, "rooms", code));
+        return snap.exists() ? snap.data() : null;
+      },
+
+      subscribeRoom(roomCode, onRemoteState) {
+        this.unsubscribe();
+        const code = String(roomCode || "").trim().toUpperCase();
+        if (!code) return;
+
+        activeUnsub = onSnapshot(doc(db, "rooms", code), (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (data.rev && data.rev === lastWrittenRev) return;
+          onRemoteState(data);
+        }, (err) => {
+          console.error("Firestore snapshot error:", err);
+          if (typeof window.onTfiCloudError === "function") window.onTfiCloudError(err);
+        });
+      },
+
+      unsubscribe() {
+        if (typeof activeUnsub === "function") {
+          activeUnsub();
+          activeUnsub = null;
+        }
+      }
+    };
+
+    if (typeof window.onTfiCloudReady === "function") {
+      window.onTfiCloudReady();
+    }
+  </script>
+
+  <!-- ========================================================= -->
+  <!-- 7. DECK, AI JUDGE & REAL-TIME MULTIPLAYER ENGINE          -->
+  <!-- ========================================================= -->
   <script>
-    /*************************************************************************
-     * 1. EXPANDED TFI DECK DATA (46 Legends across 5 Categories)
-     *************************************************************************/
     const CATEGORIES = ['Actor', 'Actress', 'Director', 'Music', 'Comedian'];
 
     const CARDS = [
-      // Actors (14)
       { id: 'prabhas', name: 'Prabhas', wiki: 'Prabhas', category: 'Actor', initials: 'PB', tag: 'Rebel Star' },
       { id: 'ntr', name: 'Jr. NTR', wiki: 'N._T._Rama_Rao_Jr.', category: 'Actor', initials: 'NT', tag: 'Young Tiger' },
       { id: 'ramcharan', name: 'Ram Charan', wiki: 'Ram_Charan', category: 'Actor', initials: 'RC', tag: 'Mega Power Star' },
@@ -635,7 +649,6 @@
       { id: 'saidharam', name: 'Sai Dharam Tej', wiki: 'Sai_Dharam_Tej', category: 'Actor', initials: 'DT', tag: 'Supreme Hero' },
       { id: 'nikhil', name: 'Nikhil Siddhartha', wiki: 'Nikhil_Siddhartha', category: 'Actor', initials: 'NS', tag: 'Karthikeya' },
 
-      // Actresses (19)
       { id: 'anushka', name: 'Anushka Shetty', wiki: 'Anushka_Shetty', category: 'Actress', initials: 'AS', tag: 'Sweety' },
       { id: 'samantha', name: 'Samantha', wiki: 'Samantha_Ruth_Prabhu', category: 'Actress', initials: 'SM', tag: 'Star Actress' },
       { id: 'rashmika', name: 'Rashmika Mandanna', wiki: 'Rashmika_Mandanna', category: 'Actress', initials: 'RM', tag: 'National Crush' },
@@ -653,10 +666,9 @@
       { id: 'keerthysuresh', name: 'Keerthy Suresh', wiki: 'Keerthy_Suresh', category: 'Actress', initials: 'KS', tag: 'National Award' },
       { id: 'mrunal', name: 'Mrunal Thakur', wiki: 'Mrunal_Thakur', category: 'Actress', initials: 'MT', tag: 'Sita Mahalakshmi' },
       { id: 'nayanthara', name: 'Nayanthara', wiki: 'Nayanthara', category: 'Actress', initials: 'NY', tag: 'Lady Superstar' },
-      { id: 'ileana', name: 'Ileana D\'Cruz', wiki: 'Ileana_D%27Cruz', category: 'Actress', initials: 'ID', tag: 'Pokiri Icon' },
+      { id: 'ileana', name: "Ileana D'Cruz", wiki: 'Ileana_D%27Cruz', category: 'Actress', initials: 'ID', tag: 'Pokiri Icon' },
       { id: 'anjali', name: 'Anjali', wiki: 'Anjali_(actress)', category: 'Actress', initials: 'AJ', tag: 'Seethamma' },
 
-      // Directors (17)
       { id: 'rajamouli', name: 'S. S. Rajamouli', wiki: 'S._S._Rajamouli', category: 'Director', initials: 'SR', tag: 'Jakanna' },
       { id: 'trivikram', name: 'Trivikram Srinivas', wiki: 'Trivikram_Srinivas', category: 'Director', initials: 'TS', tag: 'Guruji' },
       { id: 'sukumar', name: 'Sukumar', wiki: 'Sukumar', category: 'Director', initials: 'SK', tag: 'Genius Dir' },
@@ -675,7 +687,6 @@
       { id: 'singeetam', name: 'Singeetam Srinivasa Rao', wiki: 'Singeetam_Srinivasa_Rao', category: 'Director', initials: 'SS', tag: 'Pioneer Dir' },
       { id: 'gvm', name: 'Gautham Vasudev Menon', wiki: 'Gautham_Vasudev_Menon', category: 'Director', initials: 'GM', tag: 'TFI Crossover' },
 
-      // Music Directors (12)
       { id: 'keeravani', name: 'M. M. Keeravani', wiki: 'M._M._Keeravani', category: 'Music', initials: 'MK', tag: 'Oscar Winner' },
       { id: 'dsp', name: 'Devi Sri Prasad', wiki: 'Devi_Sri_Prasad', category: 'Music', initials: 'DP', tag: 'Rockstar DSP' },
       { id: 'thaman', name: 'Thaman S', wiki: 'Thaman_S', category: 'Music', initials: 'TH', tag: 'Mass Beats' },
@@ -689,7 +700,6 @@
       { id: 'chakri', name: 'Chakri', wiki: 'Chakri_(composer)', category: 'Music', initials: 'CK', tag: 'Mass Hits' },
       { id: 'rppatnaik', name: 'R. P. Patnaik', wiki: 'R._P._Patnaik', category: 'Music', initials: 'RP', tag: 'Melody Hits' },
 
-      // Comedians (15)
       { id: 'brahmanandam', name: 'Brahmanandam', wiki: 'Brahmanandam', category: 'Comedian', initials: 'BR', tag: 'King of Comedy' },
       { id: 'ali', name: 'Ali', wiki: 'Ali_(actor)', category: 'Comedian', initials: 'AL', tag: 'Comedy Icon' },
       { id: 'vennelakishore', name: 'Vennela Kishore', wiki: 'Vennela_Kishore', category: 'Comedian', initials: 'VL', tag: 'Timing King' },
@@ -708,116 +718,77 @@
       { id: 'hyperaadi', name: 'Hyper Aadi', wiki: 'Hyper_Aadi', category: 'Comedian', initials: 'HA', tag: 'Punch King' }
     ];
 
-    /*************************************************************************
-     * 2. COMPREHENSIVE VERIFIED MOVIE GRAPH (with aliases for fuzzy match)
-     *************************************************************************/
     const MOVIES = [
       { title: 'RRR', year: 2022, aliases: ['rrr'], members: ['ntr', 'ramcharan', 'rajamouli', 'keeravani'] },
-      { title: 'Baahubali', year: 2015, aliases: ['baahubali', 'bahubali', 'baahubali 1', 'bahubali 1', 'baahubali the beginning', 'bahubali the beginning'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani'] },
-      { title: 'Baahubali 2', year: 2017, aliases: ['baahubali 2', 'bahubali 2', 'baahubali the conclusion', 'bahubali the conclusion'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani'] },
-      { title: 'Magadheera', year: 2009, aliases: ['magadheera', 'magadhira'], members: ['ramcharan', 'kajal', 'rajamouli', 'keeravani', 'sunil', 'brahmanandam'] },
-      { title: 'Eega', year: 2012, aliases: ['eega', 'iga'], members: ['nani', 'samantha', 'rajamouli', 'keeravani'] },
-      { title: 'Kalki 2898 AD', year: 2024, aliases: ['kalki', 'kalki 2898 ad', 'kalki 2898'], members: ['prabhas', 'nagashwin', 'vijay', 'rajamouli', 'brahmanandam'] },
-      { title: 'Mahanati', year: 2018, aliases: ['mahanati'], members: ['samantha', 'vijay', 'nagashwin'] },
-      { title: 'Pushpa', year: 2021, aliases: ['pushpa', 'pushpa 1', 'pushpa the rise'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
-      { title: 'Pushpa 2', year: 2024, aliases: ['pushpa 2', 'pushpa the rule'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
+      { title: 'Baahubali', year: 2015, aliases: ['baahubali', 'bahubali', 'baahubali 1', 'bahubali 1'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani', 'rana', 'ramyakrishnan'] },
+      { title: 'Baahubali 2', year: 2017, aliases: ['baahubali 2', 'bahubali 2', 'baahubali the conclusion'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani', 'rana', 'ramyakrishnan'] },
+      { title: 'Magadheera', year: 2009, aliases: ['magadheera'], members: ['ramcharan', 'kajal', 'rajamouli', 'keeravani', 'sunil', 'brahmanandam'] },
+      { title: 'Eega', year: 2012, aliases: ['eega'], members: ['nani', 'samantha', 'rajamouli', 'keeravani'] },
+      { title: 'Kalki 2898 AD', year: 2024, aliases: ['kalki', 'kalki 2898 ad'], members: ['prabhas', 'nagashwin', 'vijay', 'rajamouli', 'brahmanandam'] },
+      { title: 'Mahanati', year: 2018, aliases: ['mahanati'], members: ['samantha', 'vijay', 'nagashwin', 'keerthysuresh'] },
+      { title: 'Pushpa', year: 2021, aliases: ['pushpa', 'pushpa 1'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
+      { title: 'Pushpa 2', year: 2024, aliases: ['pushpa 2'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
       { title: 'Rangasthalam', year: 2018, aliases: ['rangasthalam'], members: ['ramcharan', 'samantha', 'sukumar', 'dsp', 'pooja'] },
-      { title: 'Arya 2', year: 2009, aliases: ['arya 2', 'arya2', 'aarya 2'], members: ['alluarjun', 'kajal', 'sukumar', 'dsp', 'brahmanandam'] },
-      { title: 'Ala Vaikunthapurramuloo', year: 2020, aliases: ['ala vaikunthapurramuloo', 'avpl', 'ala vaikuntapuramlo', 'ala vaikunthapuramlo'], members: ['alluarjun', 'pooja', 'trivikram', 'thaman', 'sunil', 'vennelakishore'] },
-      { title: 'Attarintiki Daredi', year: 2013, aliases: ['attarintiki daredi', 'ad', 'atharintiki daredi'], members: ['pawankalyan', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'ali'] },
+      { title: 'Arya 2', year: 2009, aliases: ['arya 2', 'aarya 2'], members: ['alluarjun', 'kajal', 'sukumar', 'dsp', 'brahmanandam'] },
+      { title: 'Ala Vaikunthapurramuloo', year: 2020, aliases: ['ala vaikunthapurramuloo', 'avpl'], members: ['alluarjun', 'pooja', 'trivikram', 'thaman', 'sunil', 'vennelakishore'] },
+      { title: 'Attarintiki Daredi', year: 2013, aliases: ['attarintiki daredi', 'ad'], members: ['pawankalyan', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'ali'] },
       { title: 'Athadu', year: 2005, aliases: ['athadu'], members: ['mahesh', 'trisha', 'trivikram', 'manisharma', 'brahmanandam', 'sunil'] },
-      { title: 'Khaleja', year: 2010, aliases: ['khaleja', 'kaleja'], members: ['mahesh', 'anushka', 'trivikram', 'manisharma', 'ali', 'sunil'] },
+      { title: 'Khaleja', year: 2010, aliases: ['khaleja'], members: ['mahesh', 'anushka', 'trivikram', 'manisharma', 'ali', 'sunil'] },
       { title: 'Jalsa', year: 2008, aliases: ['jalsa'], members: ['pawankalyan', 'trivikram', 'dsp', 'brahmanandam', 'ali'] },
-      { title: 'Julayi', year: 2012, aliases: ['julayi', 'julai'], members: ['alluarjun', 'trivikram', 'dsp', 'brahmanandam'] },
-      { title: 'S/O Satyamurthy', year: 2015, aliases: ['s/o satyamurthy', 'son of satyamurthy', 'so satyamurthy'], members: ['alluarjun', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'vennelakishore', 'ali'] },
+      { title: 'Julayi', year: 2012, aliases: ['julayi'], members: ['alluarjun', 'trivikram', 'dsp', 'brahmanandam'] },
+      { title: 'S/O Satyamurthy', year: 2015, aliases: ['s/o satyamurthy', 'son of satyamurthy'], members: ['alluarjun', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'vennelakishore', 'ali'] },
       { title: 'Mirchi', year: 2013, aliases: ['mirchi'], members: ['prabhas', 'anushka', 'koratala', 'dsp', 'brahmanandam'] },
-      { title: 'Srimanthudu', year: 2015, aliases: ['srimanthudu', 'sreemanthudu'], members: ['mahesh', 'shrutihaasan', 'koratala', 'dsp', 'ali', 'vennelakishore'] },
-      { title: 'Janatha Garage', year: 2016, aliases: ['janatha garage', 'janata garage'], members: ['ntr', 'samantha', 'kajal', 'koratala', 'dsp'] },
-      { title: 'Devara', year: 2024, aliases: ['devara', 'devara part 1'], members: ['ntr', 'koratala', 'anirudh'] },
-      { title: 'Salaar', year: 2023, aliases: ['salaar', 'salar'], members: ['prabhas', 'shrutihaasan', 'prashanthneel', 'ravi_basrur'] },
+      { title: 'Srimanthudu', year: 2015, aliases: ['srimanthudu'], members: ['mahesh', 'shrutihaasan', 'koratala', 'dsp', 'ali', 'vennelakishore'] },
+      { title: 'Janatha Garage', year: 2016, aliases: ['janatha garage'], members: ['ntr', 'samantha', 'kajal', 'koratala', 'dsp'] },
+      { title: 'Devara', year: 2024, aliases: ['devara'], members: ['ntr', 'koratala', 'anirudh', 'janhvi'] },
+      { title: 'Salaar', year: 2023, aliases: ['salaar'], members: ['prabhas', 'shrutihaasan', 'prashanthneel', 'ravi_basrur'] },
       { title: 'Arjun Reddy', year: 2017, aliases: ['arjun reddy'], members: ['vijay', 'sandeep', 'brahmanandam'] },
-      { title: 'Geetha Govindam', year: 2018, aliases: ['geetha govindam', 'geeta govindam'], members: ['vijay', 'rashmika', 'vennelakishore'] },
+      { title: 'Geetha Govindam', year: 2018, aliases: ['geetha govindam'], members: ['vijay', 'rashmika', 'vennelakishore', 'parasuram'] },
       { title: 'Gabbar Singh', year: 2012, aliases: ['gabbar singh'], members: ['pawankalyan', 'shrutihaasan', 'dsp', 'brahmanandam', 'ali'] },
-      { title: 'Pokiri', year: 2006, aliases: ['pokiri'], members: ['mahesh', 'puri', 'manisharma', 'ali', 'brahmanandam'] },
+      { title: 'Pokiri', year: 2006, aliases: ['pokiri'], members: ['mahesh', 'puri', 'manisharma', 'ali', 'brahmanandam', 'ileana'] },
       { title: 'Okkadu', year: 2003, aliases: ['okkadu'], members: ['mahesh', 'manisharma'] },
       { title: 'Indra', year: 2002, aliases: ['indra'], members: ['chiranjeevi', 'manisharma', 'sunil', 'brahmanandam'] },
       { title: 'Tagore', year: 2003, aliases: ['tagore'], members: ['chiranjeevi', 'vvvinayak', 'manisharma', 'sunil'] },
-      { title: 'Sye', year: 2004, aliases: ['sye', 'sai'], members: ['genelia', 'rajamouli', 'keeravani'] },
-      { title: 'Chatrapathi', year: 2005, aliases: ['chatrapathi', 'chatrapati'], members: ['prabhas', 'rajamouli', 'keeravani'] },
-      { title: 'Vikramarkudu', year: 2006, aliases: ['vikramarkudu', 'vikramarkudu'], members: ['raviteja', 'anushka', 'rajamouli', 'keeravani', 'brahmanandam'] },
+      { title: 'Sye', year: 2004, aliases: ['sye'], members: ['genelia', 'rajamouli', 'keeravani'] },
+      { title: 'Chatrapathi', year: 2005, aliases: ['chatrapathi'], members: ['prabhas', 'rajamouli', 'keeravani'] },
+      { title: 'Vikramarkudu', year: 2006, aliases: ['vikramarkudu'], members: ['raviteja', 'anushka', 'rajamouli', 'keeravani', 'brahmanandam'] },
       { title: 'Maryada Ramanna', year: 2010, aliases: ['maryada ramanna'], members: ['sunil', 'rajamouli', 'keeravani', 'brahmanandam'] },
-      { title: 'Billa', year: 2009, aliases: ['billa'], members: ['prabhas', 'anushka', 'manisharma', 'ali'] },
-      { title: 'Darling', year: 2010, aliases: ['darling'], members: ['prabhas', 'kajal'] },
-      { title: 'Mr. Perfect', year: 2011, aliases: ['mr perfect', 'mr. perfect', 'mister perfect'], members: ['prabhas', 'kajal', 'dsp'] },
       { title: 'Bommarillu', year: 2006, aliases: ['bommarillu'], members: ['siddharth', 'genelia', 'dsp', 'brahmanandam', 'sunil'] },
-      { title: 'Khaidi No. 150', year: 2017, aliases: ['khaidi no 150', 'khaidi 150', 'khaidi no. 150'], members: ['chiranjeevi', 'kajal', 'vvvinayak', 'dsp', 'ali', 'brahmanandam'] },
-      { title: 'Sye Raa', year: 2019, aliases: ['sye raa', 'syeraa', 'sye raa narasimha reddy'], members: ['chiranjeevi', 'tamannaah', 'anushka', 'brahmanandam'] },
-      { title: 'Waltair Veerayya', year: 2023, aliases: ['waltair veerayya', 'waltair veeraya'], members: ['chiranjeevi', 'raviteja', 'shrutihaasan', 'dsp', 'vennelakishore'] },
-      { title: 'Sankranthiki Vasthunam', year: 2025, aliases: ['sankranthiki vasthunam', 'sankranthiki vastunam'], members: ['venkatesh', 'vennelakishore'] },
+      { title: 'Khaidi No. 150', year: 2017, aliases: ['khaidi no 150', 'khaidi 150'], members: ['chiranjeevi', 'kajal', 'vvvinayak', 'dsp', 'ali', 'brahmanandam'] },
+      { title: 'Waltair Veerayya', year: 2023, aliases: ['waltair veerayya'], members: ['chiranjeevi', 'raviteja', 'shrutihaasan', 'dsp', 'vennelakishore'] },
       { title: 'Jersey', year: 2019, aliases: ['jersey'], members: ['nani', 'anirudh'] },
-      { title: 'Hi Nanna', year: 2023, aliases: ['hi nanna', 'hinanna'], members: ['nani', 'vennelakishore'] },
-      { title: 'Dasara', year: 2023, aliases: ['dasara'], members: ['nani'] },
-      { title: 'Shyam Singha Roy', year: 2021, aliases: ['shyam singha roy', 'ssr'], members: ['nani', 'saipallavi'] },
-      { title: 'F2', year: 2019, aliases: ['f2', 'f2 fun and frustration', 'f3'], members: ['venkatesh', 'tamannaah', 'dsp', 'ali', 'sunil', 'vennelakishore', 'priyadarshi'] },
-      { title: 'Jathi Ratnalu', year: 2021, aliases: ['jathi ratnalu', 'jati ratnalu', 'jathiratnalu'], members: ['naveen', 'priyadarshi', 'brahmanandam', 'nagashwin'] },
-      { title: 'Dookudu', year: 2011, aliases: ['dookudu', 'dukudu'], members: ['mahesh', 'samantha', 'thaman', 'brahmanandam', 'vennelakishore'] },
-      { title: 'Race Gurram', year: 2014, aliases: ['race gurram', 'racegurram'], members: ['alluarjun', 'shrutihaasan', 'thaman', 'brahmanandam', 'ali'] },
-      { title: 'Guntur Kaaram', year: 2024, aliases: ['guntur kaaram', 'guntur karam'], members: ['mahesh', 'trivikram', 'thaman', 'vennelakishore'] },
-      { title: 'Aravinda Sametha', year: 2018, aliases: ['aravinda sametha', 'asvr', 'aravinda sametha veera raghava'], members: ['ntr', 'pooja', 'trivikram', 'thaman', 'sunil'] },
-      { title: 'Miss Shetty Mr Polishetty', year: 2023, aliases: ['miss shetty mr polishetty', 'msmp'], members: ['anushka', 'naveen'] },
-      { title: 'Sita Ramam', year: 2022, aliases: ['sita ramam', 'sitaramam'], members: ['mrunal', 'rashmika', 'vishal', 'vennelakishore'] },
-      { title: 'Hi Nanna', year: 2023, aliases: ['hi nanna', 'hinanna'], members: ['mrunal', 'nani', 'vennelakishore'] },
-      { title: 'Baahubali', year: 2015, aliases: ['baahubali', 'bahubali'], members: ['rana', 'ramyakrishnan', 'prabhas', 'anushka', 'rajamouli', 'keeravani'] },
+      { title: 'Hi Nanna', year: 2023, aliases: ['hi nanna'], members: ['nani', 'mrunal', 'vennelakishore'] },
+      { title: 'Shyam Singha Roy', year: 2021, aliases: ['shyam singha roy'], members: ['nani', 'saipallavi'] },
+      { id: 'f2', title: 'F2', year: 2019, aliases: ['f2', 'f3'], members: ['venkatesh', 'tamannaah', 'dsp', 'ali', 'sunil', 'vennelakishore', 'priyadarshi'] },
+      { title: 'Jathi Ratnalu', year: 2021, aliases: ['jathi ratnalu'], members: ['naveen', 'priyadarshi', 'brahmanandam', 'nagashwin'] },
+      { title: 'Dookudu', year: 2011, aliases: ['dookudu'], members: ['mahesh', 'samantha', 'thaman', 'brahmanandam', 'vennelakishore'] },
+      { title: 'Race Gurram', year: 2014, aliases: ['race gurram'], members: ['alluarjun', 'shrutihaasan', 'thaman', 'brahmanandam', 'ali'] },
+      { title: 'Guntur Kaaram', year: 2024, aliases: ['guntur kaaram'], members: ['mahesh', 'trivikram', 'thaman', 'vennelakishore'] },
+      { title: 'Aravinda Sametha', year: 2018, aliases: ['aravinda sametha'], members: ['ntr', 'pooja', 'trivikram', 'thaman', 'sunil'] },
       { title: 'Leader', year: 2010, aliases: ['leader'], members: ['rana', 'sekharkammula', 'mickey'] },
-      { title: 'Happy Days', year: 2007, aliases: ['happy days'], members: ['sekharkammula', 'mickey', 'rahul'] },
       { title: 'Fidaa', year: 2017, aliases: ['fidaa'], members: ['saipallavi', 'sekharkammula'] },
-      { title: 'Ye Maaya Chesave', year: 2010, aliases: ['ye maaya chesave', 'ymc'], members: ['nagachaitanya', 'samantha', 'gvm'] },
+      { title: 'Ye Maaya Chesave', year: 2010, aliases: ['ye maaya chesave'], members: ['nagachaitanya', 'samantha', 'gvm'] },
       { title: 'Majili', year: 2019, aliases: ['majili'], members: ['nagachaitanya', 'samantha'] },
-      { title: 'Ee Nagaraniki Emaindi', year: 2018, aliases: ['ee nagaraniki emaindi', 'ene'], members: ['vishwaksen', 'rahul', 'tharun', 'viveksagar'] },
+      { title: 'Ee Nagaraniki Emaindi', year: 2018, aliases: ['ee nagaraniki emaindi'], members: ['vishwaksen', 'rahul', 'tharun', 'viveksagar'] },
       { title: 'Pelli Choopulu', year: 2016, aliases: ['pelli choopulu'], members: ['tharun', 'viveksagar', 'priyadarshi', 'vijay'] },
       { title: 'Maharshi', year: 2019, aliases: ['maharshi'], members: ['mahesh', 'pooja', 'vamsipaidipally', 'dsp'] },
-      { title: 'Geetha Govindam', year: 2018, aliases: ['geetha govindam'], members: ['parasuram', 'vijay', 'rashmika'] },
-      { title: 'Sankarabharanam', year: 1980, aliases: ['sankarabharanam'], members: ['kviswanath', 'jvv'] },
-      { title: 'Jagadeka Veerudu Athiloka Sundari', year: 1990, aliases: ['jagadeka veerudu athiloka sundari', 'jvas'], members: ['chiranjeevi', 'sridevi', 'raghavendra', 'ilaiyaraaja'] },
-      { title: 'Mayabazar', year: 1957, aliases: ['mayabazar', 'maya bazar'], members: ['ntrsr', 'anr', 'svranga', 'savitri'] },
-      { title: 'Missamma', year: 1955, aliases: ['missamma'], members: ['ntrsr', 'anr', 'savitri'] },
-      { title: 'Pedarayudu', year: 1995, aliases: ['pedarayudu'], members: ['rajinikanth', 'mohanbabu', 'soundarya', 'kotasrinivasa'] },
-      { title: 'Satyam Shivam Sundaram', year: 2000, aliases: ['satyam shivam sundaram'], members: ['chakri', 'jagapathibabu'] },
-      { title: 'Aithe', year: 2003, aliases: ['aithe'], members: ['chakri'] },
-      { title: 'Nuvve Kavali', year: 2000, aliases: ['nuvve kavali'], members: ['rppatnaik', 'sai'] },
-      { title: 'Dhee', year: 2007, aliases: ['dhee'], members: ['chakri', 'brahmanandam', 'sunil'] },
+      { title: 'Mayabazar', year: 1957, aliases: ['mayabazar'], members: ['ntrsr', 'anr', 'svranga', 'savitri'] },
       { title: 'Simhadri', year: 2003, aliases: ['simhadri'], members: ['ntr', 'rajamouli', 'keeravani', 'brahmanandam'] },
-      { title: 'Karthikeya 2', year: 2022, aliases: ['karthikeya 2', 'kartikeya 2'], members: ['nikhil', 'anupama'] },
-      { title: 'Republic', year: 2021, aliases: ['republic'], members: ['saidharam', 'jagapathibabu'] },
-      { title: 'Mallikarjuna', year: 2011, aliases: ['mallikarjuna'], members: ['vamsipaidipally'] }
+      { title: 'Karthikeya 2', year: 2022, aliases: ['karthikeya 2'], members: ['nikhil'] }
     ];
 
-    function getCardById(id) {
-      return CARDS.find(c => c.id === id);
-    }
+    const getCardById = (id) => CARDS.find(c => c.id === id);
+    const getMoviesForCard = (cardId) => MOVIES.filter(m => m.members.includes(cardId));
+    const getSharedMovies = (idA, idB) => (!idA || !idB || idA === idB) ? [] : MOVIES.filter(m => m.members.includes(idA) && m.members.includes(idB));
 
-    function getMoviesForCard(cardId) {
-      return MOVIES.filter(m => m.members.includes(cardId));
-    }
-
-    function getSharedMovies(idA, idB) {
-      if (!idA || !idB || idA === idB) return [];
-      return MOVIES.filter(m => m.members.includes(idA) && m.members.includes(idB));
-    }
-
-    // Fuzzy / Normalized matching (Levenshtein + aliases)
     function normalizeText(str) {
-      return (str || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return (str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
     function levenshtein(a, b) {
       const m = a.length, n = b.length;
-      if (m === 0) return n;
-      if (n === 0) return m;
+      if (!m) return n;
+      if (!n) return m;
       const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
       for (let i = 0; i <= m; i++) dp[i][0] = i;
       for (let j = 0; j <= n; j++) dp[0][j] = j;
@@ -833,189 +804,67 @@
     function verifyMovieAnswer(userInput, idA, idB) {
       const cleaned = normalizeText(userInput);
       if (!cleaned) return { ok: false, reason: 'Please enter a movie name.' };
-
       const shared = getSharedMovies(idA, idB);
-      if (shared.length === 0) {
-        return { ok: false, reason: 'These two TFI legends have no verified movie together in our deck. Try another card or Draw & Pass!' };
+      if (!shared.length) {
+        return { ok: false, reason: 'No verified shared movie in deck. Try Challenge Accept or Draw & Pass.' };
       }
-
       for (const movie of shared) {
         const targets = [normalizeText(movie.title), ...(movie.aliases || []).map(normalizeText)];
         for (const t of targets) {
           if (cleaned === t) return { ok: true, movie };
           const maxDist = t.length <= 4 ? 0 : t.length <= 8 ? 1 : 2;
-          if (levenshtein(cleaned, t) <= maxDist) {
-            return { ok: true, movie };
-          }
+          if (levenshtein(cleaned, t) <= maxDist) return { ok: true, movie };
         }
       }
-
-      return {
-        ok: false,
-        reason: `"${userInput.trim()}" doesn't match a verified movie connecting these two.`,
-        hintMovie: shared[0]
-      };
+      return { ok: false, reason: `"${userInput.trim()}" doesn't match a verified movie for these two.`, hintMovie: shared[0] };
     }
 
-    /*************************************************************************
-     * 5B. MULTI-PHONE ROOM SYNC (Firebase Firestore + BroadcastChannel Fallback)
-     *************************************************************************/
-    const roomState = {
-      code: null,
-      clientId: (() => {
-        try {
-          let id = sessionStorage.getItem('tfi_client_id');
-          if (!id) { id = 'p_' + Math.random().toString(36).slice(2, 9); sessionStorage.setItem('tfi_client_id', id); }
-          return id;
-        } catch (e) { return 'p_' + Math.random().toString(36).slice(2, 9); }
-      })(),
-      isHost: false,
-      channel: null,
-      mode: 'local' // 'local' | 'room'
-    };
+    // Identity persisted per browser
+    const myId = (() => {
+      let id = localStorage.getItem('tfi_player_id');
+      if (!id) {
+        id = 'p_' + Math.random().toString(36).slice(2, 9);
+        localStorage.setItem('tfi_player_id', id);
+      }
+      return id;
+    })();
 
-    function generateRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
-    }
-
-    function getInviteUrl(code) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('room', code);
-      return url.toString();
-    }
-
-    function broadcastRoomState(payload) {
-      if (!roomState.code) return;
-      const key = `tfi_room_${roomState.code}`;
-      try { localStorage.setItem(key, JSON.stringify({ ...payload, ts: Date.now() })); } catch (e) {}
-      try {
-        if (!roomState.channel && 'BroadcastChannel' in window) {
-          roomState.channel = new BroadcastChannel(key);
-        }
-        roomState.channel?.postMessage({ ...payload, ts: Date.now() });
-      } catch (e) {}
-    }
-
-    function publishSnapshot() {
-      if (roomState.mode !== 'room' || !roomState.code) return;
-      broadcastRoomState({
-        type: 'snapshot',
-        hands: Object.fromEntries(state.players.map(p => [p.id || p.name, p.hand])),
-        playersMeta: state.players.map(p => ({ id: p.id || p.name, name: p.name, isCpu: p.isCpu, count: p.hand.length })),
-        deckCount: state.deck.length,
-        discardPile: state.discardPile,
-        centerCard: state.centerCard,
-        turnIndex: state.turnIndex,
-        timerSeconds: state.timerSeconds,
-        timerExpired: state.timerExpired,
-        stats: state.stats,
-        history: state.history,
-        gameOver: state.gameOver
-      });
-    }
-
-    function applyRemoteSnapshot(msg) {
-      if (!msg || msg.type !== 'snapshot' || roomState.isHost) return;
-      state.players = (msg.playersMeta || []).map(m => ({
-        id: m.id,
-        name: m.name,
-        isCpu: m.isCpu,
-        hand: (msg.hands && msg.hands[m.id]) || []
-      }));
-      state.deck = new Array(msg.deckCount || 0).fill(null);
-      state.discardPile = msg.discardPile || [];
-      state.centerCard = msg.centerCard;
-      state.turnIndex = msg.turnIndex || 0;
-      state.timerSeconds = typeof msg.timerSeconds === 'number' ? msg.timerSeconds : 45;
-      state.timerExpired = Boolean(msg.timerExpired);
-      state.stats = msg.stats || state.stats;
-      state.history = msg.history || state.history;
-      state.gameOver = Boolean(msg.gameOver);
-      updateTimerUI();
-      renderGame();
-    }
-
-    function attachRoomListener(code) {
-      roomState.code = code.toUpperCase();
-      roomState.mode = 'room';
-      const key = `tfi_room_${roomState.code}`;
-      try {
-        if (roomState.channel) roomState.channel.close();
-        if ('BroadcastChannel' in window) {
-          roomState.channel = new BroadcastChannel(key);
-          roomState.channel.onmessage = (ev) => applyRemoteSnapshot(ev.data);
-        }
-      } catch (e) {}
-      window.addEventListener('storage', (e) => {
-        if (e.key === key && e.newValue) {
-          try { applyRemoteSnapshot(JSON.parse(e.newValue)); } catch (err) {}
-        }
-      });
-    }
-
-    /*************************************************************************
-     * 6. GAME & LOBBY STATE
-     *************************************************************************/
-    const lobbyConfig = {
-      count: 4,
-      hintsOn: true,
-      skipPenalty: true,
-      players: Array.from({ length: 8 }, (_, i) => ({
-        name: `Player ${i + 1}`,
-        isCpu: i > 0 // default: Player 1 Human, rest CPU for instant solo testing (easily toggleable!)
-      }))
+    const roomCtx = {
+      code: '',
+      name: localStorage.getItem('tfi_player_name') || '',
+      doc: null,
+      saving: false,
+      lastMoveSeq: 0
     };
 
     const state = {
-      players: [], // { name, isCpu, hand: [] }
+      players: [], // { id, name, hand: [] }
       deck: [],
       discardPile: [],
       centerCard: null,
       turnIndex: 0,
-      hintsOn: true,
-      skipPenalty: true,
-      gameOver: false,
-      busy: false,
+      status: 'lobby', // 'lobby' | 'playing' | 'ended'
+      options: { handSize: 6, timerSec: 45, hintsOn: true, skipPenalty: true },
+      winnerId: null,
       selectedCardId: null,
-      timerSeconds: 30,
+      turnDeadline: 0,
       timerInterval: null,
+      timerSeconds: 45,
       timerExpired: false,
+      moveSeq: 0,
+      lastMoveSummary: '',
       stats: { moviesNamed: 0, skips: 0, totalTurns: 0 },
       history: []
     };
 
-    function getHandSizeForCount(n) {
-      if (n <= 4) return 6;
-      if (n <= 6) return 5;
-      return 4;
-    }
-
-    function catClass(cat) { return `cat-${cat}`; }
-    function catDisplayName(cat) { return cat === 'Music' ? 'Music Dir' : cat; }
-
-    /*************************************************************************
-     * 6B. PORTRAIT CACHE, SHUFFLE, SOUND & MODAL HELPERS
-     *************************************************************************/
-    const PHOTO_CACHE_KEY = 'tfi_portrait_cache_v1';
-    const photoCache = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}') || {};
-      } catch (e) {
-        return {};
-      }
-    })();
-    const pendingPhotoFetches = new Set();
     let soundEnabled = true;
     let audioCtx = null;
 
-    function persistPhotoCache() {
-      try {
-        localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache));
-      } catch (e) {}
-    }
+    const PHOTO_CACHE_KEY = 'tfi_portrait_cache_v1';
+    const photoCache = (() => {
+      try { return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}') || {}; } catch { return {}; }
+    })();
+    const pendingPhotoFetches = new Set();
 
     async function fetchPortraitForCard(card) {
       if (!card || !card.wiki || photoCache[card.id] || pendingPhotoFetches.has(card.id)) return;
@@ -1027,8 +876,7 @@
         const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || '';
         if (!url) return;
         photoCache[card.id] = url;
-        persistPhotoCache();
-
+        try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache)); } catch {}
         document.querySelectorAll(`img[data-photo-id="${card.id}"]`).forEach(img => {
           img.src = url;
           img.onload = () => {
@@ -1037,17 +885,14 @@
             if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
           };
         });
-      } catch (e) {
-        // Fallback SVG silhouette remains visible offline or on API error
-      } finally {
+      } catch {} finally {
         pendingPhotoFetches.delete(card.id);
       }
     }
 
     function prefetchAllPortraits() {
       CARDS.forEach((card, idx) => {
-        if (photoCache[card.id]) return;
-        setTimeout(() => fetchPortraitForCard(card), Math.min(idx * 45, 2500));
+        if (!photoCache[card.id]) setTimeout(() => fetchPortraitForCard(card), Math.min(idx * 40, 2200));
       });
     }
 
@@ -1065,24 +910,20 @@
       CATEGORIES.forEach(cat => {
         buckets[cat] = fisherYatesShuffle(CARDS.filter(c => c.category === cat).map(c => c.id));
       });
-
       const hands = Array.from({ length: playerCount }, () => []);
       let catIdx = 0;
-      for (let cardNum = 0; cardNum < handSize; cardNum++) {
+      for (let c = 0; c < handSize; c++) {
         for (let p = 0; p < playerCount; p++) {
-          let picked = null;
-          for (let attempt = 0; attempt < CATEGORIES.length; attempt++) {
-            const cat = CATEGORIES[(catIdx + attempt) % CATEGORIES.length];
-            if (buckets[cat].length > 0) {
-              picked = buckets[cat].pop();
-              catIdx = (catIdx + attempt + 1) % CATEGORIES.length;
+          for (let a = 0; a < CATEGORIES.length; a++) {
+            const cat = CATEGORIES[(catIdx + a) % CATEGORIES.length];
+            if (buckets[cat].length) {
+              hands[p].push(buckets[cat].pop());
+              catIdx = (catIdx + a + 1) % CATEGORIES.length;
               break;
             }
           }
-          if (picked) hands[p].push(picked);
         }
       }
-
       const remaining = [];
       CATEGORIES.forEach(cat => remaining.push(...buckets[cat]));
       return { hands, deck: fisherYatesShuffle(remaining) };
@@ -1097,8 +938,8 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         const now = audioCtx.currentTime;
-        const freqs = { match: [523.25, 783.99], error: [220, 165], draw: [392, 330], skip: [311.13, 207.65], tick: [880, 880] };
-        const [f1, f2] = freqs[type] || [440, 440];
+        const map = { match: [523, 784], error: [220, 165], draw: [392, 330], skip: [311, 207] };
+        const [f1, f2] = map[type] || [440, 440];
         osc.frequency.setValueAtTime(f1, now);
         osc.frequency.exponentialRampToValueAtTime(f2, now + 0.14);
         gain.gain.setValueAtTime(0.06, now);
@@ -1107,201 +948,166 @@
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.19);
-      } catch (e) {}
+      } catch {}
     }
 
-    function openInspectModal(card) {
-      const modal = document.getElementById('inspectModal');
-      const content = document.getElementById('inspectContent');
-      const movies = getMoviesForCard(card.id);
-      const cachedUrl = photoCache[card.id] || '';
-      content.innerHTML = `
-        <div class="w-40 h-52 rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-900 mb-3 relative">
-          ${cachedUrl ? `<img src="${cachedUrl}" alt="${card.name}" class="w-full h-full object-cover object-top" />` : `<div class="w-full h-full flex items-center justify-center font-display font-bold text-2xl text-amber-300">${card.initials}</div>`}
-        </div>
-        <span class="cat-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">${catDisplayName(card.category)}</span>
-        <h3 class="font-display font-bold text-xl text-white">${card.name}</h3>
-        <p class="text-xs text-zinc-400 mb-3">${card.tag}</p>
-        <div class="w-full text-left">
-          <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mb-1.5">Verified Deck Movies (${movies.length})</div>
-          <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto custom-scroll">
-            ${movies.length ? movies.map(m => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-zinc-800 border border-white/10 text-zinc-200">${m.title} (${m.year})</span>`).join('') : '<span class="text-xs text-zinc-500">Wildcard legend</span>'}
-          </div>
-        </div>
-      `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function isHost() {
+      return !!(roomCtx.doc && roomCtx.doc.hostId === myId);
     }
 
-    function finishGame(winner) {
-      state.gameOver = true;
-      stopTurnTimer();
-      publishSnapshot();
-      document.getElementById('endTitle').textContent = `${winner.name} Wins!`;
-      document.getElementById('endSubtitle').textContent = 'Emptied their hand first!';
-      document.getElementById('statMovies').textContent = state.stats.moviesNamed;
-      document.getElementById('statSkips').textContent = state.stats.skips;
-      document.getElementById('statTurns').textContent = state.stats.totalTurns;
-      const modal = document.getElementById('endModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function getMyPlayerIndex() {
+      return state.players.findIndex(p => p.id === myId);
     }
 
-    /*************************************************************************
-     * 7. LOBBY UI LOGIC
-     *************************************************************************/
-    function renderLobby() {
-      const btnContainer = document.getElementById('playerCountBtns');
-      btnContainer.innerHTML = '';
-      for (let n = 2; n <= 8; n++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = n;
-        const active = lobbyConfig.count === n;
-        b.className = `py-2 rounded-xl font-display font-bold text-sm border transition ${
-          active
-            ? 'bg-amber-400 text-zinc-950 border-amber-300 shadow-lg shadow-amber-500/25'
-            : 'bg-zinc-900/80 text-zinc-300 border-white/10 hover:border-amber-400/50'
-        }`;
-        b.addEventListener('click', () => {
-          lobbyConfig.count = n;
-          renderLobby();
-        });
-        btnContainer.appendChild(b);
+    function isMyTurn() {
+      if (state.status !== 'playing' || !state.players.length) return false;
+      const cur = state.players[state.turnIndex];
+      return !!(cur && cur.id === myId);
+    }
+
+    function setRoomUrl(code) {
+      const url = new URL(window.location.href);
+      if (code) url.searchParams.set('room', code);
+      else url.searchParams.delete('room');
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function getInviteLink(code) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('room', code);
+      return url.toString();
+    }
+
+    async function copyInviteLink() {
+      if (!roomCtx.code) return;
+      const link = getInviteLink(roomCtx.code);
+      try {
+        await navigator.clipboard.writeText(link);
+        setToast(`Invite link copied for room <strong class="text-amber-300">${roomCtx.code}</strong>!`, 'neutral');
+      } catch {
+        prompt('Copy this invite link:', link);
+      }
+    }
+
+    async function syncRoomState(extra = {}) {
+      if (!roomCtx.code || !window.tfiCloud || !window.tfiCloud.enabled) return;
+      roomCtx.saving = true;
+      try {
+        const currentPlayers = (roomCtx.doc && Array.isArray(roomCtx.doc.players) && state.status === 'lobby')
+          ? roomCtx.doc.players
+          : state.players.map(p => ({ id: p.id, name: p.name, hand: p.hand || [] }));
+
+        const docObj = {
+          rev: (roomCtx.doc && roomCtx.doc.rev) || 0,
+          hostId: (roomCtx.doc && roomCtx.doc.hostId) || myId,
+          status: state.status,
+          options: { ...state.options },
+          players: currentPlayers,
+          deck: state.deck,
+          discardPile: state.discardPile,
+          centerCard: state.centerCard,
+          turnIndex: state.turnIndex,
+          turnDeadline: state.turnDeadline,
+          winnerId: state.winnerId,
+          moveSeq: state.moveSeq,
+          lastMoveSummary: state.lastMoveSummary,
+          stats: { ...state.stats },
+          history: state.history.slice(-20),
+          ...extra
+        };
+        const saved = await window.tfiCloud.saveRoom(roomCtx.code, docObj);
+        roomCtx.doc = saved;
+      } catch (err) {
+        console.error('Failed to sync room:', err);
+        document.getElementById('lobbyStatusText').textContent = 'Sync error: ' + err.message;
+      } finally {
+        roomCtx.saving = false;
+      }
+    }
+
+    function applyRemoteRoomDoc(data) {
+      if (!data) return;
+      roomCtx.doc = data;
+      roomCtx.code = data.roomCode || roomCtx.code;
+
+      state.status = data.status || 'lobby';
+      state.options = {
+        handSize: Number(data.options?.handSize) || 6,
+        timerSec: Number(data.options?.timerSec) || 45,
+        hintsOn: data.options?.hintsOn !== false,
+        skipPenalty: data.options?.skipPenalty !== false
+      };
+      state.players = Array.isArray(data.players) ? data.players.map(p => ({ id: p.id, name: p.name, hand: p.hand || [] })) : [];
+      state.deck = Array.isArray(data.deck) ? data.deck : [];
+      state.discardPile = Array.isArray(data.discardPile) ? data.discardPile : [];
+      state.centerCard = data.centerCard || null;
+      state.turnIndex = Number(data.turnIndex) || 0;
+      state.turnDeadline = Number(data.turnDeadline) || 0;
+      state.winnerId = data.winnerId || null;
+      state.stats = data.stats || { moviesNamed: 0, skips: 0, totalTurns: 0 };
+      state.history = Array.isArray(data.history) ? data.history : [];
+
+      if (data.moveSeq && data.moveSeq !== roomCtx.lastMoveSeq) {
+        roomCtx.lastMoveSeq = data.moveSeq;
+        if (data.lastMoveSummary) setToast(data.lastMoveSummary, 'match');
+        playSfx('match');
       }
 
-      const handSize = getHandSizeForCount(lobbyConfig.count);
-      document.getElementById('lobbyDealInfo').textContent = `${handSize} cards each • ${CARDS.length}-card balanced deck`;
-
-      const list = document.getElementById('lobbyPlayersList');
-      list.innerHTML = '';
-      for (let i = 0; i < lobbyConfig.count; i++) {
-        const p = lobbyConfig.players[i];
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-900/85 border border-white/10';
-        row.innerHTML = `
-          <span class="w-6 h-6 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
-          <input type="text" value="${p.name}" maxlength="16" class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white font-medium focus:outline-none border-b border-transparent focus:border-amber-400/60 py-0.5" />
-          <button type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border transition shrink-0 ${
-            p.isCpu
-              ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
-              : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-          }">${p.isCpu ? 'CPU' : 'Human'}</button>
-        `;
-        const input = row.querySelector('input');
-        input.addEventListener('input', (e) => {
-          lobbyConfig.players[i].name = e.target.value.trim() || `Player ${i + 1}`;
-        });
-        const toggleBtn = row.querySelector('button');
-        toggleBtn.addEventListener('click', () => {
-          p.isCpu = !p.isCpu;
-          renderLobby();
-        });
-        list.appendChild(row);
-      }
-
-      const hintsPill = document.getElementById('lobbyHintsPill');
-      hintsPill.textContent = lobbyConfig.hintsOn ? 'ON' : 'OFF';
-      hintsPill.className = lobbyConfig.hintsOn
-        ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40'
-        : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-400 border border-white/10';
-
-      const penPill = document.getElementById('lobbyPenaltyPill');
-      penPill.textContent = lobbyConfig.skipPenalty ? 'ON' : 'OFF';
-      penPill.className = lobbyConfig.skipPenalty
-        ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-        : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-400 border border-white/10';
-    }
-
-    /*************************************************************************
-     * 8. GAME INITIALIZATION & TURN TIMER
-     *************************************************************************/
-    function startGame() {
-      const handSize = getHandSizeForCount(lobbyConfig.count);
-      const { hands, deck } = dealStratifiedDeck(lobbyConfig.count, handSize);
-
-      state.players = [];
-      for (let i = 0; i < lobbyConfig.count; i++) {
-        state.players.push({
-          name: lobbyConfig.players[i].name || `Player ${i + 1}`,
-          isCpu: lobbyConfig.players[i].isCpu,
-          hand: hands[i]
-        });
-      }
-
-      state.deck = deck;
-      state.discardPile = [];
-      state.centerCard = state.deck.pop();
-      state.turnIndex = 0;
-      state.hintsOn = lobbyConfig.hintsOn;
-      state.skipPenalty = lobbyConfig.skipPenalty;
-      state.gameOver = false;
-      state.busy = false;
-      state.selectedCardId = null;
-      state.stats = { moviesNamed: 0, skips: 0, totalTurns: 1 };
-      state.history = [];
-
-      document.getElementById('lobbyScreen').classList.add('hidden');
-      document.getElementById('endModal').classList.add('hidden');
-      document.getElementById('endModal').classList.remove('flex');
-
-      setToast(`Shuffled & dealt! Table card is <strong class="text-amber-300">${getCardById(state.centerCard).name}</strong>. Pick a card & name the movie!`, 'neutral');
+      renderLobbyUI();
       renderGame();
-      startTurnTimer();
-      maybeRunCpuTurn();
-    }
 
-    function refillDeckIfNeeded() {
-      if (state.deck.length === 0 && state.discardPile.length > 0) {
-        state.deck = fisherYatesShuffle(state.discardPile);
-        state.discardPile = [];
-        setToast('Discard pile reshuffled back into the Draw Deck!', 'neutral');
+      const lobbyEl = document.getElementById('lobbyScreen');
+      const endEl = document.getElementById('endModal');
+
+      if (state.status === 'playing') {
+        lobbyEl.classList.add('hidden');
+        endEl.classList.add('hidden');
+        endEl.classList.remove('flex');
+        startClockFromDeadline();
+      } else if (state.status === 'ended') {
+        stopClock();
+        const winner = state.players.find(p => p.id === state.winnerId) || state.players[0];
+        if (winner) showWinnerModal(winner);
+      } else {
+        stopClock();
       }
     }
 
-    function stopTurnTimer() {
+    function stopClock() {
       if (state.timerInterval) {
         clearInterval(state.timerInterval);
         state.timerInterval = null;
       }
     }
 
-    function startTurnTimer() {
-      stopTurnTimer();
-      state.timerSeconds = 45;
-      state.timerExpired = false;
-      updateTimerUI();
-
-      state.timerInterval = setInterval(() => {
-        if (state.gameOver) {
-          stopTurnTimer();
+    function startClockFromDeadline() {
+      stopClock();
+      const tick = () => {
+        if (state.status !== 'playing') {
+          stopClock();
           return;
         }
-        if (state.timerSeconds > 0) {
-          state.timerSeconds--;
-          if (state.timerSeconds <= 5 && state.timerSeconds > 0) {
-            playSfx('tick');
-          }
-          if (state.timerSeconds === 0) {
-            state.timerExpired = true;
-          }
-          updateTimerUI();
-          if (roomState.isHost && state.timerSeconds % 5 === 0) publishSnapshot();
-        }
-      }, 1000);
+        const rem = Math.max(0, Math.ceil((state.turnDeadline - Date.now()) / 1000));
+        state.timerSeconds = rem;
+        state.timerExpired = rem <= 0;
+        updateTimerUI();
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 500);
     }
 
     function updateTimerUI() {
+      const total = state.options.timerSec || 45;
+      const s = state.timerSeconds;
       const numEl = document.getElementById('timerNumeric');
       const barEl = document.getElementById('timerBar');
       const skipBtn = document.getElementById('skipPlayerBtn');
       const skipLabel = document.getElementById('skipBtnLabel');
 
-      const s = state.timerSeconds;
       numEl.textContent = `${s}s`;
-      barEl.style.width = `${(s / 45) * 100}%`;
+      barEl.style.width = `${Math.min(100, (s / total) * 100)}%`;
 
-      if (s > 22) {
+      if (s > total * 0.5) {
         numEl.className = 'font-display font-bold text-sm text-emerald-400 w-7 text-center';
         barEl.className = 'h-full bg-emerald-400 transition-all duration-300';
       } else if (s > 8) {
@@ -1312,7 +1118,7 @@
         barEl.className = 'h-full bg-red-500 transition-all duration-300';
       }
 
-      if (state.timerExpired && !state.gameOver) {
+      if (state.timerExpired && state.status === 'playing') {
         skipBtn.disabled = false;
         skipBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 bg-red-500 hover:bg-red-400 border-red-300 text-white cursor-pointer skip-ready';
         skipLabel.textContent = 'Skip Player';
@@ -1323,163 +1129,207 @@
       }
     }
 
-    function handleSkipPlayer() {
-      if (!state.timerExpired || state.gameOver) return;
-      const cur = state.players[state.turnIndex];
-      closeVerifyModal();
-      playSfx('skip');
-      state.stats.skips++;
-
-      if (state.skipPenalty) {
-        refillDeckIfNeeded();
-        if (state.deck.length > 0) {
-          cur.hand.push(state.deck.pop());
-        }
+    function renderLobbyUI() {
+      const nameInput = document.getElementById('lobbyNameInput');
+      if (document.activeElement !== nameInput && roomCtx.name) {
+        nameInput.value = roomCtx.name;
       }
 
-      const nextIdx = (state.turnIndex + 1) % state.players.length;
-      const nextPlayer = state.players[nextIdx];
-      setToast(`${cur.name} took >30s — <strong>Skipped!</strong> Turn passed to <strong>${nextPlayer.name}</strong>.`, 'error');
-      advanceTurn(false);
-    }
+      const hasRoom = Boolean(roomCtx.code && roomCtx.doc);
+      document.getElementById('lobbyRoomPanel').classList.toggle('hidden', !hasRoom);
+      document.getElementById('headerRoomCode').textContent = roomCtx.code || '—';
+      document.getElementById('headerCopyBtn').classList.toggle('hidden', !roomCtx.code);
 
-    function advanceTurn(showPassBanner = true) {
-      stopTurnTimer();
-      state.turnIndex = (state.turnIndex + 1) % state.players.length;
-      state.stats.totalTurns++;
-      state.selectedCardId = null;
-      state.busy = false;
+      if (!hasRoom) {
+        document.getElementById('lobbyStatusText').textContent = 'Create a room as Host or enter a 6-letter room code to join.';
+        return;
+      }
 
-      const nextPlayer = state.players[state.turnIndex];
-      const humanCount = state.players.filter(p => !p.isCpu).length;
+      const players = roomCtx.doc.players || [];
+      const host = isHost();
+      document.getElementById('lobbyRoomCodeDisplay').textContent = roomCtx.code;
+      document.getElementById('lobbyCopyLinkBtn').classList.remove('hidden');
+      document.getElementById('lobbyPlayerCount').textContent = players.length;
 
-      if (showPassBanner && !nextPlayer.isCpu && humanCount > 1 && !state.gameOver) {
-        renderGame();
-        const banner = document.getElementById('turnBannerModal');
-        document.getElementById('turnBannerName').textContent = nextPlayer.name;
-        banner.classList.remove('hidden');
-        banner.classList.add('flex');
+      document.getElementById('lobbySyncedPlayers').innerHTML = players.map(p => `
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${
+          p.id === myId
+            ? 'bg-amber-400/20 text-amber-200 border-amber-400/50'
+            : 'bg-zinc-900 text-zinc-200 border-white/10'
+        }">
+          ${p.name}${p.id === roomCtx.doc.hostId ? ' (Host)' : ''}
+        </span>
+      `).join('');
+
+      // Host-only option controls
+      const handSel = document.getElementById('optHandSize');
+      const timerSel = document.getElementById('optTimerSec');
+      const hintsBtn = document.getElementById('optHintsBtn');
+      const penBtn = document.getElementById('optPenaltyBtn');
+
+      handSel.value = String(state.options.handSize);
+      timerSel.value = String(state.options.timerSec);
+      handSel.disabled = !host;
+      timerSel.disabled = !host;
+      hintsBtn.disabled = !host;
+      penBtn.disabled = !host;
+
+      hintsBtn.textContent = state.options.hintsOn ? 'Hints ON' : 'Hints OFF';
+      penBtn.textContent = state.options.skipPenalty ? 'Pen ON' : 'Pen OFF';
+
+      const startBtn = document.getElementById('startGameBtn');
+      const waitNote = document.getElementById('lobbyWaitingNote');
+
+      if (host && state.status === 'lobby') {
+        startBtn.classList.remove('hidden');
+        startBtn.disabled = players.length < 2;
+        startBtn.textContent = players.length < 2
+          ? 'Waiting for at least 2 players...'
+          : `START GAME FOR ALL (${players.length} PLAYERS)`;
+        waitNote.classList.add('hidden');
+      } else if (state.status === 'lobby') {
+        startBtn.classList.add('hidden');
+        waitNote.classList.remove('hidden');
       } else {
-        renderGame();
-        startTurnTimer();
-        maybeRunCpuTurn();
+        startBtn.classList.add('hidden');
+        waitNote.classList.add('hidden');
+      }
+
+      document.getElementById('lobbyStatusText').textContent = host
+        ? `You are Host • Share link so friends can join`
+        : `Connected to room ${roomCtx.code}`;
+    }
+
+    async function createRoom() {
+      const name = (document.getElementById('lobbyNameInput').value || '').trim() || 'Host';
+      roomCtx.name = name;
+      localStorage.setItem('tfi_player_name', name);
+
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const code = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+
+      roomCtx.code = code;
+      setRoomUrl(code);
+
+      const initialDoc = {
+        rev: 0,
+        hostId: myId,
+        status: 'lobby',
+        options: { handSize: 6, timerSec: 45, hintsOn: true, skipPenalty: true },
+        players: [{ id: myId, name, hand: [] }],
+        deck: [],
+        discardPile: [],
+        centerCard: null,
+        turnIndex: 0,
+        turnDeadline: 0,
+        winnerId: null,
+        moveSeq: 0,
+        lastMoveSummary: '',
+        stats: { moviesNamed: 0, skips: 0, totalTurns: 0 },
+        history: []
+      };
+
+      const saved = await window.tfiCloud.saveRoom(code, initialDoc);
+      window.tfiCloud.subscribeRoom(code, applyRemoteRoomDoc);
+      applyRemoteRoomDoc(saved);
+    }
+
+    async function joinRoom(codeRaw) {
+      const code = String(codeRaw || document.getElementById('lobbyCodeInput').value || '').trim().toUpperCase();
+      if (!code) return;
+      const name = (document.getElementById('lobbyNameInput').value || '').trim() || 'Player';
+      roomCtx.name = name;
+      localStorage.setItem('tfi_player_name', name);
+
+      const existing = await window.tfiCloud.loadRoom(code);
+      if (!existing) {
+        document.getElementById('lobbyStatusText').textContent = `Room ${code} not found.`;
+        return;
+      }
+
+      roomCtx.code = code;
+      setRoomUrl(code);
+
+      const players = Array.isArray(existing.players) ? [...existing.players] : [];
+      const found = players.find(p => p.id === myId);
+      if (found) found.name = name;
+      else if (players.length < 8) players.push({ id: myId, name, hand: [] });
+
+      const updated = await window.tfiCloud.saveRoom(code, { ...existing, players });
+      window.tfiCloud.subscribeRoom(code, applyRemoteRoomDoc);
+      applyRemoteRoomDoc(updated);
+    }
+
+    async function startMatchAsHost() {
+      if (!isHost() || !roomCtx.doc) return;
+      const players = (roomCtx.doc.players || []).slice(0, 8);
+      if (players.length < 2) return;
+
+      const handSize = Number(state.options.handSize) || 6;
+      const { hands, deck } = dealStratifiedDeck(players.length, handSize);
+
+      state.players = players.map((p, idx) => ({ id: p.id, name: p.name, hand: hands[idx] }));
+      state.deck = deck;
+      state.discardPile = [];
+      state.centerCard = state.deck.pop();
+      state.turnIndex = 0;
+      state.status = 'playing';
+      state.winnerId = null;
+      state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+      state.stats = { moviesNamed: 0, skips: 0, totalTurns: 1 };
+      state.history = [];
+      state.moveSeq = (roomCtx.doc.moveSeq || 0) + 1;
+      state.lastMoveSummary = `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
+
+      await syncRoomState();
+      document.getElementById('lobbyScreen').classList.add('hidden');
+      renderGame();
+      startClockFromDeadline();
+    }
+
+    function refillDeckIfNeeded() {
+      if (!state.deck.length && state.discardPile.length) {
+        state.deck = fisherYatesShuffle(state.discardPile);
+        state.discardPile = [];
       }
     }
 
-    function maybeRunCpuTurn() {
-      const cur = state.players[state.turnIndex];
-      if (!cur || !cur.isCpu || state.gameOver) return;
-      state.busy = true;
-
-      setTimeout(() => {
-        if (state.gameOver) return;
-        const matches = cur.hand
-          .map(id => ({ id, shared: getSharedMovies(id, state.centerCard) }))
-          .filter(x => x.shared.length > 0);
-
-        if (matches.length > 0) {
-          const pick = matches[Math.floor(Math.random() * matches.length)];
-          const movie = pick.shared[0];
-          const cardObj = getCardById(pick.id);
-          const idx = cur.hand.indexOf(pick.id);
-          if (idx > -1) cur.hand.splice(idx, 1);
-
-          state.discardPile.push(state.centerCard);
-          state.centerCard = pick.id;
-          state.stats.moviesNamed++;
-          state.history.push({ movie: movie.title, combo: `${cur.name}: ${cardObj.name}` });
-          playSfx('match');
-          setToast(`🤖 ${cur.name} played <strong class="text-amber-300">${cardObj.name}</strong> via <strong>${movie.title}</strong> (${movie.year})!`, 'match');
-          state.busy = false;
-          renderGame();
-
-          const slotChild = document.getElementById('centerCardSlot').firstElementChild;
-          if (slotChild) slotChild.classList.add('flash-match');
-
-          if (cur.hand.length === 0) {
-            finishGame(cur);
-            return;
-          }
-          setTimeout(() => advanceTurn(true), 650);
-        } else {
-          refillDeckIfNeeded();
-          if (state.deck.length > 0) {
-            cur.hand.push(state.deck.pop());
-            playSfx('draw');
-          }
-          setToast(`🤖 ${cur.name} had no match and drew 1 card.`, 'neutral');
-          state.busy = false;
-          advanceTurn(true);
-        }
-      }, 950);
-    }
-
-    /*************************************************************************
-     * 9. TOAST & CARD RENDERING
-     *************************************************************************/
     function setToast(html, tone = 'neutral') {
       const box = document.getElementById('comboToast');
-      const txt = document.getElementById('comboToastText');
-      txt.innerHTML = html;
+      document.getElementById('comboToastText').innerHTML = html;
       box.classList.remove('border-amber-400/20', 'border-emerald-400/60', 'border-red-500/60', 'bg-emerald-950/40', 'bg-red-950/40');
-      if (tone === 'match') {
-        box.classList.add('border-emerald-400/60', 'bg-emerald-950/40');
-      } else if (tone === 'error') {
-        box.classList.add('border-red-500/60', 'bg-red-950/40');
-      } else {
-        box.classList.add('border-amber-400/20');
-      }
+      if (tone === 'match') box.classList.add('border-emerald-400/60', 'bg-emerald-950/40');
+      else if (tone === 'error') box.classList.add('border-red-500/60', 'bg-red-950/40');
+      else box.classList.add('border-amber-400/20');
     }
 
     function createCardElement(card, opts = {}) {
       const { playable = false, isHint = false, isCenter = false, compact = false, onClick = null } = opts;
       const el = document.createElement('div');
-      const sizeClasses = compact
-        ? 'w-28 h-40 p-1.5'
-        : isCenter
-          ? 'w-36 h-52 sm:w-44 sm:h-60 p-2.5'
-          : 'w-32 h-48 sm:w-36 sm:h-52 p-2';
-
-      el.className = `tfi-card ${catClass(card.category)} ${sizeClasses} flex flex-col justify-between gap-1.5 shrink-0 ${playable ? 'playable cursor-pointer' : ''} ${isHint ? 'hint-match' : ''}`;
-      el.dataset.cardId = card.id;
+      const sizeClasses = compact ? 'w-28 h-40 p-1.5' : isCenter ? 'w-36 h-52 sm:w-44 sm:h-60 p-2.5' : 'w-32 h-48 sm:w-36 sm:h-52 p-2';
+      el.className = `tfi-card cat-${card.category} ${sizeClasses} flex flex-col justify-between gap-1.5 shrink-0 ${playable ? 'playable cursor-pointer' : ''} ${isHint ? 'hint-match' : ''}`;
 
       const cachedUrl = photoCache[card.id] || '';
-      const hasPhoto = Boolean(cachedUrl);
-
       el.innerHTML = `
         <div class="film-strip-left"></div>
         <div class="film-strip-right"></div>
-
         <div class="flex items-center justify-between gap-1 px-1.5 z-10">
           <span class="cat-badge text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md truncate">
-            ${catDisplayName(card.category)}
+            ${card.category === 'Music' ? 'Music Dir' : card.category}
           </span>
-          ${isHint ? '<span class="text-[10px] font-bold text-amber-300" title="Valid Match Available">★</span>' : ''}
+          ${isHint ? '<span class="text-[10px] font-bold text-amber-300">★</span>' : ''}
         </div>
-
         <div class="portrait-frame mx-1">
-          <img
-            data-photo-id="${card.id}"
-            src="${cachedUrl}"
-            alt="${card.name}"
-            loading="lazy"
-            class="portrait-img ${hasPhoto ? 'opacity-100' : 'opacity-0'}"
-            onerror="this.classList.remove('opacity-100'); this.classList.add('opacity-0'); if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-          />
-          <div class="portrait-fallback absolute inset-0 flex flex-col items-center justify-center p-2" style="display: ${hasPhoto ? 'none' : 'flex'};">
-            <svg class="w-11 h-11 opacity-45" viewBox="0 0 64 64" fill="currentColor" style="color: var(--cat-color);">
-              <circle cx="32" cy="22" r="12" />
-              <path d="M12 58c0-11 9-20 20-20s20 9 20 20" />
-            </svg>
-            <span class="font-display font-bold text-sm text-white/90 -mt-2 tracking-wider">${card.initials}</span>
+          <img data-photo-id="${card.id}" src="${cachedUrl}" alt="${card.name}" loading="lazy"
+            class="portrait-img ${cachedUrl ? 'opacity-100' : 'opacity-0'}"
+            onerror="this.classList.remove('opacity-100'); this.classList.add('opacity-0'); if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+          <div class="portrait-fallback absolute inset-0 flex flex-col items-center justify-center p-2" style="display:${cachedUrl ? 'none' : 'flex'};">
+            <span class="font-display font-bold text-sm text-white/90 tracking-wider">${card.initials}</span>
           </div>
-          ${!compact ? `<button type="button" class="inspect-btn" title="Zoom card & view movies">&#128269;</button>` : ''}
+          ${!compact ? '<button type="button" class="inspect-btn" title="Zoom card">&#128269;</button>' : ''}
         </div>
-
         <div class="text-center px-1.5 z-10">
-          <div class="font-display font-bold text-white leading-tight truncate ${isCenter ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs'}">
-            ${card.name}
-          </div>
+          <div class="font-display font-bold text-white leading-tight truncate ${isCenter ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs'}">${card.name}</div>
           <div class="text-[8px] sm:text-[9px] text-zinc-400 truncate mt-0.5">${card.tag}</div>
         </div>
       `;
@@ -1491,135 +1341,130 @@
           openInspectModal(card);
         });
       }
-
-      if (playable && onClick) {
-        el.addEventListener('click', () => onClick(card.id));
-      }
-
-      if (!hasPhoto) fetchPortraitForCard(card);
+      if (playable && onClick) el.addEventListener('click', () => onClick(card.id));
+      if (!cachedUrl) fetchPortraitForCard(card);
       return el;
     }
 
     function renderGame() {
       const curPlayer = state.players[state.turnIndex];
       const centerCard = getCardById(state.centerCard);
+      const myIdx = getMyPlayerIndex();
+      const myPlayer = myIdx >= 0 ? state.players[myIdx] : null;
+      const myTurn = isMyTurn();
 
       document.getElementById('deckCountTop').textContent = state.deck.length;
       document.getElementById('deckCountPile').textContent = `${state.deck.length} left`;
       document.getElementById('discardCountTop').textContent = state.discardPile.length;
 
-      // Render 2–8 Players Bar
       const bar = document.getElementById('playersBar');
       bar.innerHTML = '';
       state.players.forEach((p, idx) => {
-        const isActive = idx === state.turnIndex;
+        const isActive = idx === state.turnIndex && state.status === 'playing';
         const chip = document.createElement('div');
-        chip.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl border shrink-0 transition ${
-          isActive
-            ? 'bg-amber-400/15 border-amber-400/60 shadow-md shadow-amber-500/15'
-            : 'bg-zinc-900/70 border-white/10 opacity-80'
+        chip.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl border shrink-0 ${
+          isActive ? 'bg-amber-400/15 border-amber-400/60' : 'bg-zinc-900/70 border-white/10 opacity-80'
         }`;
         chip.innerHTML = `
           <span class="w-2 h-2 rounded-full ${isActive ? 'bg-amber-400 animate-pulse' : 'bg-zinc-600'}"></span>
-          <span class="text-xs font-semibold ${isActive ? 'text-white' : 'text-zinc-300'}">${p.name}</span>
-          ${p.isCpu ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">CPU</span>' : ''}
-          <span class="text-xs font-display font-bold ${isActive ? 'text-amber-300' : 'text-zinc-400'}">${p.hand.length}</span>
+          <span class="text-xs font-semibold text-white">${p.name}${p.id === myId ? ' (You)' : ''}</span>
+          <span class="text-xs font-display font-bold text-amber-300">${(p.hand || []).length}</span>
         `;
         bar.appendChild(chip);
       });
 
-      // Center Card
       const centerSlot = document.getElementById('centerCardSlot');
       centerSlot.innerHTML = '';
       if (centerCard) centerSlot.appendChild(createCardElement(centerCard, { isCenter: true }));
 
-      // History pills
       const histEl = document.getElementById('comboHistory');
       histEl.innerHTML = '';
       state.history.slice(-4).reverse().forEach(h => {
         const pill = document.createElement('span');
         pill.className = 'text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full bg-zinc-900/90 border border-white/10 text-zinc-300';
-        pill.innerHTML = `<strong class="text-amber-300">${h.movie}</strong> <span class="text-zinc-500">•</span> ${h.combo}`;
+        pill.innerHTML = `<strong class="text-amber-300">${h.movie}</strong> • ${h.combo}`;
         histEl.appendChild(pill);
       });
-
-      // Active Player Hand
-      const canInteract = !state.gameOver && !state.busy && !curPlayer.isCpu;
-      document.getElementById('playerLabel').textContent = curPlayer.isCpu
-        ? `${curPlayer.name} (CPU) is thinking...`
-        : `${curPlayer.name}'s Hand`;
-      document.getElementById('playerCount').textContent = curPlayer.hand.length;
 
       const handEl = document.getElementById('playerHand');
       handEl.innerHTML = '';
       let validCount = 0;
 
-      if (curPlayer.isCpu) {
-        // Show face-down backs while CPU thinks
-        curPlayer.hand.forEach(() => {
-          const back = document.createElement('div');
-          back.className = 'w-28 h-40 sm:w-32 sm:h-44 rounded-2xl card-back shrink-0 flex items-center justify-center text-amber-400/70 font-display font-bold text-xs';
-          back.textContent = 'TFI';
-          handEl.appendChild(back);
-        });
-      } else {
-        curPlayer.hand.forEach(cardId => {
-          const card = getCardById(cardId);
-          const isMatch = getSharedMovies(cardId, state.centerCard).length > 0;
-          if (isMatch) validCount++;
-          const el = createCardElement(card, {
-            playable: canInteract,
-            isHint: state.hintsOn && canInteract && isMatch,
-            onClick: openVerifyModal
-          });
-          handEl.appendChild(el);
-        });
-      }
+      document.getElementById('playerLabel').textContent = myTurn
+        ? `Your Turn (${myPlayer?.name || 'You'})`
+        : curPlayer
+          ? `Waiting for ${curPlayer.name}'s turn...`
+          : 'Your Hand';
+
+      const myHand = myPlayer ? (myPlayer.hand || []) : [];
+      document.getElementById('playerCount').textContent = myHand.length;
+
+      myHand.forEach(cardId => {
+        const card = getCardById(cardId);
+        if (!card) return;
+        const isMatch = getSharedMovies(cardId, state.centerCard).length > 0;
+        if (isMatch) validCount++;
+        handEl.appendChild(createCardElement(card, {
+          playable: myTurn && !roomCtx.saving,
+          isHint: state.options.hintsOn && myTurn && isMatch,
+          onClick: openVerifyModal
+        }));
+      });
 
       const validBadge = document.getElementById('validCountBadge');
-      if (state.hintsOn && canInteract) {
+      if (state.options.hintsOn && myTurn) {
         validBadge.textContent = validCount === 1 ? '1 match' : `${validCount} matches`;
-        validBadge.className = validCount > 0
-          ? 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-          : 'text-[11px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30';
+        validBadge.className = `text-[11px] px-2 py-0.5 rounded-full border ${
+          validCount > 0 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-red-500/15 text-red-300 border-red-500/30'
+        }`;
       } else {
         validBadge.className = 'hidden';
       }
 
-      document.getElementById('hintToggleBtn').textContent = state.hintsOn ? 'Hints: ON' : 'Hints: OFF';
+      document.getElementById('drawDeckBtn').disabled = !myTurn;
+      document.getElementById('drawPassBtn').disabled = !myTurn;
+      document.getElementById('hintToggleBtn').textContent = state.options.hintsOn ? 'Hints: ON' : 'Hints: OFF';
       document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
     }
 
-    /*************************************************************************
-     * 10. MOVIE VERIFICATION MODAL (AI JUDGE)
-     *************************************************************************/
-    function openVerifyModal(cardId) {
-      if (state.gameOver || state.busy) return;
-      const curPlayer = state.players[state.turnIndex];
-      if (curPlayer.isCpu) return;
+    function openInspectModal(card) {
+      const movies = getMoviesForCard(card.id);
+      const cachedUrl = photoCache[card.id] || '';
+      document.getElementById('inspectContent').innerHTML = `
+        <div class="w-40 h-52 rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-900 mb-3">
+          ${cachedUrl ? `<img src="${cachedUrl}" alt="${card.name}" class="w-full h-full object-cover object-top" />` : `<div class="w-full h-full flex items-center justify-center font-display font-bold text-2xl text-amber-300">${card.initials}</div>`}
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">${card.name}</h3>
+        <p class="text-xs text-zinc-400 mb-3">${card.tag}</p>
+        <div class="flex flex-wrap gap-1.5 justify-center max-h-28 overflow-y-auto custom-scroll">
+          ${movies.map(m => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-zinc-800 border border-white/10 text-zinc-200">${m.title} (${m.year})</span>`).join('')}
+        </div>
+      `;
+      const modal = document.getElementById('inspectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
+    function openVerifyModal(cardId) {
+      if (!isMyTurn() || roomCtx.saving) return;
       state.selectedCardId = cardId;
       const tableCard = getCardById(state.centerCard);
       const selectedCard = getCardById(cardId);
-
-      const tableSlot = document.getElementById('verifyTableCardSlot');
-      const selSlot = document.getElementById('verifySelectedCardSlot');
-      tableSlot.innerHTML = '';
-      selSlot.innerHTML = '';
-      tableSlot.appendChild(createCardElement(tableCard, { compact: true }));
-      selSlot.appendChild(createCardElement(selectedCard, { compact: true }));
-
-      const verdictBox = document.getElementById('aiVerdictBox');
-      verdictBox.classList.add('hidden');
-      verdictBox.innerHTML = '';
-
+      const tSlot = document.getElementById('verifyTableCardSlot');
+      const sSlot = document.getElementById('verifySelectedCardSlot');
+      tSlot.innerHTML = '';
+      sSlot.innerHTML = '';
+      tSlot.appendChild(createCardElement(tableCard, { compact: true }));
+      sSlot.appendChild(createCardElement(selectedCard, { compact: true }));
+      document.getElementById('aiVerdictBox').classList.add('hidden');
+      document.getElementById('challengeOverrideRow').classList.add('hidden');
+      document.getElementById('challengeOverrideRow').classList.remove('flex');
       const input = document.getElementById('movieInput');
       input.value = '';
-
       const modal = document.getElementById('verifyModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => input.focus(), 80);
+      setTimeout(() => input.focus(), 60);
     }
 
     function closeVerifyModal() {
@@ -1629,140 +1474,170 @@
       state.selectedCardId = null;
     }
 
-    function handleVerifySubmit(e) {
-      e.preventDefault();
-      if (!state.selectedCardId || state.gameOver) return;
+    async function commitPlayCard(cardId, movieLabel) {
+      const myIdx = getMyPlayerIndex();
+      if (myIdx < 0 || !isMyTurn()) return;
+      const me = state.players[myIdx];
+      const cardObj = getCardById(cardId);
+      const idx = me.hand.indexOf(cardId);
+      if (idx > -1) me.hand.splice(idx, 1);
 
+      state.discardPile.push(state.centerCard);
+      state.centerCard = cardId;
+      state.stats.moviesNamed++;
+      state.history.push({ movie: movieLabel, combo: `${me.name}: ${cardObj.name}` });
+      state.moveSeq++;
+      state.lastMoveSummary = `✅ <strong>${me.name}</strong> matched <strong class="text-amber-300">${movieLabel}</strong> (${cardObj.name})`;
+
+      if (me.hand.length === 0) {
+        state.status = 'ended';
+        state.winnerId = me.id;
+        stopClock();
+      } else {
+        state.turnIndex = (state.turnIndex + 1) % state.players.length;
+        state.stats.totalTurns++;
+        state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+      }
+
+      playSfx('match');
+      closeVerifyModal();
+      await syncRoomState();
+      renderGame();
+      if (state.status === 'ended') showWinnerModal(me);
+      else startClockFromDeadline();
+    }
+
+    async function handleVerifySubmit(e) {
+      e.preventDefault();
+      if (!state.selectedCardId || !isMyTurn()) return;
       const input = document.getElementById('movieInput');
       const verdictBox = document.getElementById('aiVerdictBox');
-      const curPlayer = state.players[state.turnIndex];
-      const tableCard = getCardById(state.centerCard);
-      const selectedCard = getCardById(state.selectedCardId);
-
       const result = verifyMovieAnswer(input.value, state.centerCard, state.selectedCardId);
 
       if (result.ok) {
-        document.getElementById('challengeOverrideRow').classList.add('hidden');
-        document.getElementById('challengeOverrideRow').classList.remove('flex');
-        playSfx('match');
         verdictBox.className = 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border bg-emerald-950/60 border-emerald-400/60 text-emerald-200';
-        verdictBox.innerHTML = `✅ <strong>AI Verdict: Blockbuster Match!</strong> <em>${result.movie.title}</em> (${result.movie.year}) — ${tableCard.name} + ${selectedCard.name}`;
+        verdictBox.innerHTML = `✅ Blockbuster Match: <strong>${result.movie.title}</strong> (${result.movie.year})`;
         verdictBox.classList.remove('hidden');
-
-        // Remove card from hand & place on table
-        const idx = curPlayer.hand.indexOf(state.selectedCardId);
-        if (idx > -1) curPlayer.hand.splice(idx, 1);
-        state.discardPile.push(state.centerCard);
-        state.centerCard = state.selectedCardId;
-        state.stats.moviesNamed++;
-        state.history.push({ movie: result.movie.title, combo: `${curPlayer.name}: ${selectedCard.name}` });
-        publishSnapshot();
-
-        setToast(`✅ <strong>${curPlayer.name}</strong> matched <strong class="text-amber-300">${result.movie.title}</strong> (${result.movie.year})!`, 'match');
-
-        setTimeout(() => {
-          closeVerifyModal();
-          renderGame();
-          const slotChild = document.getElementById('centerCardSlot').firstElementChild;
-          if (slotChild) slotChild.classList.add('flash-match');
-
-          if (curPlayer.hand.length === 0) {
-            finishGame(curPlayer);
-          } else {
-            advanceTurn(true);
-          }
-        }, 700);
+        const chosenId = state.selectedCardId;
+        setTimeout(() => commitPlayCard(chosenId, result.movie.title), 350);
       } else {
         playSfx('error');
         verdictBox.className = 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border bg-red-950/60 border-red-400/60 text-red-200 shake';
-        let hintText = '';
-        if (state.hintsOn && result.hintMovie) {
-          hintText = `<div class="mt-1 text-amber-300 text-[11px]">💡 Hint: Starts with "<strong>${result.hintMovie.title.slice(0, 2)}...</strong>" (${result.hintMovie.year})</div>`;
-        }
-        verdictBox.innerHTML = `❌ <strong>AI Verdict:</strong> ${result.reason}${hintText}`;
+        const hint = (state.options.hintsOn && result.hintMovie)
+          ? `<div class="mt-1 text-amber-300 text-[11px]">💡 Hint: ${result.hintMovie.title.slice(0, 2)}... (${result.hintMovie.year})</div>`
+          : '';
+        verdictBox.innerHTML = `❌ ${result.reason}${hint}`;
         verdictBox.classList.remove('hidden');
-
-        const overrideRow = document.getElementById('challengeOverrideRow');
-        overrideRow.classList.remove('hidden');
-        overrideRow.classList.add('flex');
+        const row = document.getElementById('challengeOverrideRow');
+        row.classList.remove('hidden');
+        row.classList.add('flex');
       }
     }
 
-    // Draw a card from the deck (reshuffling discard if needed) and advance the turn
-    function handleDrawAndPass() {
-      if (state.gameOver || state.busy) return;
-      const curPlayer = state.players[state.turnIndex];
-      if (!curPlayer || curPlayer.isCpu) return;
-
+    async function handleDrawAndPass() {
+      if (!isMyTurn() || roomCtx.saving) return;
+      const me = state.players[state.turnIndex];
       closeVerifyModal();
       refillDeckIfNeeded();
-
-      if (state.deck.length > 0) {
-        const drawnId = state.deck.pop();
-        curPlayer.hand.push(drawnId);
-        playSfx('draw');
-        setToast(`<strong>${curPlayer.name}</strong> drew a card and passed the turn.`, 'neutral');
-      } else {
-        setToast(`Deck is empty! <strong>${curPlayer.name}</strong> passed the turn.`, 'neutral');
-      }
-
-      publishSnapshot();
-      advanceTurn(true);
+      if (state.deck.length > 0) me.hand.push(state.deck.pop());
+      state.turnIndex = (state.turnIndex + 1) % state.players.length;
+      state.stats.totalTurns++;
+      state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+      state.moveSeq++;
+      state.lastMoveSummary = `<strong>${me.name}</strong> drew a card and passed.`;
+      playSfx('draw');
+      await syncRoomState();
+      renderGame();
+      startClockFromDeadline();
     }
 
-    document.getElementById('challengeOverrideBtn').addEventListener('click', () => {
-      if (!state.selectedCardId || state.gameOver) return;
-      const customMovie = (document.getElementById('movieInput').value || '').trim() || 'Challenge Combo';
-      const curPlayer = state.players[state.turnIndex];
-      const selectedCard = getCardById(state.selectedCardId);
-      const idx = curPlayer.hand.indexOf(state.selectedCardId);
-      if (idx > -1) curPlayer.hand.splice(idx, 1);
-      state.discardPile.push(state.centerCard);
-      state.centerCard = state.selectedCardId;
-      state.stats.moviesNamed++;
-      state.history.push({ movie: `${customMovie} ★`, combo: `${curPlayer.name}: ${selectedCard.name}` });
-      document.getElementById('challengeOverrideRow').classList.add('hidden');
-      document.getElementById('challengeOverrideRow').classList.remove('flex');
-      playSfx('match');
-      publishSnapshot();
-      closeVerifyModal();
+    async function handleSkipPlayer() {
+      if (!state.timerExpired || state.status !== 'playing' || roomCtx.saving) return;
+      const skipped = state.players[state.turnIndex];
+      if (!skipped) return;
+      if (state.options.skipPenalty) {
+        refillDeckIfNeeded();
+        if (state.deck.length > 0) skipped.hand.push(state.deck.pop());
+      }
+      state.stats.skips++;
+      state.stats.totalTurns++;
+      state.turnIndex = (state.turnIndex + 1) % state.players.length;
+      state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+      state.moveSeq++;
+      state.lastMoveSummary = `⏭️ <strong>${skipped.name}</strong> was skipped after timeout.`;
+      playSfx('skip');
+      await syncRoomState();
       renderGame();
-      if (curPlayer.hand.length === 0) finishGame(curPlayer);
-      else advanceTurn(true);
+      startClockFromDeadline();
+    }
+
+    function showWinnerModal(winner) {
+      document.getElementById('endTitle').textContent = `${winner.name} Wins!`;
+      document.getElementById('statMovies').textContent = state.stats.moviesNamed || 0;
+      document.getElementById('statSkips').textContent = state.stats.skips || 0;
+      document.getElementById('statTurns').textContent = state.stats.totalTurns || 0;
+      document.getElementById('playAgainBtn').classList.toggle('hidden', !isHost());
+      const modal = document.getElementById('endModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Event wiring
+    document.getElementById('lobbyCreateRoomBtn').addEventListener('click', createRoom);
+    document.getElementById('lobbyJoinRoomBtn').addEventListener('click', () => joinRoom());
+    document.getElementById('lobbyCopyLinkBtn').addEventListener('click', copyInviteLink);
+    document.getElementById('headerCopyBtn').addEventListener('click', copyInviteLink);
+    document.getElementById('lobbyLeaveRoomBtn').addEventListener('click', () => {
+      window.tfiCloud?.unsubscribe();
+      roomCtx.code = '';
+      roomCtx.doc = null;
+      setRoomUrl('');
+      renderLobbyUI();
     });
-    document.getElementById('lobbyHintsToggle').addEventListener('click', () => {
-      lobbyConfig.hintsOn = !lobbyConfig.hintsOn;
-      renderLobby();
+
+    document.getElementById('optHandSize').addEventListener('change', async (e) => {
+      if (!isHost()) return;
+      state.options.handSize = Number(e.target.value) || 6;
+      await syncRoomState();
     });
-    document.getElementById('lobbyPenaltyToggle').addEventListener('click', () => {
-      lobbyConfig.skipPenalty = !lobbyConfig.skipPenalty;
-      renderLobby();
+    document.getElementById('optTimerSec').addEventListener('change', async (e) => {
+      if (!isHost()) return;
+      state.options.timerSec = Number(e.target.value) || 45;
+      await syncRoomState();
     });
-    document.getElementById('startGameBtn').addEventListener('click', startGame);
+    document.getElementById('optHintsBtn').addEventListener('click', async () => {
+      if (!isHost()) return;
+      state.options.hintsOn = !state.options.hintsOn;
+      renderLobbyUI();
+      await syncRoomState();
+    });
+    document.getElementById('optPenaltyBtn').addEventListener('click', async () => {
+      if (!isHost()) return;
+      state.options.skipPenalty = !state.options.skipPenalty;
+      renderLobbyUI();
+      await syncRoomState();
+    });
+
+    document.getElementById('startGameBtn').addEventListener('click', startMatchAsHost);
     document.getElementById('openLobbyBtn').addEventListener('click', () => {
-      stopTurnTimer();
-      renderLobby();
+      renderLobbyUI();
       document.getElementById('lobbyScreen').classList.remove('hidden');
     });
 
-    // Gameplay
     document.getElementById('drawDeckBtn').addEventListener('click', handleDrawAndPass);
     document.getElementById('drawPassBtn').addEventListener('click', handleDrawAndPass);
     document.getElementById('skipPlayerBtn').addEventListener('click', handleSkipPlayer);
 
-    document.getElementById('readyTurnBtn').addEventListener('click', () => {
-      document.getElementById('turnBannerModal').classList.add('hidden');
-      document.getElementById('turnBannerModal').classList.remove('flex');
-      startTurnTimer();
+    document.getElementById('verifyForm').addEventListener('submit', handleVerifySubmit);
+    document.getElementById('closeVerifyBtn').addEventListener('click', closeVerifyModal);
+    document.getElementById('challengeOverrideBtn').addEventListener('click', () => {
+      if (!state.selectedCardId || !isMyTurn()) return;
+      const custom = (document.getElementById('movieInput').value || '').trim() || 'Challenge Combo';
+      commitPlayCard(state.selectedCardId, `${custom} ★`);
     });
 
-    document.getElementById('verifyForm').addEventListener('submit', handleVerifySubmit);
-    const verifyDrawBtn = document.getElementById('verifyDrawBtn');
-    if (verifyDrawBtn) verifyDrawBtn.addEventListener('click', handleDrawAndPass);
-    document.getElementById('closeVerifyBtn').addEventListener('click', closeVerifyModal);
-
     document.getElementById('hintToggleBtn').addEventListener('click', () => {
-      state.hintsOn = !state.hintsOn;
+      state.options.hintsOn = !state.options.hintsOn;
       renderGame();
     });
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
@@ -1770,888 +1645,55 @@
       renderGame();
     });
 
-    // Modals
     const rulesModal = document.getElementById('rulesModal');
     const closeRules = () => { rulesModal.classList.add('hidden'); rulesModal.classList.remove('flex'); };
     document.getElementById('rulesBtn').addEventListener('click', () => { rulesModal.classList.remove('hidden'); rulesModal.classList.add('flex'); });
     document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
     document.getElementById('gotItRulesBtn').addEventListener('click', closeRules);
-    rulesModal.addEventListener('click', (e) => { if (e.target === rulesModal) closeRules(); });
 
     const inspectModal = document.getElementById('inspectModal');
     document.getElementById('closeInspectBtn').addEventListener('click', () => { inspectModal.classList.add('hidden'); inspectModal.classList.remove('flex'); });
-    inspectModal.addEventListener('click', (e) => { if (e.target === inspectModal) { inspectModal.classList.add('hidden'); inspectModal.classList.remove('flex'); } });
 
-    document.getElementById('playAgainBtn').addEventListener('click', startGame);
-    document.getElementById('changePlayersBtn').addEventListener('click', () => {
+    document.getElementById('playAgainBtn').addEventListener('click', async () => {
+      if (!isHost()) return;
+      state.status = 'lobby';
+      await syncRoomState();
+      await startMatchAsHost();
+    });
+    document.getElementById('backToLobbyBtn').addEventListener('click', () => {
       document.getElementById('endModal').classList.add('hidden');
       document.getElementById('endModal').classList.remove('flex');
-      renderLobby();
+      renderLobbyUI();
       document.getElementById('lobbyScreen').classList.remove('hidden');
     });
 
-    // Boot
-    window.addEventListener('load', () => {
+    window.onTfiCloudError = (err) => {
+      document.getElementById('lobbyStatusText').textContent = 'Firestore error: ' + err.message;
+    };
+
+    window.addEventListener('load', async () => {
+      prefetchAllPortraits();
       const params = new URLSearchParams(window.location.search);
       const roomParam = (params.get('room') || '').trim().toUpperCase();
       if (roomParam) {
-        attachRoomListener(roomParam);
-        setToast(`Joined Room <strong class="text-amber-300">${roomParam}</strong> — share <span class="underline">${getInviteUrl(roomParam)}</span> with friends!`, 'neutral');
+        document.getElementById('lobbyCodeInput').value = roomParam;
+        const waitCloud = setInterval(async () => {
+          if (window.tfiCloud?.enabled) {
+            clearInterval(waitCloud);
+            const existing = await window.tfiCloud.loadRoom(roomParam);
+            if (existing) {
+              roomCtx.code = roomParam;
+              window.tfiCloud.subscribeRoom(roomParam, applyRemoteRoomDoc);
+              applyRemoteRoomDoc(existing);
+              document.getElementById('lobbyStatusText').textContent = 'Enter your name and tap Join to enter the room.';
+            }
+          }
+        }, 150);
+        setTimeout(() => clearInterval(waitCloud), 6000);
+      } else {
+        renderLobbyUI();
       }
-      renderLobby();
-      prefetchAllPortraits();
     });
   </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    onSnapshot,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-  // Paste the config object from Firebase Console -> Project settings -> Your apps
-  const firebaseConfig = {
-    apiKey: "AIzaSyASyzR3A4chR7trHp6G4ORGBQIrrNSo5FU",
-    authDomain: "tfi-combo-clash.firebaseapp.com",
-    projectId: "tfi-combo-clash",
-    storageBucket: "tfi-combo-clash.firebasestorage.app",
-    messagingSenderId: "108797022830",
-    appId: "1:108797022830:web:3e6f162acd08c927c14c7f"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  let activeUnsub = null;
-  let lastWrittenRev = 0;
-
-  window.tfiCloud = {
-    enabled: true,
-
-    async saveRoom(roomCode, stateObj) {
-      if (!roomCode || !stateObj) return;
-      const code = String(roomCode).trim().toUpperCase();
-      const rev = (stateObj.rev || 0) + 1;
-      stateObj.rev = rev;
-      lastWrittenRev = rev;
-
-      await setDoc(
-        doc(db, "rooms", code),
-        {
-          ...stateObj,
-          roomCode: code,
-          updatedAt: serverTimestamp()
-        },
-        { merge: true }
-      );
-    },
-
-    async loadRoom(roomCode) {
-      const code = String(roomCode || "").trim().toUpperCase();
-      if (!code) return null;
-      const snap = await getDoc(doc(db, "rooms", code));
-      return snap.exists() ? snap.data() : null;
-    },
-
-    subscribeRoom(roomCode, onRemoteState) {
-      this.unsubscribe();
-      const code = String(roomCode || "").trim().toUpperCase();
-      if (!code) return;
-
-      activeUnsub = onSnapshot(doc(db, "rooms", code), (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data();
-        if (data.rev && data.rev === lastWrittenRev) return;
-        onRemoteState(data);
-      });
-    },
-
-    unsubscribe() {
-      if (typeof activeUnsub === "function") {
-        activeUnsub();
-        activeUnsub = null;
-      }
-    }
-  };
-</script>
-<!-- Floating Online Room Bar -->
-<div id="tfi-room-bar" style="
-  position: fixed; bottom: 12px; right: 12px; z-index: 9999;
-  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-  background: rgba(14, 14, 18, 0.92); backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 12px;
-  padding: 8px 10px; font-family: system-ui, sans-serif; color: #f5f5f5;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 13px;">
-  <button id="tfi-create-room-btn" style="
-    background: #d4af37; color: #111; border: none; border-radius: 8px;
-    padding: 6px 10px; font-weight: 700; cursor: pointer;">
-    Create Room
-  </button>
-  <input id="tfi-room-code-input" placeholder="CODE" maxlength="6" style="
-    width: 68px; text-transform: uppercase; background: #1c1c24;
-    border: 1px solid #3a3a4a; border-radius: 8px; color: #fff;
-    padding: 6px 8px; font-weight: 600; text-align: center;" />
-  <button id="tfi-join-room-btn" style="
-    background: #2b2b38; color: #fff; border: 1px solid #4a4a5e;
-    border-radius: 8px; padding: 6px 10px; cursor: pointer;">
-    Join
-  </button>
-  <button id="tfi-copy-link-btn" style="
-    display: none; background: #1e3a2f; color: #7ef2b6;
-    border: 1px solid #2e6b52; border-radius: 8px; padding: 6px 10px;
-    cursor: pointer;">
-    Copy Link
-  </button>
-  <span id="tfi-room-status" style="color: #aaa; font-size: 12px;"></span>
-</div>
-
-<script>
-  (function () {
-    const createBtn = document.getElementById("tfi-create-room-btn");
-    const joinBtn = document.getElementById("tfi-join-room-btn");
-    const copyBtn = document.getElementById("tfi-copy-link-btn");
-    const codeInput = document.getElementById("tfi-room-code-input");
-    const statusEl = document.getElementById("tfi-room-status");
-
-    function makeCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-    }
-
-    function setActiveRoom(code) {
-      codeInput.value = code;
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", code);
-      window.history.replaceState({}, "", url.toString());
-      copyBtn.style.display = "inline-block";
-      statusEl.textContent = "Room: " + code;
-
-      if (window.tfiCloud && window.tfiCloud.enabled) {
-        window.tfiCloud.subscribeRoom(code, (data) => {
-          statusEl.textContent = "Synced (" + code + ")";
-          if (typeof window.applyRemoteSnapshot === "function") {
-            window.applyRemoteSnapshot(data);
-          }
-        });
-      }
-    }
-
-    createBtn.addEventListener("click", async () => {
-      const code = makeCode();
-      setActiveRoom(code);
-      if (window.tfiCloud && window.tfiCloud.enabled) {
-        await window.tfiCloud.saveRoom(code, {
-          rev: 0,
-          createdAt: Date.now(),
-          status: "lobby"
-        });
-        statusEl.textContent = "Created: " + code;
-      } else {
-        statusEl.textContent = "Cloud not loaded";
-      }
-    });
-
-    joinBtn.addEventListener("click", async () => {
-      const code = (codeInput.value || "").trim().toUpperCase();
-      if (!code) return;
-      setActiveRoom(code);
-      if (window.tfiCloud && window.tfiCloud.enabled) {
-        const room = await window.tfiCloud.loadRoom(code);
-        statusEl.textContent = room ? "Joined: " + code : "No room found";
-      }
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      const url = window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        statusEl.textContent = "Link copied!";
-      } catch {
-        prompt("Copy this invite link:", url);
-      }
-    });
-
-    // Auto-fill if someone opened a ?room=CODE link
-    const params = new URLSearchParams(window.location.search);
-    const roomParam = params.get("room");
-    if (roomParam) {
-      codeInput.value = roomParam.toUpperCase();
-      setActiveRoom(roomParam.toUpperCase());
-    }
-  })();
-</script>
-
-<!-- Upgraded Multiplayer Room Bar & Sync Lobby -->
-<div id="tfi-room-bar" style="
-  position: fixed; bottom: 12px; right: 12px; z-index: 9999;
-  display: flex; flex-direction: column; gap: 6px; max-width: 310px;
-  background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 14px;
-  padding: 10px 12px; font-family: system-ui, sans-serif; color: #f5f5f5;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.65); font-size: 13px;">
-  
-  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-    <button id="tfi-create-room-btn" style="
-      background:#d4af37; color:#111; border:none; border-radius:8px;
-      padding:6px 10px; font-weight:700; cursor:pointer;">
-      Create Room
-    </button>
-    <input id="tfi-room-code-input" placeholder="CODE" maxlength="6" style="
-      width:66px; text-transform:uppercase; background:#1c1c24;
-      border:1px solid #3a3a4a; border-radius:8px; color:#fff;
-      padding:6px; font-weight:600; text-align:center;" />
-    <button id="tfi-join-room-btn" style="
-      background:#2b2b38; color:#fff; border:1px solid #4a4a5e;
-      border-radius:8px; padding:6px 10px; cursor:pointer;">
-      Join
-    </button>
-    <button id="tfi-copy-link-btn" style="
-      display:none; background:#1e3a2f; color:#7ef2b6;
-      border:1px solid #2e6b52; border-radius:8px; padding:6px 10px; cursor:pointer;">
-      Copy Link
-    </button>
-  </div>
-
-  <!-- Player Name Prompt (shown when joining or creating) -->
-  <div id="tfi-name-row" style="display:none; gap:6px; align-items:center;">
-    <input id="tfi-player-name-input" placeholder="Enter your name" maxlength="18" style="
-      flex:1; background:#1c1c24; border:1px solid #3a3a4a; border-radius:8px;
-      color:#fff; padding:6px 8px;" />
-    <button id="tfi-confirm-name-btn" style="
-      background:#d4af37; color:#111; border:none; border-radius:8px;
-      padding:6px 10px; font-weight:700; cursor:pointer;">
-      Save
-    </button>
-  </div>
-
-  <!-- Synced Players List -->
-  <div id="tfi-players-box" style="display:none; font-size:12px; color:#ddd;
-    background:rgba(255,255,255,0.04); border-radius:8px; padding:6px 8px;">
-  </div>
-
-  <!-- Host-Only Controls -->
-  <div id="tfi-host-controls" style="display:none; gap:6px; align-items:center;">
-    <button id="tfi-start-game-btn" style="
-      flex:1; background:#22c55e; color:#0b1910; border:none; border-radius:8px;
-      padding:7px 10px; font-weight:700; cursor:pointer;">
-      Start Game (Host)
-    </button>
-  </div>
-
-  <div id="tfi-room-status" style="color:#aaa; font-size:11px;">Not in a room</div>
-</div>
-
-<script>
-  (function () {
-    const createBtn = document.getElementById("tfi-create-room-btn");
-    const joinBtn = document.getElementById("tfi-join-room-btn");
-    const copyBtn = document.getElementById("tfi-copy-link-btn");
-    const codeInput = document.getElementById("tfi-room-code-input");
-    const nameRow = document.getElementById("tfi-name-row");
-    const nameInput = document.getElementById("tfi-player-name-input");
-    const confirmNameBtn = document.getElementById("tfi-confirm-name-btn");
-    const playersBox = document.getElementById("tfi-players-box");
-    const hostControls = document.getElementById("tfi-host-controls");
-    const startBtn = document.getElementById("tfi-start-game-btn");
-    const statusEl = document.getElementById("tfi-room-status");
-
-    // Unique ID for this phone/browser tab
-    let myId = localStorage.getItem("tfi_player_id");
-    if (!myId) {
-      myId = "p_" + Math.random().toString(36).slice(2, 9);
-      localStorage.setItem("tfi_player_id", myId);
-    }
-
-    let myName = localStorage.getItem("tfi_player_name") || "";
-    let activeCode = "";
-    let latestRoom = null;
-    let gameStartedLocally = false;
-
-    function makeCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-    }
-
-    function isHost() {
-      return latestRoom && latestRoom.hostId === myId;
-    }
-
-    function renderRoomUI(room) {
-      if (!room) return;
-      latestRoom = room;
-      const players = Array.isArray(room.players) ? room.players : [];
-
-      playersBox.style.display = "block";
-      playersBox.innerHTML =
-        `<strong style="color:#d4af37;">Players (${players.length})</strong><br>` +
-        players.map((p) =>
-          `${p.name}${p.id === room.hostId ? " (Host)" : ""}${p.id === myId ? " — You" : ""}`
-        ).join("<br>");
-
-      // Only the Host sees Start Game while in lobby
-      hostControls.style.display = (isHost() && room.status === "lobby") ? "flex" : "none";
-
-      // Lock options for non-host players
-      if (!isHost()) {
-        statusEl.textContent = room.status === "playing"
-          ? `Game Started (${activeCode})`
-          : `Waiting for Host (${activeCode})`;
-      } else {
-        statusEl.textContent = room.status === "playing"
-          ? `Live Match (${activeCode})`
-          : `You are Host (${activeCode})`;
-      }
-
-      // Trigger your game start when Host clicks Start Game
-      if (room.status === "playing" && !gameStartedLocally) {
-        gameStartedLocally = true;
-        if (typeof window.onTfiGameStart === "function") {
-          window.onTfiGameStart(room);
-        }
-      }
-
-      if (typeof window.applyRemoteSnapshot === "function") {
-        window.applyRemoteSnapshot(room);
-      }
-    }
-
-    function attachRoom(code) {
-      activeCode = code.toUpperCase();
-      codeInput.value = activeCode;
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", activeCode);
-      window.history.replaceState({}, "", url.toString());
-      copyBtn.style.display = "inline-block";
-
-      if (window.tfiCloud && window.tfiCloud.enabled) {
-        window.tfiCloud.subscribeRoom(activeCode, (data) => {
-          renderRoomUI(data);
-        });
-      }
-    }
-
-    async function saveMyPlayerToRoom(name) {
-      if (!activeCode || !window.tfiCloud) return;
-      const room = await window.tfiCloud.loadRoom(activeCode);
-      if (!room) {
-        statusEl.textContent = "Room not found";
-        return;
-      }
-      const players = Array.isArray(room.players) ? [...room.players] : [];
-      const existing = players.find((p) => p.id === myId);
-      if (existing) {
-        existing.name = name;
-      } else {
-        players.push({ id: myId, name });
-      }
-      room.players = players;
-      await window.tfiCloud.saveRoom(activeCode, room);
-      nameRow.style.display = "none";
-      renderRoomUI(room);
-    }
-
-    createBtn.addEventListener("click", async () => {
-      if (!window.tfiCloud || !window.tfiCloud.enabled) {
-        statusEl.textContent = "Firebase not loaded";
-        return;
-      }
-      const hostName = myName || prompt("Enter your name (Host):") || "Host";
-      myName = hostName.trim();
-      localStorage.setItem("tfi_player_name", myName);
-
-      const code = makeCode();
-      gameStartedLocally = false;
-      attachRoom(code);
-
-      const newRoom = {
-        rev: 0,
-        hostId: myId,
-        status: "lobby",
-        players: [{ id: myId, name: myName }],
-        createdAt: Date.now()
-      };
-      await window.tfiCloud.saveRoom(code, newRoom);
-      renderRoomUI(newRoom);
-    });
-
-    joinBtn.addEventListener("click", async () => {
-      const code = (codeInput.value || "").trim().toUpperCase();
-      if (!code) return;
-      attachRoom(code);
-      const room = await window.tfiCloud.loadRoom(code);
-      if (!room) {
-        statusEl.textContent = "No room found";
-        return;
-      }
-      nameInput.value = myName;
-      nameRow.style.display = "flex";
-      nameInput.focus();
-      renderRoomUI(room);
-    });
-
-    confirmNameBtn.addEventListener("click", async () => {
-      const entered = (nameInput.value || "").trim();
-      if (!entered) return;
-      myName = entered;
-      localStorage.setItem("tfi_player_name", myName);
-      await saveMyPlayerToRoom(myName);
-    });
-
-    startBtn.addEventListener("click", async () => {
-      if (!isHost() || !latestRoom) return;
-      const updated = {
-        ...latestRoom,
-        status: "playing",
-        startedAt: Date.now()
-      };
-      await window.tfiCloud.saveRoom(activeCode, updated);
-      renderRoomUI(updated);
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        statusEl.textContent = "Link copied!";
-      } catch {
-        prompt("Copy this invite link:", window.location.href);
-      }
-    });
-
-    // Auto-open name prompt when a friend clicks ?room=CODE
-    const roomParam = new URLSearchParams(window.location.search).get("room");
-    if (roomParam) {
-      attachRoom(roomParam);
-      setTimeout(async () => {
-        if (!window.tfiCloud) return;
-        const room = await window.tfiCloud.loadRoom(roomParam);
-        if (room) {
-          renderRoomUI(room);
-          const alreadyIn = (room.players || []).some((p) => p.id === myId);
-          if (!alreadyIn) {
-            nameInput.value = myName;
-            nameRow.style.display = "flex";
-          }
-        }
-      }, 600);
-    }
-  })();
-</script>
-
-  <!-- Built-in Mobile-First Room Bar & Full Move Sync -->
-<div id="tfi-room-shell" style="
-  position: fixed; top: 10px; right: 10px; z-index: 9999;
-  font-family: system-ui, -apple-system, sans-serif; color: #f5f5f5;">
-
-  <!-- Compact pill (doesn't block gameplay on open) -->
-  <button id="tfi-room-toggle" type="button" style="
-    min-height: 44px; padding: 0 14px; border-radius: 999px;
-    background: rgba(14, 14, 18, 0.94); color: #d4af37;
-    border: 1px solid rgba(212, 175, 55, 0.65); font-weight: 700;
-    font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
-    display: inline-flex; align-items: center; gap: 8px; touch-action: manipulation;">
-    <span id="tfi-pill-dot" style="width:8px;height:8px;border-radius:50%;background:#71717a;"></span>
-    <span id="tfi-pill-label">Room</span>
-  </button>
-
-  <!-- Expandable Room Drawer -->
-  <div id="tfi-room-drawer" style="
-    display: none; margin-top: 8px; width: min(340px, calc(100vw - 20px));
-    max-height: calc(100vh - 76px); overflow-y: auto;
-    background: rgba(12, 12, 16, 0.97); backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 16px;
-    padding: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.75); font-size: 14px;">
-
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <button id="tfi-create-room-btn" type="button" style="
-        flex:1; min-height:48px; background:#d4af37; color:#111; border:none;
-        border-radius:12px; font-weight:800; font-size:14px; cursor:pointer; touch-action:manipulation;">
-        Create Room
-      </button>
-      <button id="tfi-copy-link-btn" type="button" style="
-        display:none; min-height:48px; padding:0 14px; background:#1e3a2f; color:#7ef2b6;
-        border:1px solid #2e6b52; border-radius:12px; font-weight:700; cursor:pointer; touch-action:manipulation;">
-        Copy Link
-      </button>
-    </div>
-
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input id="tfi-room-code-input" placeholder="ROOM CODE" maxlength="6" style="
-        flex:1; min-height:46px; text-transform:uppercase; background:#1b1b23;
-        border:1px solid #3c3c4d; border-radius:10px; color:#fff;
-        padding:0 10px; font-weight:700; letter-spacing:2px; text-align:center; font-size:15px;" />
-      <button id="tfi-join-room-btn" type="button" style="
-        min-height:46px; padding:0 16px; background:#2b2b38; color:#fff;
-        border:1px solid #4d4d63; border-radius:10px; font-weight:700; cursor:pointer; touch-action:manipulation;">
-        Join
-      </button>
-    </div>
-
-    <!-- Name prompt -->
-    <div id="tfi-name-row" style="display:none; gap:8px; margin-bottom:10px;">
-      <input id="tfi-player-name-input" placeholder="Your name" maxlength="18" style="
-        flex:1; min-height:46px; background:#1b1b23; border:1px solid #3c3c4d;
-        border-radius:10px; color:#fff; padding:0 12px; font-size:15px;" />
-      <button id="tfi-confirm-name-btn" type="button" style="
-        min-height:46px; padding:0 16px; background:#d4af37; color:#111;
-        border:none; border-radius:10px; font-weight:800; cursor:pointer; touch-action:manipulation;">
-        Save
-      </button>
-    </div>
-
-    <!-- Host-only options -->
-    <div id="tfi-options-box" style="
-      display:none; background:rgba(255,255,255,0.04); border-radius:12px;
-      padding:10px; margin-bottom:10px; font-size:13px;">
-      <div style="color:#d4af37; font-weight:700; margin-bottom:6px;">Host Options</div>
-      <label style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-        <span>Turn Timer</span>
-        <select id="tfi-opt-timer" style="background:#1b1b23; color:#fff; border:1px solid #3c3c4d; border-radius:8px; padding:6px;">
-          <option value="45">45s</option>
-          <option value="60">60s</option>
-          <option value="30">30s</option>
-        </select>
-      </label>
-      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-        <input id="tfi-opt-ai" type="checkbox" checked style="width:18px;height:18px;" />
-        <span>AI combo verification</span>
-      </label>
-    </div>
-
-    <!-- Synced players -->
-    <div id="tfi-players-box" style="
-      display:none; background:rgba(255,255,255,0.04); border-radius:12px;
-      padding:10px; margin-bottom:10px; font-size:13px; line-height:1.5;">
-    </div>
-
-    <!-- Live move feed -->
-    <div id="tfi-move-feed" style="
-      display:none; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.25);
-      border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:12px; color:#f3e5ab;">
-    </div>
-
-    <!-- Big mobile Start button (Host only) -->
-    <button id="tfi-start-game-btn" type="button" style="
-      display:none; width:100%; min-height:54px; background:#22c55e; color:#08160d;
-      border:none; border-radius:14px; font-weight:900; font-size:16px;
-      letter-spacing:0.3px; cursor:pointer; touch-action:manipulation;">
-      START GAME
-    </button>
-
-    <div id="tfi-room-status" style="margin-top:8px; color:#a1a1aa; font-size:12px;">Not in a room</div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const toggleBtn = document.getElementById("tfi-room-toggle");
-    const drawer = document.getElementById("tfi-room-drawer");
-    const pillDot = document.getElementById("tfi-pill-dot");
-    const pillLabel = document.getElementById("tfi-pill-label");
-    const createBtn = document.getElementById("tfi-create-room-btn");
-    const joinBtn = document.getElementById("tfi-join-room-btn");
-    const copyBtn = document.getElementById("tfi-copy-link-btn");
-    const codeInput = document.getElementById("tfi-room-code-input");
-    const nameRow = document.getElementById("tfi-name-row");
-    const nameInput = document.getElementById("tfi-player-name-input");
-    const confirmNameBtn = document.getElementById("tfi-confirm-name-btn");
-    const optionsBox = document.getElementById("tfi-options-box");
-    const optTimer = document.getElementById("tfi-opt-timer");
-    const optAi = document.getElementById("tfi-opt-ai");
-    const playersBox = document.getElementById("tfi-players-box");
-    const moveFeed = document.getElementById("tfi-move-feed");
-    const startBtn = document.getElementById("tfi-start-game-btn");
-    const statusEl = document.getElementById("tfi-room-status");
-
-    let myId = localStorage.getItem("tfi_player_id");
-    if (!myId) {
-      myId = "p_" + Math.random().toString(36).slice(2, 9);
-      localStorage.setItem("tfi_player_id", myId);
-    }
-
-    let myName = localStorage.getItem("tfi_player_name") || "";
-    let activeCode = "";
-    let latestRoom = null;
-    let lastSeenMoveSeq = 0;
-    let gameStartedLocally = false;
-
-    function setDrawerOpen(open) {
-      drawer.style.display = open ? "block" : "none";
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      setDrawerOpen(drawer.style.display === "none");
-    });
-
-    function makeCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-    }
-
-    function isHost() {
-      return !!(latestRoom && latestRoom.hostId === myId);
-    }
-
-    function syncOptionsInputs(room) {
-      const opts = room.options || { timerSec: 45, aiVerify: true };
-      optTimer.value = String(opts.timerSec || 45);
-      optAi.checked = opts.aiVerify !== false;
-      const host = isHost();
-      optTimer.disabled = !host;
-      optAi.disabled = !host;
-      optionsBox.style.display = (host || room.status === "lobby") ? "block" : "none";
-    }
-
-    function renderRoomUI(room) {
-      if (!room) return;
-      latestRoom = room;
-
-      pillDot.style.background = room.status === "playing" ? "#22c55e" : "#d4af37";
-      pillLabel.textContent = activeCode ? `${activeCode} · ${(room.players || []).length}P` : "Room";
-
-      const players = Array.isArray(room.players) ? room.players : [];
-      playersBox.style.display = "block";
-      playersBox.innerHTML =
-        `<div style="color:#d4af37;font-weight:700;margin-bottom:4px;">Players (${players.length})</div>` +
-        players.map((p) =>
-          `<div>${p.name}${p.id === room.hostId ? " <b>(Host)</b>" : ""}${p.id === myId ? " <i>(You)</i>" : ""}</div>`
-        ).join("");
-
-      syncOptionsInputs(room);
-
-      const showStart = isHost() && room.status === "lobby";
-      startBtn.style.display = showStart ? "block" : "none";
-
-      if (room.lastMove && room.lastMove.seq && room.lastMove.seq !== lastSeenMoveSeq) {
-        lastSeenMoveSeq = room.lastMove.seq;
-        moveFeed.style.display = "block";
-        moveFeed.textContent = room.lastMove.summary || `${room.lastMove.playerName || "Player"} made a move`;
-        if (typeof window.onTfiRemoteMove === "function") {
-          window.onTfiRemoteMove(room.lastMove, room);
-        }
-      }
-
-      if (room.status === "playing") {
-        setDrawerOpen(false);
-        statusEl.textContent = `Live match (${activeCode})`;
-        if (!gameStartedLocally) {
-          gameStartedLocally = true;
-          if (typeof window.onTfiGameStart === "function") {
-            window.onTfiGameStart(room);
-          }
-        }
-      } else {
-        statusEl.textContent = isHost()
-          ? `Host lobby (${activeCode}) — tap START GAME when ready`
-          : `Waiting for Host (${activeCode})`;
-      }
-
-      if (typeof window.applyRemoteSnapshot === "function") {
-        window.applyRemoteSnapshot(room);
-      }
-    }
-
-    function attachRoom(code) {
-      activeCode = String(code || "").trim().toUpperCase();
-      if (!activeCode) return;
-      codeInput.value = activeCode;
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", activeCode);
-      window.history.replaceState({}, "", url.toString());
-      copyBtn.style.display = "inline-block";
-
-      if (window.tfiCloud && window.tfiCloud.enabled) {
-        window.tfiCloud.subscribeRoom(activeCode, (data) => {
-          renderRoomUI(data);
-        });
-      }
-    }
-
-    async function pushOptions() {
-      if (!isHost() || !activeCode || !latestRoom || !window.tfiCloud) return;
-      const updated = {
-        ...latestRoom,
-        options: {
-          timerSec: Number(optTimer.value) || 45,
-          aiVerify: !!optAi.checked
-        }
-      };
-      await window.tfiCloud.saveRoom(activeCode, updated);
-      renderRoomUI(updated);
-    }
-
-    optTimer.addEventListener("change", pushOptions);
-    optAi.addEventListener("change", pushOptions);
-
-    async function saveMyPlayerToRoom(name) {
-      if (!activeCode || !window.tfiCloud) return;
-      const room = await window.tfiCloud.loadRoom(activeCode);
-      if (!room) {
-        statusEl.textContent = "Room not found";
-        return;
-      }
-      const players = Array.isArray(room.players) ? [...room.players] : [];
-      const existing = players.find((p) => p.id === myId);
-      if (existing) existing.name = name;
-      else players.push({ id: myId, name });
-      room.players = players;
-      await window.tfiCloud.saveRoom(activeCode, room);
-      nameRow.style.display = "none";
-      renderRoomUI(room);
-    }
-
-    createBtn.addEventListener("click", async () => {
-      if (!window.tfiCloud || !window.tfiCloud.enabled) {
-        statusEl.textContent = "Firebase not loaded";
-        return;
-      }
-      if (!myName) {
-        nameInput.value = "";
-        nameRow.style.display = "flex";
-        nameInput.focus();
-        statusEl.textContent = "Enter your Host name, then tap Save";
-        createBtn.dataset.pendingCreate = "1";
-        return;
-      }
-      const code = makeCode();
-      gameStartedLocally = false;
-      lastSeenMoveSeq = 0;
-      attachRoom(code);
-
-      const newRoom = {
-        rev: 0,
-        hostId: myId,
-        status: "lobby",
-        options: { timerSec: 45, aiVerify: true },
-        players: [{ id: myId, name: myName }],
-        moveSeq: 0,
-        lastMove: null,
-        gameState: null,
-        createdAt: Date.now()
-      };
-      await window.tfiCloud.saveRoom(code, newRoom);
-      renderRoomUI(newRoom);
-    });
-
-    joinBtn.addEventListener("click", async () => {
-      const code = (codeInput.value || "").trim().toUpperCase();
-      if (!code) return;
-      attachRoom(code);
-      const room = await window.tfiCloud.loadRoom(code);
-      if (!room) {
-        statusEl.textContent = "No room found";
-        return;
-      }
-      renderRoomUI(room);
-      nameInput.value = myName;
-      nameRow.style.display = "flex";
-      nameInput.focus();
-    });
-
-    confirmNameBtn.addEventListener("click", async () => {
-      const entered = (nameInput.value || "").trim();
-      if (!entered) return;
-      myName = entered;
-      localStorage.setItem("tfi_player_name", myName);
-      if (createBtn.dataset.pendingCreate === "1") {
-        delete createBtn.dataset.pendingCreate;
-        nameRow.style.display = "none";
-        createBtn.click();
-        return;
-      }
-      await saveMyPlayerToRoom(myName);
-    });
-
-    startBtn.addEventListener("click", async () => {
-      if (!isHost() || !latestRoom || !activeCode) return;
-      const updated = {
-        ...latestRoom,
-        status: "playing",
-        startedAt: Date.now()
-      };
-      await window.tfiCloud.saveRoom(activeCode, updated);
-      renderRoomUI(updated);
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        statusEl.textContent = "Invite link copied!";
-      } catch {
-        prompt("Copy this invite link:", window.location.href);
-      }
-    });
-
-    // Public API for your game engine to publish every move & state snapshot
-    window.tfiRoomSync = {
-      getRoomCode: () => activeCode,
-      isHost,
-      getMyPlayer: () => ({ id: myId, name: myName || "Player" }),
-      async publishMove(move = {}, gameState = null) {
-        if (!activeCode || !latestRoom || !window.tfiCloud) return;
-        const nextSeq = (latestRoom.moveSeq || 0) + 1;
-        const moveRecord = {
-          seq: nextSeq,
-          playerId: myId,
-          playerName: myName || "Player",
-          type: move.type || "move",
-          summary: move.summary || `${myName || "Player"} played a move`,
-          payload: move.payload || null,
-          at: Date.now()
-        };
-        const updated = {
-          ...latestRoom,
-          moveSeq: nextSeq,
-          lastMove: moveRecord,
-          gameState: gameState !== null ? gameState : latestRoom.gameState
-        };
-        lastSeenMoveSeq = nextSeq;
-        await window.tfiCloud.saveRoom(activeCode, updated);
-        renderRoomUI(updated);
-      }
-    };
-
-    // Auto-open drawer with name prompt on ?room=CODE
-    const roomParam = new URLSearchParams(window.location.search).get("room");
-    if (roomParam) {
-      attachRoom(roomParam);
-      setDrawerOpen(true);
-      setTimeout(async () => {
-        if (!window.tfiCloud) return;
-        const room = await window.tfiCloud.loadRoom(roomParam);
-        if (room) {
-          renderRoomUI(room);
-          const alreadyIn = (room.players || []).some((p) => p.id === myId);
-          if (!alreadyIn) {
-            nameInput.value = myName;
-            nameRow.style.display = "flex";
-          }
-        }
-      }, 500);
-    }
-  })();
-
-
-// Runs on EVERY player's phone when the Host clicks "Start Game"
-window.onTfiGameStart = function(room) {
-  // Call your existing game start function here, e.g.:
-  // startGame();
-};
-
-  window.tfiRoomSync?.publishMove(
-  { type: "play", summary: `${playerName} matched ${actor} + ${movie}`, payload: { actor, movie } },
-  gameState // your serializable table state (turnIndex, discardTop, scores, deckCount)
-);
-
-  window.onTfiRemoteMove = (move, room) => {
-  if (room.gameState) {
-    // merge room.gameState into your local state & call your render() function
-  }
-};
-
-</script> 
-  
 </body>
 </html>
