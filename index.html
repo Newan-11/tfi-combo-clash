@@ -148,35 +148,6 @@
       border: 1px solid color-mix(in srgb, var(--cat-color) 42%, transparent);
     }
 
-    @keyframes validPulse {
-      0%, 100% { box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85), 0 0 0 0 rgba(212, 175, 55, 0.65); }
-      50% { box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.92), 0 0 0 5px rgba(212, 175, 55, 0.16); }
-    }
-    .hint-match {
-      animation: validPulse 1.8s infinite ease-in-out;
-      border-color: var(--gold) !important;
-    }
-
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-5px); }
-    }
-    .shake {
-      animation: shakeError 0.4s ease both;
-      border-color: #ef4444 !important;
-    }
-
-    @keyframes goldFlash {
-      0% { transform: scale(0.92); }
-      50% { transform: scale(1.06); box-shadow: 0 0 40px 10px rgba(212, 175, 55, 0.55); }
-      100% { transform: scale(1); }
-    }
-    .flash-match {
-      animation: goldFlash 0.6s ease-out;
-    }
-
     @keyframes skipAlert {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
       50% { box-shadow: 0 0 22px 6px rgba(239, 68, 68, 0.4); }
@@ -214,7 +185,7 @@
         <h1 class="font-display font-bold text-2xl sm:text-3xl text-white">
           TFI <span class="text-amber-400">Combo Clash</span>
         </h1>
-        <p class="text-xs text-zinc-400 mt-1">Real-time 2–8 Player Rooms • Host controls &amp; options • Live synced moves</p>
+        <p class="text-xs text-zinc-400 mt-1">Real-time 2–8 Player Rooms • Group Accept/Reject Voting • 2010–Present TFI</p>
       </div>
 
       <!-- Player Name -->
@@ -396,7 +367,7 @@
               <span id="deckCountPile" class="text-[11px] text-zinc-400 mt-1">0 left</span>
             </div>
           </button>
-          <span class="text-[11px] text-zinc-400">Can't match? Draw &amp; Pass</span>
+          <span class="text-[11px] text-zinc-400">Can't play? Draw &amp; Pass</span>
         </div>
 
         <div class="hidden sm:flex flex-col items-center justify-center gap-1 text-zinc-500">
@@ -408,7 +379,7 @@
 
         <div class="flex flex-col items-center gap-2">
           <div id="centerCardSlot" class="w-32 h-44 sm:w-44 sm:h-60"></div>
-          <span id="centerLabel" class="text-[11px] text-amber-300/90 font-medium">Match with this card</span>
+          <span id="centerLabel" class="text-[11px] text-amber-300/90 font-medium">Current Table Card</span>
         </div>
       </div>
 
@@ -420,7 +391,7 @@
         <div class="flex items-center gap-2">
           <h2 id="playerLabel" class="text-sm font-semibold text-white">Your Hand</h2>
           <span id="playerCount" class="text-xs px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-semibold">0</span>
-          <span id="validCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hidden">0 matches</span>
+          <span id="validCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hidden">0</span>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
@@ -435,7 +406,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- 4. MOVIE VERIFICATION MODAL (AI JUDGE)                    -->
+  <!-- 4. MOVIE ENTRY MODAL (PROPOSER)                           -->
   <!-- ========================================================= -->
   <div id="verifyModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-amber-400/40 shadow-2xl relative my-auto">
@@ -443,9 +414,10 @@
 
       <div class="text-center mb-4">
         <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
-          🤖 AI Movie Judge
+          🎬 Group Vote Mode
         </span>
-        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Name the Connecting TFI Film</h3>
+        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Enter a TFI Movie for This Card</h3>
+        <p class="text-xs text-zinc-400 mt-1">All other players will vote to Accept or Reject your movie.</p>
       </div>
 
       <div class="flex items-center justify-center gap-3 sm:gap-6 mb-4">
@@ -456,19 +428,40 @@
 
       <form id="verifyForm" class="space-y-3">
         <input id="movieInput" type="text" autocomplete="off"
-          placeholder="e.g. Magadheera, Baahubali, RRR, Athadu..."
+          placeholder="e.g. RRR, Kalki 2898 AD, Salaar, Devara..."
           class="w-full px-4 py-3 rounded-2xl bg-zinc-900/90 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder-zinc-500" />
         <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition">
-          Verify Match
+          Send to Players for Voting
         </button>
-        <div id="aiVerdictBox" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
-        <div id="challengeOverrideRow" class="hidden items-center justify-between gap-2 rounded-xl px-3 py-2 bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200">
-          <span>Know it's a real TFI combo?</span>
-          <button id="challengeOverrideBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 transition">
-            Challenge Accept
-          </button>
-        </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4B. GROUP VOTE REQUEST MODAL (ACCEPT / REJECT)            -->
+  <!-- ========================================================= -->
+  <div id="voteModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-amber-400/40 shadow-2xl relative my-auto">
+      <div class="text-center mb-4">
+        <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
+          🗳️ Accept or Reject Request
+        </span>
+        <h3 id="voteTitle" class="font-display font-bold text-lg sm:text-xl text-white">Movie Check</h3>
+        <p id="voteMovieBadge" class="mt-2 inline-block px-4 py-1.5 rounded-full bg-zinc-900 border border-amber-400/40 text-amber-300 font-display font-bold text-sm"></p>
+      </div>
+
+      <div id="voteCardSlot" class="flex justify-center mb-4"></div>
+
+      <div id="voteActionsRow" class="grid grid-cols-2 gap-3 mb-3">
+        <button id="acceptVoteBtn" type="button" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-extrabold text-sm transition">
+          ✅ Accept
+        </button>
+        <button id="rejectVoteBtn" type="button" class="py-3 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-display font-extrabold text-sm transition">
+          ❌ Reject (+1 Penalty)
+        </button>
+      </div>
+
+      <div id="voteStatusList" class="space-y-1.5 text-xs text-zinc-300 bg-zinc-950/70 rounded-2xl p-3 border border-white/10"></div>
     </div>
   </div>
 
@@ -489,11 +482,11 @@
         <button id="closeRulesBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">&times;</button>
       </div>
       <ul class="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
-        <li><strong class="text-amber-400">1.</strong> Host creates a room and shares the invite link. Each player enters their name.</li>
-        <li><strong class="text-amber-400">2.</strong> Only the Host sets options and taps <strong>Start Game for All Players</strong>.</li>
-        <li><strong class="text-amber-400">3.</strong> On your turn, tap a card from your hand and name a connecting Telugu movie.</li>
-        <li><strong class="text-amber-400">4.</strong> Can't match? Tap <strong>Draw Card (Pass)</strong>. After the timer hits 0s, anyone can skip the active player.</li>
-        <li><strong class="text-amber-400">5.</strong> Every move syncs live across all connected phones. First to 0 cards wins!</li>
+        <li><strong class="text-amber-400">1.</strong> Every player gets unique TFI cards (2010–present) with no duplicates.</li>
+        <li><strong class="text-amber-400">2.</strong> On your turn, pick a card and enter a TFI movie name.</li>
+        <li><strong class="text-amber-400">3.</strong> All other players get a request to <strong>Accept</strong> or <strong>Reject</strong>.</li>
+        <li><strong class="text-amber-400">4.</strong> If <strong>Accepted</strong>, the card is played and the turn passes. If <strong>Rejected</strong>, the proposer gets <strong>+1 penalty card</strong>.</li>
+        <li><strong class="text-amber-400">5.</strong> First player to finish all their cards wins!</li>
       </ul>
       <div class="mt-6 flex justify-end">
         <button id="gotItRulesBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-semibold text-sm">Got it!</button>
@@ -510,7 +503,7 @@
       <div class="grid grid-cols-3 gap-2.5 mb-6">
         <div class="rounded-xl bg-zinc-900/80 border border-white/10 p-3">
           <div id="statMovies" class="text-xl font-display font-bold text-amber-400">0</div>
-          <div class="text-[10px] text-zinc-400 uppercase">Movies</div>
+          <div class="text-[10px] text-zinc-400 uppercase">Accepted</div>
         </div>
         <div class="rounded-xl bg-zinc-900/80 border border-white/10 p-3">
           <div id="statSkips" class="text-xl font-display font-bold text-rose-400">0</div>
@@ -613,12 +606,14 @@
   </script>
 
   <!-- ========================================================= -->
-  <!-- 7. DECK, AI JUDGE & REAL-TIME MULTIPLAYER ENGINE          -->
+  <!-- 7. DECK, GROUP VOTING & REAL-TIME MULTIPLAYER ENGINE       -->
   <!-- ========================================================= -->
   <script>
     const CATEGORIES = ['Actor', 'Actress', 'Director', 'Music', 'Comedian'];
 
+    // Popular & famous TFI personalities active from 2010 to present
     const CARDS = [
+      // Actors
       { id: 'prabhas', name: 'Prabhas', wiki: 'Prabhas', category: 'Actor', initials: 'PB', tag: 'Rebel Star' },
       { id: 'ntr', name: 'Jr. NTR', wiki: 'N._T._Rama_Rao_Jr.', category: 'Actor', initials: 'NT', tag: 'Young Tiger' },
       { id: 'ramcharan', name: 'Ram Charan', wiki: 'Ram_Charan', category: 'Actor', initials: 'RC', tag: 'Mega Power Star' },
@@ -632,23 +627,15 @@
       { id: 'nagarjuna', name: 'Nagarjuna', wiki: 'Nagarjuna_(actor)', category: 'Actor', initials: 'NG', tag: 'King' },
       { id: 'balakrishna', name: 'Balakrishna', wiki: 'Nandamuri_Balakrishna', category: 'Actor', initials: 'NB', tag: 'Natasimha' },
       { id: 'raviteja', name: 'Ravi Teja', wiki: 'Ravi_Teja', category: 'Actor', initials: 'RT', tag: 'Mass Maharaja' },
-      { id: 'siddharth', name: 'Siddharth', wiki: 'Siddharth_(actor)', category: 'Actor', initials: 'SD', tag: 'Bommarillu Star' },
       { id: 'rana', name: 'Rana Daggubati', wiki: 'Rana_Daggubati', category: 'Actor', initials: 'RD', tag: 'Bhallaladeva' },
       { id: 'sharwanand', name: 'Sharwanand', wiki: 'Sharwanand', category: 'Actor', initials: 'SW', tag: 'Charming Star' },
       { id: 'nagachaitanya', name: 'Naga Chaitanya', wiki: 'Naga_Chaitanya', category: 'Actor', initials: 'NC', tag: 'Yuvasamrat' },
       { id: 'vishwaksen', name: 'Vishwak Sen', wiki: 'Vishwak_Sen', category: 'Actor', initials: 'VS', tag: 'Mass Ka Das' },
-      { id: 'karthi', name: 'Karthi', wiki: 'Karthi', category: 'Actor', initials: 'KT', tag: 'TFI Crossover' },
-      { id: 'dhanush', name: 'Dhanush', wiki: 'Dhanush', category: 'Actor', initials: 'DH', tag: 'TFI Crossover' },
-      { id: 'svranga', name: 'S. V. Ranga Rao', wiki: 'S._V._Ranga_Rao', category: 'Actor', initials: 'SV', tag: 'Golden Legend' },
-      { id: 'ntrsr', name: 'N. T. Rama Rao Sr.', wiki: 'N._T._Rama_Rao', category: 'Actor', initials: 'NR', tag: 'Viswanatha' },
-      { id: 'anr', name: 'Akkineni Nageswara Rao', wiki: 'Akkineni_Nageswara_Rao', category: 'Actor', initials: 'AN', tag: 'Nata Samrat' },
-      { id: 'sobhanbabu', name: 'Sobhan Babu', wiki: 'Sobhan_Babu', category: 'Actor', initials: 'SB', tag: 'Natabhushana' },
-      { id: 'krishnamraju', name: 'Krishnam Raju', wiki: 'Krishnam_Raju', category: 'Actor', initials: 'KR', tag: 'Rebel Legend' },
-      { id: 'jagapathibabu', name: 'Jagapathi Babu', wiki: 'Jagapathi_Babu', category: 'Actor', initials: 'JB', tag: 'Versatile Star' },
-      { id: 'srikanth', name: 'Srikanth', wiki: 'Srikanth_(actor)', category: 'Actor', initials: 'SI', tag: 'Family Star' },
       { id: 'saidharam', name: 'Sai Dharam Tej', wiki: 'Sai_Dharam_Tej', category: 'Actor', initials: 'DT', tag: 'Supreme Hero' },
       { id: 'nikhil', name: 'Nikhil Siddhartha', wiki: 'Nikhil_Siddhartha', category: 'Actor', initials: 'NS', tag: 'Karthikeya' },
+      { id: 'siddu', name: 'Siddhu Jonnalagadda', wiki: 'Siddhu_Jonnalagadda', category: 'Actor', initials: 'SJ', tag: 'DJ Tillu' },
 
+      // Actresses
       { id: 'anushka', name: 'Anushka Shetty', wiki: 'Anushka_Shetty', category: 'Actress', initials: 'AS', tag: 'Sweety' },
       { id: 'samantha', name: 'Samantha', wiki: 'Samantha_Ruth_Prabhu', category: 'Actress', initials: 'SM', tag: 'Star Actress' },
       { id: 'rashmika', name: 'Rashmika Mandanna', wiki: 'Rashmika_Mandanna', category: 'Actress', initials: 'RM', tag: 'National Crush' },
@@ -658,17 +645,12 @@
       { id: 'shrutihaasan', name: 'Shruti Haasan', wiki: 'Shruti_Haasan', category: 'Actress', initials: 'SH', tag: 'Star Actress' },
       { id: 'tamannaah', name: 'Tamannaah', wiki: 'Tamannaah_Bhatia', category: 'Actress', initials: 'TM', tag: 'Milky Beauty' },
       { id: 'trisha', name: 'Trisha', wiki: 'Trisha_Krishnan', category: 'Actress', initials: 'TR', tag: 'Evergreen Star' },
-      { id: 'genelia', name: 'Genelia', wiki: 'Genelia_D%27Souza', category: 'Actress', initials: 'GN', tag: 'Hasini' },
-      { id: 'savitri', name: 'Savitri', wiki: 'Savitri_(actress)', category: 'Actress', initials: 'SV', tag: 'Mahanati' },
-      { id: 'vijayashanti', name: 'Vijayashanti', wiki: 'Vijayashanti', category: 'Actress', initials: 'VJ', tag: 'Lady Amitabh' },
-      { id: 'soundarya', name: 'Soundarya', wiki: 'Soundarya_(actress)', category: 'Actress', initials: 'SD', tag: 'Classic Icon' },
       { id: 'ramyakrishnan', name: 'Ramya Krishnan', wiki: 'Ramya_Krishnan', category: 'Actress', initials: 'RK', tag: 'Sivagami' },
       { id: 'keerthysuresh', name: 'Keerthy Suresh', wiki: 'Keerthy_Suresh', category: 'Actress', initials: 'KS', tag: 'National Award' },
       { id: 'mrunal', name: 'Mrunal Thakur', wiki: 'Mrunal_Thakur', category: 'Actress', initials: 'MT', tag: 'Sita Mahalakshmi' },
-      { id: 'nayanthara', name: 'Nayanthara', wiki: 'Nayanthara', category: 'Actress', initials: 'NY', tag: 'Lady Superstar' },
-      { id: 'ileana', name: "Ileana D'Cruz", wiki: 'Ileana_D%27Cruz', category: 'Actress', initials: 'ID', tag: 'Pokiri Icon' },
-      { id: 'anjali', name: 'Anjali', wiki: 'Anjali_(actress)', category: 'Actress', initials: 'AJ', tag: 'Seethamma' },
+      { id: 'sreeleela', name: 'Sreeleela', wiki: 'Sreeleela', category: 'Actress', initials: 'SL', tag: 'Dance Queen' },
 
+      // Directors
       { id: 'rajamouli', name: 'S. S. Rajamouli', wiki: 'S._S._Rajamouli', category: 'Director', initials: 'SR', tag: 'Jakanna' },
       { id: 'trivikram', name: 'Trivikram Srinivas', wiki: 'Trivikram_Srinivas', category: 'Director', initials: 'TS', tag: 'Guruji' },
       { id: 'sukumar', name: 'Sukumar', wiki: 'Sukumar', category: 'Director', initials: 'SK', tag: 'Genius Dir' },
@@ -676,30 +658,23 @@
       { id: 'sandeep', name: 'Sandeep Reddy Vanga', wiki: 'Sandeep_Reddy_Vanga', category: 'Director', initials: 'SV', tag: 'Bold Dir' },
       { id: 'nagashwin', name: 'Nag Ashwin', wiki: 'Nag_Ashwin', category: 'Director', initials: 'NA', tag: 'Visionary Dir' },
       { id: 'puri', name: 'Puri Jagannadh', wiki: 'Puri_Jagannadh', category: 'Director', initials: 'PJ', tag: 'Mass Dir' },
-      { id: 'vvvinayak', name: 'V. V. Vinayak', wiki: 'V._V._Vinayak', category: 'Director', initials: 'VV', tag: 'Action Dir' },
       { id: 'prashanthneel', name: 'Prashanth Neel', wiki: 'Prashanth_Neel', category: 'Director', initials: 'PN', tag: 'Pan-India Dir' },
       { id: 'tharun', name: 'Tharun Bhascker', wiki: 'Tharun_Bhascker_Dhaassyam', category: 'Director', initials: 'TB', tag: 'Cult Dir' },
       { id: 'sekharkammula', name: 'Sekhar Kammula', wiki: 'Sekhar_Kammula', category: 'Director', initials: 'SK', tag: 'Poetic Dir' },
       { id: 'vamsipaidipally', name: 'Vamsi Paidipally', wiki: 'Vamsi_Paidipally', category: 'Director', initials: 'VP', tag: 'Maharshi Dir' },
       { id: 'parasuram', name: 'Parasuram', wiki: 'Parasuram_(director)', category: 'Director', initials: 'PR', tag: 'Geetha Dir' },
-      { id: 'raghavendra', name: 'K. Raghavendra Rao', wiki: 'K._Raghavendra_Rao', category: 'Director', initials: 'RR', tag: 'Darshakendra' },
-      { id: 'kviswanath', name: 'K. Viswanath', wiki: 'K._Viswanath', category: 'Director', initials: 'KV', tag: 'Kalatapasvi' },
-      { id: 'singeetam', name: 'Singeetam Srinivasa Rao', wiki: 'Singeetam_Srinivasa_Rao', category: 'Director', initials: 'SS', tag: 'Pioneer Dir' },
-      { id: 'gvm', name: 'Gautham Vasudev Menon', wiki: 'Gautham_Vasudev_Menon', category: 'Director', initials: 'GM', tag: 'TFI Crossover' },
 
+      // Music Directors
       { id: 'keeravani', name: 'M. M. Keeravani', wiki: 'M._M._Keeravani', category: 'Music', initials: 'MK', tag: 'Oscar Winner' },
       { id: 'dsp', name: 'Devi Sri Prasad', wiki: 'Devi_Sri_Prasad', category: 'Music', initials: 'DP', tag: 'Rockstar DSP' },
       { id: 'thaman', name: 'Thaman S', wiki: 'Thaman_S', category: 'Music', initials: 'TH', tag: 'Mass Beats' },
       { id: 'anirudh', name: 'Anirudh Ravichander', wiki: 'Anirudh_Ravichander', category: 'Music', initials: 'AR', tag: 'TFI Crossover' },
       { id: 'manisharma', name: 'Mani Sharma', wiki: 'Mani_Sharma', category: 'Music', initials: 'MS', tag: 'Melody Brahma' },
       { id: 'ravi_basrur', name: 'Ravi Basrur', wiki: 'Ravi_Basrur', category: 'Music', initials: 'RB', tag: 'BGM Specialist' },
-      { id: 'ilaiyaraaja', name: 'Ilaiyaraaja', wiki: 'Ilaiyaraaja', category: 'Music', initials: 'IR', tag: 'Maestro' },
       { id: 'mickey', name: 'Mickey J Meyer', wiki: 'Mickey_J._Meyer', category: 'Music', initials: 'MJ', tag: 'Soulful Beats' },
-      { id: 'harris', name: 'Harris Jayaraj', wiki: 'Harris_Jayaraj', category: 'Music', initials: 'HJ', tag: 'TFI Crossover' },
       { id: 'viveksagar', name: 'Vivek Sagar', wiki: 'Vivek_Sagar', category: 'Music', initials: 'VS', tag: 'Indie Wave' },
-      { id: 'chakri', name: 'Chakri', wiki: 'Chakri_(composer)', category: 'Music', initials: 'CK', tag: 'Mass Hits' },
-      { id: 'rppatnaik', name: 'R. P. Patnaik', wiki: 'R._P._Patnaik', category: 'Music', initials: 'RP', tag: 'Melody Hits' },
 
+      // Comedians
       { id: 'brahmanandam', name: 'Brahmanandam', wiki: 'Brahmanandam', category: 'Comedian', initials: 'BR', tag: 'King of Comedy' },
       { id: 'ali', name: 'Ali', wiki: 'Ali_(actor)', category: 'Comedian', initials: 'AL', tag: 'Comedy Icon' },
       { id: 'vennelakishore', name: 'Vennela Kishore', wiki: 'Vennela_Kishore', category: 'Comedian', initials: 'VL', tag: 'Timing King' },
@@ -710,114 +685,10 @@
       { id: 'rahul', name: 'Rahul Ramakrishna', wiki: 'Rahul_Ramakrishna', category: 'Comedian', initials: 'RR', tag: 'Shiva Reddy' },
       { id: 'dhanraj', name: 'Dhanraj', wiki: 'Dhanraj_(actor)', category: 'Comedian', initials: 'DJ', tag: 'Comedy Star' },
       { id: 'sudheer', name: 'Sudigali Sudheer', wiki: 'Sudigali_Sudheer', category: 'Comedian', initials: 'SS', tag: 'Jabardasth' },
-      { id: 'msnarayana', name: 'M. S. Narayana', wiki: 'M._S._Narayana', category: 'Comedian', initials: 'MN', tag: 'Legend' },
-      { id: 'kotasrinivasa', name: 'Kota Srinivasa Rao', wiki: 'Kota_Srinivasa_Rao', category: 'Comedian', initials: 'KS', tag: 'Iconic Villain' },
-      { id: 'dharmavarapu', name: 'Dharmavarapu Subramanyam', wiki: 'Dharmavarapu_Subramanyam', category: 'Comedian', initials: 'DS', tag: 'Classic Wit' },
-      { id: 'gundu', name: 'Gundu Hanumantha Rao', wiki: 'Gundu_Hanumantha_Rao', category: 'Comedian', initials: 'GH', tag: 'Vintage Laugh' },
-      { id: 'jayaprakash', name: 'Jaya Prakash Reddy', wiki: 'Jaya_Prakash_Reddy', category: 'Comedian', initials: 'JP', tag: 'Dialogue King' },
       { id: 'hyperaadi', name: 'Hyper Aadi', wiki: 'Hyper_Aadi', category: 'Comedian', initials: 'HA', tag: 'Punch King' }
     ];
 
-    const MOVIES = [
-      { title: 'RRR', year: 2022, aliases: ['rrr'], members: ['ntr', 'ramcharan', 'rajamouli', 'keeravani'] },
-      { title: 'Baahubali', year: 2015, aliases: ['baahubali', 'bahubali', 'baahubali 1', 'bahubali 1'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani', 'rana', 'ramyakrishnan'] },
-      { title: 'Baahubali 2', year: 2017, aliases: ['baahubali 2', 'bahubali 2', 'baahubali the conclusion'], members: ['prabhas', 'anushka', 'tamannaah', 'rajamouli', 'keeravani', 'rana', 'ramyakrishnan'] },
-      { title: 'Magadheera', year: 2009, aliases: ['magadheera'], members: ['ramcharan', 'kajal', 'rajamouli', 'keeravani', 'sunil', 'brahmanandam'] },
-      { title: 'Eega', year: 2012, aliases: ['eega'], members: ['nani', 'samantha', 'rajamouli', 'keeravani'] },
-      { title: 'Kalki 2898 AD', year: 2024, aliases: ['kalki', 'kalki 2898 ad'], members: ['prabhas', 'nagashwin', 'vijay', 'rajamouli', 'brahmanandam'] },
-      { title: 'Mahanati', year: 2018, aliases: ['mahanati'], members: ['samantha', 'vijay', 'nagashwin', 'keerthysuresh'] },
-      { title: 'Pushpa', year: 2021, aliases: ['pushpa', 'pushpa 1'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
-      { title: 'Pushpa 2', year: 2024, aliases: ['pushpa 2'], members: ['alluarjun', 'rashmika', 'sukumar', 'dsp', 'sunil'] },
-      { title: 'Rangasthalam', year: 2018, aliases: ['rangasthalam'], members: ['ramcharan', 'samantha', 'sukumar', 'dsp', 'pooja'] },
-      { title: 'Arya 2', year: 2009, aliases: ['arya 2', 'aarya 2'], members: ['alluarjun', 'kajal', 'sukumar', 'dsp', 'brahmanandam'] },
-      { title: 'Ala Vaikunthapurramuloo', year: 2020, aliases: ['ala vaikunthapurramuloo', 'avpl'], members: ['alluarjun', 'pooja', 'trivikram', 'thaman', 'sunil', 'vennelakishore'] },
-      { title: 'Attarintiki Daredi', year: 2013, aliases: ['attarintiki daredi', 'ad'], members: ['pawankalyan', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'ali'] },
-      { title: 'Athadu', year: 2005, aliases: ['athadu'], members: ['mahesh', 'trisha', 'trivikram', 'manisharma', 'brahmanandam', 'sunil'] },
-      { title: 'Khaleja', year: 2010, aliases: ['khaleja'], members: ['mahesh', 'anushka', 'trivikram', 'manisharma', 'ali', 'sunil'] },
-      { title: 'Jalsa', year: 2008, aliases: ['jalsa'], members: ['pawankalyan', 'trivikram', 'dsp', 'brahmanandam', 'ali'] },
-      { title: 'Julayi', year: 2012, aliases: ['julayi'], members: ['alluarjun', 'trivikram', 'dsp', 'brahmanandam'] },
-      { title: 'S/O Satyamurthy', year: 2015, aliases: ['s/o satyamurthy', 'son of satyamurthy'], members: ['alluarjun', 'samantha', 'trivikram', 'dsp', 'brahmanandam', 'vennelakishore', 'ali'] },
-      { title: 'Mirchi', year: 2013, aliases: ['mirchi'], members: ['prabhas', 'anushka', 'koratala', 'dsp', 'brahmanandam'] },
-      { title: 'Srimanthudu', year: 2015, aliases: ['srimanthudu'], members: ['mahesh', 'shrutihaasan', 'koratala', 'dsp', 'ali', 'vennelakishore'] },
-      { title: 'Janatha Garage', year: 2016, aliases: ['janatha garage'], members: ['ntr', 'samantha', 'kajal', 'koratala', 'dsp'] },
-      { title: 'Devara', year: 2024, aliases: ['devara'], members: ['ntr', 'koratala', 'anirudh', 'janhvi'] },
-      { title: 'Salaar', year: 2023, aliases: ['salaar'], members: ['prabhas', 'shrutihaasan', 'prashanthneel', 'ravi_basrur'] },
-      { title: 'Arjun Reddy', year: 2017, aliases: ['arjun reddy'], members: ['vijay', 'sandeep', 'brahmanandam'] },
-      { title: 'Geetha Govindam', year: 2018, aliases: ['geetha govindam'], members: ['vijay', 'rashmika', 'vennelakishore', 'parasuram'] },
-      { title: 'Gabbar Singh', year: 2012, aliases: ['gabbar singh'], members: ['pawankalyan', 'shrutihaasan', 'dsp', 'brahmanandam', 'ali'] },
-      { title: 'Pokiri', year: 2006, aliases: ['pokiri'], members: ['mahesh', 'puri', 'manisharma', 'ali', 'brahmanandam', 'ileana'] },
-      { title: 'Okkadu', year: 2003, aliases: ['okkadu'], members: ['mahesh', 'manisharma'] },
-      { title: 'Indra', year: 2002, aliases: ['indra'], members: ['chiranjeevi', 'manisharma', 'sunil', 'brahmanandam'] },
-      { title: 'Tagore', year: 2003, aliases: ['tagore'], members: ['chiranjeevi', 'vvvinayak', 'manisharma', 'sunil'] },
-      { title: 'Sye', year: 2004, aliases: ['sye'], members: ['genelia', 'rajamouli', 'keeravani'] },
-      { title: 'Chatrapathi', year: 2005, aliases: ['chatrapathi'], members: ['prabhas', 'rajamouli', 'keeravani'] },
-      { title: 'Vikramarkudu', year: 2006, aliases: ['vikramarkudu'], members: ['raviteja', 'anushka', 'rajamouli', 'keeravani', 'brahmanandam'] },
-      { title: 'Maryada Ramanna', year: 2010, aliases: ['maryada ramanna'], members: ['sunil', 'rajamouli', 'keeravani', 'brahmanandam'] },
-      { title: 'Bommarillu', year: 2006, aliases: ['bommarillu'], members: ['siddharth', 'genelia', 'dsp', 'brahmanandam', 'sunil'] },
-      { title: 'Khaidi No. 150', year: 2017, aliases: ['khaidi no 150', 'khaidi 150'], members: ['chiranjeevi', 'kajal', 'vvvinayak', 'dsp', 'ali', 'brahmanandam'] },
-      { title: 'Waltair Veerayya', year: 2023, aliases: ['waltair veerayya'], members: ['chiranjeevi', 'raviteja', 'shrutihaasan', 'dsp', 'vennelakishore'] },
-      { title: 'Jersey', year: 2019, aliases: ['jersey'], members: ['nani', 'anirudh'] },
-      { title: 'Hi Nanna', year: 2023, aliases: ['hi nanna'], members: ['nani', 'mrunal', 'vennelakishore'] },
-      { title: 'Shyam Singha Roy', year: 2021, aliases: ['shyam singha roy'], members: ['nani', 'saipallavi'] },
-      { id: 'f2', title: 'F2', year: 2019, aliases: ['f2', 'f3'], members: ['venkatesh', 'tamannaah', 'dsp', 'ali', 'sunil', 'vennelakishore', 'priyadarshi'] },
-      { title: 'Jathi Ratnalu', year: 2021, aliases: ['jathi ratnalu'], members: ['naveen', 'priyadarshi', 'brahmanandam', 'nagashwin'] },
-      { title: 'Dookudu', year: 2011, aliases: ['dookudu'], members: ['mahesh', 'samantha', 'thaman', 'brahmanandam', 'vennelakishore'] },
-      { title: 'Race Gurram', year: 2014, aliases: ['race gurram'], members: ['alluarjun', 'shrutihaasan', 'thaman', 'brahmanandam', 'ali'] },
-      { title: 'Guntur Kaaram', year: 2024, aliases: ['guntur kaaram'], members: ['mahesh', 'trivikram', 'thaman', 'vennelakishore'] },
-      { title: 'Aravinda Sametha', year: 2018, aliases: ['aravinda sametha'], members: ['ntr', 'pooja', 'trivikram', 'thaman', 'sunil'] },
-      { title: 'Leader', year: 2010, aliases: ['leader'], members: ['rana', 'sekharkammula', 'mickey'] },
-      { title: 'Fidaa', year: 2017, aliases: ['fidaa'], members: ['saipallavi', 'sekharkammula'] },
-      { title: 'Ye Maaya Chesave', year: 2010, aliases: ['ye maaya chesave'], members: ['nagachaitanya', 'samantha', 'gvm'] },
-      { title: 'Majili', year: 2019, aliases: ['majili'], members: ['nagachaitanya', 'samantha'] },
-      { title: 'Ee Nagaraniki Emaindi', year: 2018, aliases: ['ee nagaraniki emaindi'], members: ['vishwaksen', 'rahul', 'tharun', 'viveksagar'] },
-      { title: 'Pelli Choopulu', year: 2016, aliases: ['pelli choopulu'], members: ['tharun', 'viveksagar', 'priyadarshi', 'vijay'] },
-      { title: 'Maharshi', year: 2019, aliases: ['maharshi'], members: ['mahesh', 'pooja', 'vamsipaidipally', 'dsp'] },
-      { title: 'Mayabazar', year: 1957, aliases: ['mayabazar'], members: ['ntrsr', 'anr', 'svranga', 'savitri'] },
-      { title: 'Simhadri', year: 2003, aliases: ['simhadri'], members: ['ntr', 'rajamouli', 'keeravani', 'brahmanandam'] },
-      { title: 'Karthikeya 2', year: 2022, aliases: ['karthikeya 2'], members: ['nikhil'] }
-    ];
-
     const getCardById = (id) => CARDS.find(c => c.id === id);
-    const getMoviesForCard = (cardId) => MOVIES.filter(m => m.members.includes(cardId));
-    const getSharedMovies = (idA, idB) => (!idA || !idB || idA === idB) ? [] : MOVIES.filter(m => m.members.includes(idA) && m.members.includes(idB));
-
-    function normalizeText(str) {
-      return (str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    }
-
-    function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      if (!m) return n;
-      if (!n) return m;
-      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-        }
-      }
-      return dp[m][n];
-    }
-
-    function verifyMovieAnswer(userInput, idA, idB) {
-      const cleaned = normalizeText(userInput);
-      if (!cleaned) return { ok: false, reason: 'Please enter a movie name.' };
-      const shared = getSharedMovies(idA, idB);
-      if (!shared.length) {
-        return { ok: false, reason: 'No verified shared movie in deck. Try Challenge Accept or Draw & Pass.' };
-      }
-      for (const movie of shared) {
-        const targets = [normalizeText(movie.title), ...(movie.aliases || []).map(normalizeText)];
-        for (const t of targets) {
-          if (cleaned === t) return { ok: true, movie };
-          const maxDist = t.length <= 4 ? 0 : t.length <= 8 ? 1 : 2;
-          if (levenshtein(cleaned, t) <= maxDist) return { ok: true, movie };
-        }
-      }
-      return { ok: false, reason: `"${userInput.trim()}" doesn't match a verified movie for these two.`, hintMovie: shared[0] };
-    }
 
     // Identity persisted per browser
     const myId = (() => {
@@ -847,6 +718,7 @@
       options: { handSize: 6, timerSec: 45, hintsOn: true, skipPenalty: true },
       winnerId: null,
       selectedCardId: null,
+      pendingVote: null, // { proposerId, proposerName, cardId, movie, votes: { [playerId]: 'accept' | 'reject' } }
       turnDeadline: 0,
       timerInterval: null,
       timerSeconds: 45,
@@ -905,28 +777,16 @@
       return copy;
     }
 
-    function dealStratifiedDeck(playerCount, handSize) {
-      const buckets = {};
-      CATEGORIES.forEach(cat => {
-        buckets[cat] = fisherYatesShuffle(CARDS.filter(c => c.category === cat).map(c => c.id));
-      });
+    // Deals strictly unique cards across all players (no duplicate cards anywhere)
+    function dealUniqueDeck(playerCount, handSize) {
+      const pool = fisherYatesShuffle(CARDS.map(c => c.id));
       const hands = Array.from({ length: playerCount }, () => []);
-      let catIdx = 0;
       for (let c = 0; c < handSize; c++) {
         for (let p = 0; p < playerCount; p++) {
-          for (let a = 0; a < CATEGORIES.length; a++) {
-            const cat = CATEGORIES[(catIdx + a) % CATEGORIES.length];
-            if (buckets[cat].length) {
-              hands[p].push(buckets[cat].pop());
-              catIdx = (catIdx + a + 1) % CATEGORIES.length;
-              break;
-            }
-          }
+          if (pool.length) hands[p].push(pool.pop());
         }
       }
-      const remaining = [];
-      CATEGORIES.forEach(cat => remaining.push(...buckets[cat]));
-      return { hands, deck: fisherYatesShuffle(remaining) };
+      return { hands, deck: pool };
     }
 
     function playSfx(type) {
@@ -960,7 +820,7 @@
     }
 
     function isMyTurn() {
-      if (state.status !== 'playing' || !state.players.length) return false;
+      if (state.status !== 'playing' || state.pendingVote || !state.players.length) return false;
       const cur = state.players[state.turnIndex];
       return !!(cur && cur.id === myId);
     }
@@ -1007,6 +867,7 @@
           discardPile: state.discardPile,
           centerCard: state.centerCard,
           turnIndex: state.turnIndex,
+          pendingVote: state.pendingVote ? { ...state.pendingVote, votes: { ...(state.pendingVote.votes || {}) } } : null,
           turnDeadline: state.turnDeadline,
           winnerId: state.winnerId,
           moveSeq: state.moveSeq,
@@ -1042,6 +903,7 @@
       state.discardPile = Array.isArray(data.discardPile) ? data.discardPile : [];
       state.centerCard = data.centerCard || null;
       state.turnIndex = Number(data.turnIndex) || 0;
+      state.pendingVote = data.pendingVote || null;
       state.turnDeadline = Number(data.turnDeadline) || 0;
       state.winnerId = data.winnerId || null;
       state.stats = data.stats || { moviesNamed: 0, skips: 0, totalTurns: 0 };
@@ -1055,6 +917,7 @@
 
       renderLobbyUI();
       renderGame();
+      renderVoteModal();
 
       const lobbyEl = document.getElementById('lobbyScreen');
       const endEl = document.getElementById('endModal');
@@ -1066,10 +929,12 @@
         startClockFromDeadline();
       } else if (state.status === 'ended') {
         stopClock();
+        closeVoteModal();
         const winner = state.players.find(p => p.id === state.winnerId) || state.players[0];
         if (winner) showWinnerModal(winner);
       } else {
         stopClock();
+        closeVoteModal();
       }
     }
 
@@ -1118,7 +983,7 @@
         barEl.className = 'h-full bg-red-500 transition-all duration-300';
       }
 
-      if (state.timerExpired && state.status === 'playing') {
+      if (state.timerExpired && state.status === 'playing' && !state.pendingVote) {
         skipBtn.disabled = false;
         skipBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 bg-red-500 hover:bg-red-400 border-red-300 text-white cursor-pointer skip-ready';
         skipLabel.textContent = 'Skip Player';
@@ -1161,7 +1026,6 @@
         </span>
       `).join('');
 
-      // Host-only option controls
       const handSel = document.getElementById('optHandSize');
       const timerSel = document.getElementById('optTimerSec');
       const hintsBtn = document.getElementById('optHintsBtn');
@@ -1221,6 +1085,7 @@
         discardPile: [],
         centerCard: null,
         turnIndex: 0,
+        pendingVote: null,
         turnDeadline: 0,
         winnerId: null,
         moveSeq: 0,
@@ -1266,20 +1131,21 @@
       if (players.length < 2) return;
 
       const handSize = Number(state.options.handSize) || 6;
-      const { hands, deck } = dealStratifiedDeck(players.length, handSize);
+      const { hands, deck } = dealUniqueDeck(players.length, handSize);
 
       state.players = players.map((p, idx) => ({ id: p.id, name: p.name, hand: hands[idx] }));
       state.deck = deck;
       state.discardPile = [];
-      state.centerCard = state.deck.pop();
+      state.centerCard = state.deck.pop() || null;
       state.turnIndex = 0;
+      state.pendingVote = null;
       state.status = 'playing';
       state.winnerId = null;
       state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
       state.stats = { moviesNamed: 0, skips: 0, totalTurns: 1 };
       state.history = [];
       state.moveSeq = (roomCtx.doc.moveSeq || 0) + 1;
-      state.lastMoveSummary = `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
+      state.lastMoveSummary = `Match started by <strong>${roomCtx.name || 'Host'}</strong>! Unique cards dealt.`;
 
       await syncRoomState();
       document.getElementById('lobbyScreen').classList.add('hidden');
@@ -1317,7 +1183,6 @@
           <span class="cat-badge text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md truncate">
             ${card.category === 'Music' ? 'Music Dir' : card.category}
           </span>
-          ${isHint ? '<span class="text-[10px] font-bold text-amber-300">★</span>' : ''}
         </div>
         <div class="portrait-frame mx-1">
           <img data-photo-id="${card.id}" src="${cachedUrl}" alt="${card.name}" loading="lazy"
@@ -1388,13 +1253,14 @@
 
       const handEl = document.getElementById('playerHand');
       handEl.innerHTML = '';
-      let validCount = 0;
 
-      document.getElementById('playerLabel').textContent = myTurn
-        ? `Your Turn (${myPlayer?.name || 'You'})`
-        : curPlayer
-          ? `Waiting for ${curPlayer.name}'s turn...`
-          : 'Your Hand';
+      document.getElementById('playerLabel').textContent = state.pendingVote
+        ? `Voting on ${state.pendingVote.proposerName}'s movie...`
+        : myTurn
+          ? `Your Turn (${myPlayer?.name || 'You'})`
+          : curPlayer
+            ? `Waiting for ${curPlayer.name}'s turn...`
+            : 'Your Hand';
 
       const myHand = myPlayer ? (myPlayer.hand || []) : [];
       document.getElementById('playerCount').textContent = myHand.length;
@@ -1402,25 +1268,13 @@
       myHand.forEach(cardId => {
         const card = getCardById(cardId);
         if (!card) return;
-        const isMatch = getSharedMovies(cardId, state.centerCard).length > 0;
-        if (isMatch) validCount++;
         handEl.appendChild(createCardElement(card, {
           playable: myTurn && !roomCtx.saving,
-          isHint: state.options.hintsOn && myTurn && isMatch,
           onClick: openVerifyModal
         }));
       });
 
-      const validBadge = document.getElementById('validCountBadge');
-      if (state.options.hintsOn && myTurn) {
-        validBadge.textContent = validCount === 1 ? '1 match' : `${validCount} matches`;
-        validBadge.className = `text-[11px] px-2 py-0.5 rounded-full border ${
-          validCount > 0 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-red-500/15 text-red-300 border-red-500/30'
-        }`;
-      } else {
-        validBadge.className = 'hidden';
-      }
-
+      document.getElementById('validCountBadge').className = 'hidden';
       document.getElementById('drawDeckBtn').disabled = !myTurn;
       document.getElementById('drawPassBtn').disabled = !myTurn;
       document.getElementById('hintToggleBtn').textContent = state.options.hintsOn ? 'Hints: ON' : 'Hints: OFF';
@@ -1428,17 +1282,14 @@
     }
 
     function openInspectModal(card) {
-      const movies = getMoviesForCard(card.id);
       const cachedUrl = photoCache[card.id] || '';
       document.getElementById('inspectContent').innerHTML = `
         <div class="w-40 h-52 rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-900 mb-3">
           ${cachedUrl ? `<img src="${cachedUrl}" alt="${card.name}" class="w-full h-full object-cover object-top" />` : `<div class="w-full h-full flex items-center justify-center font-display font-bold text-2xl text-amber-300">${card.initials}</div>`}
         </div>
         <h3 class="font-display font-bold text-xl text-white">${card.name}</h3>
-        <p class="text-xs text-zinc-400 mb-3">${card.tag}</p>
-        <div class="flex flex-wrap gap-1.5 justify-center max-h-28 overflow-y-auto custom-scroll">
-          ${movies.map(m => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-zinc-800 border border-white/10 text-zinc-200">${m.title} (${m.year})</span>`).join('')}
-        </div>
+        <p class="text-xs text-zinc-400 mb-2">${card.tag}</p>
+        <span class="cat-badge text-xs font-bold uppercase px-3 py-1 rounded-full">${card.category === 'Music' ? 'Music Director' : card.category}</span>
       `;
       const modal = document.getElementById('inspectModal');
       modal.classList.remove('hidden');
@@ -1454,11 +1305,8 @@
       const sSlot = document.getElementById('verifySelectedCardSlot');
       tSlot.innerHTML = '';
       sSlot.innerHTML = '';
-      tSlot.appendChild(createCardElement(tableCard, { compact: true }));
-      sSlot.appendChild(createCardElement(selectedCard, { compact: true }));
-      document.getElementById('aiVerdictBox').classList.add('hidden');
-      document.getElementById('challengeOverrideRow').classList.add('hidden');
-      document.getElementById('challengeOverrideRow').classList.remove('flex');
+      if (tableCard) tSlot.appendChild(createCardElement(tableCard, { compact: true }));
+      if (selectedCard) sSlot.appendChild(createCardElement(selectedCard, { compact: true }));
       const input = document.getElementById('movieInput');
       input.value = '';
       const modal = document.getElementById('verifyModal');
@@ -1474,63 +1322,140 @@
       state.selectedCardId = null;
     }
 
-    async function commitPlayCard(cardId, movieLabel) {
-      const myIdx = getMyPlayerIndex();
-      if (myIdx < 0 || !isMyTurn()) return;
-      const me = state.players[myIdx];
-      const cardObj = getCardById(cardId);
-      const idx = me.hand.indexOf(cardId);
-      if (idx > -1) me.hand.splice(idx, 1);
+    function closeVoteModal() {
+      const modal = document.getElementById('voteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-      state.discardPile.push(state.centerCard);
-      state.centerCard = cardId;
-      state.stats.moviesNamed++;
-      state.history.push({ movie: movieLabel, combo: `${me.name}: ${cardObj.name}` });
-      state.moveSeq++;
-      state.lastMoveSummary = `✅ <strong>${me.name}</strong> matched <strong class="text-amber-300">${movieLabel}</strong> (${cardObj.name})`;
-
-      if (me.hand.length === 0) {
-        state.status = 'ended';
-        state.winnerId = me.id;
-        stopClock();
-      } else {
-        state.turnIndex = (state.turnIndex + 1) % state.players.length;
-        state.stats.totalTurns++;
-        state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+    function renderVoteModal() {
+      const pv = state.pendingVote;
+      const modal = document.getElementById('voteModal');
+      if (!pv || state.status !== 'playing') {
+        closeVoteModal();
+        return;
       }
 
-      playSfx('match');
-      closeVerifyModal();
-      await syncRoomState();
-      renderGame();
-      if (state.status === 'ended') showWinnerModal(me);
-      else startClockFromDeadline();
+      const card = getCardById(pv.cardId);
+      document.getElementById('voteTitle').textContent = `${pv.proposerName} entered a movie`;
+      document.getElementById('voteMovieBadge').textContent = `🎬 "${pv.movie}"`;
+
+      const slot = document.getElementById('voteCardSlot');
+      slot.innerHTML = '';
+      if (card) slot.appendChild(createCardElement(card, { compact: true }));
+
+      const votes = pv.votes || {};
+      const isProposer = pv.proposerId === myId;
+      const alreadyVoted = Boolean(votes[myId]);
+      const actionsRow = document.getElementById('voteActionsRow');
+      actionsRow.classList.toggle('hidden', isProposer || alreadyVoted);
+
+      const voters = state.players.filter(p => p.id !== pv.proposerId);
+      document.getElementById('voteStatusList').innerHTML = voters.map(p => {
+        const v = votes[p.id];
+        const badge = v === 'accept'
+          ? '<span class="text-emerald-400 font-bold">Accepted</span>'
+          : v === 'reject'
+            ? '<span class="text-red-400 font-bold">Rejected</span>'
+            : '<span class="text-zinc-500">Pending...</span>';
+        return `<div class="flex items-center justify-between"><span>${p.name}</span>${badge}</div>`;
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     async function handleVerifySubmit(e) {
       e.preventDefault();
-      if (!state.selectedCardId || !isMyTurn()) return;
+      if (!state.selectedCardId || !isMyTurn() || roomCtx.saving) return;
       const input = document.getElementById('movieInput');
-      const verdictBox = document.getElementById('aiVerdictBox');
-      const result = verifyMovieAnswer(input.value, state.centerCard, state.selectedCardId);
+      const movie = (input.value || '').trim();
+      if (!movie) {
+        input.focus();
+        return;
+      }
 
-      if (result.ok) {
-        verdictBox.className = 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border bg-emerald-950/60 border-emerald-400/60 text-emerald-200';
-        verdictBox.innerHTML = `✅ Blockbuster Match: <strong>${result.movie.title}</strong> (${result.movie.year})`;
-        verdictBox.classList.remove('hidden');
-        const chosenId = state.selectedCardId;
-        setTimeout(() => commitPlayCard(chosenId, result.movie.title), 350);
+      const me = state.players[state.turnIndex];
+      state.pendingVote = {
+        proposerId: me.id,
+        proposerName: me.name,
+        cardId: state.selectedCardId,
+        movie,
+        votes: {}
+      };
+      state.moveSeq++;
+      state.lastMoveSummary = `🗳️ <strong>${me.name}</strong> proposed <strong>"${movie}"</strong> — waiting for group vote.`;
+
+      closeVerifyModal();
+      await syncRoomState();
+      renderGame();
+      renderVoteModal();
+    }
+
+    async function castVote(decision) {
+      const pv = state.pendingVote;
+      if (!pv || pv.proposerId === myId || roomCtx.saving) return;
+
+      pv.votes = { ...(pv.votes || {}), [myId]: decision };
+
+      const voters = state.players.filter(p => p.id !== pv.proposerId);
+      const allVoted = voters.every(p => pv.votes[p.id] === 'accept' || pv.votes[p.id] === 'reject');
+
+      if (allVoted) {
+        const accepts = voters.filter(p => pv.votes[p.id] === 'accept').length;
+        const rejects = voters.filter(p => pv.votes[p.id] === 'reject').length;
+        const proposerIdx = state.players.findIndex(p => p.id === pv.proposerId);
+        const proposer = proposerIdx >= 0 ? state.players[proposerIdx] : null;
+        const cardObj = getCardById(pv.cardId);
+
+        if (rejects === 0 && accepts > 0) {
+          // Accepted: play card, check win, pass turn
+          if (proposer) {
+            const cIdx = proposer.hand.indexOf(pv.cardId);
+            if (cIdx > -1) proposer.hand.splice(cIdx, 1);
+          }
+          if (state.centerCard) state.discardPile.push(state.centerCard);
+          state.centerCard = pv.cardId;
+          state.stats.moviesNamed++;
+          state.history.push({ movie: pv.movie, combo: `${pv.proposerName}: ${cardObj ? cardObj.name : pv.cardId}` });
+          state.moveSeq++;
+          state.lastMoveSummary = `✅ Accepted! <strong>${pv.proposerName}</strong> played <strong>${pv.movie}</strong>.`;
+
+          if (proposer && proposer.hand.length === 0) {
+            state.status = 'ended';
+            state.winnerId = proposer.id;
+            stopClock();
+          } else {
+            state.turnIndex = (proposerIdx + 1) % state.players.length;
+            state.stats.totalTurns++;
+            state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+          }
+          playSfx('match');
+        } else {
+          // Rejected: rejected/proposing player gets +1 card as penalty
+          if (proposer) {
+            refillDeckIfNeeded();
+            if (state.deck.length > 0) proposer.hand.push(state.deck.pop());
+          }
+          state.moveSeq++;
+          state.lastMoveSummary = `❌ Rejected! <strong>${pv.proposerName}</strong> got +1 penalty card for <strong>"${pv.movie}"</strong>.`;
+          state.turnIndex = (proposerIdx + 1) % state.players.length;
+          state.stats.totalTurns++;
+          state.turnDeadline = Date.now() + (state.options.timerSec || 45) * 1000;
+          playSfx('error');
+        }
+
+        state.pendingVote = null;
+      }
+
+      await syncRoomState();
+      renderGame();
+      renderVoteModal();
+      if (state.status === 'ended') {
+        const winner = state.players.find(p => p.id === state.winnerId);
+        if (winner) showWinnerModal(winner);
       } else {
-        playSfx('error');
-        verdictBox.className = 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border bg-red-950/60 border-red-400/60 text-red-200 shake';
-        const hint = (state.options.hintsOn && result.hintMovie)
-          ? `<div class="mt-1 text-amber-300 text-[11px]">💡 Hint: ${result.hintMovie.title.slice(0, 2)}... (${result.hintMovie.year})</div>`
-          : '';
-        verdictBox.innerHTML = `❌ ${result.reason}${hint}`;
-        verdictBox.classList.remove('hidden');
-        const row = document.getElementById('challengeOverrideRow');
-        row.classList.remove('hidden');
-        row.classList.add('flex');
+        startClockFromDeadline();
       }
     }
 
@@ -1552,7 +1477,7 @@
     }
 
     async function handleSkipPlayer() {
-      if (!state.timerExpired || state.status !== 'playing' || roomCtx.saving) return;
+      if (!state.timerExpired || state.status !== 'playing' || state.pendingVote || roomCtx.saving) return;
       const skipped = state.players[state.turnIndex];
       if (!skipped) return;
       if (state.options.skipPenalty) {
@@ -1630,11 +1555,8 @@
 
     document.getElementById('verifyForm').addEventListener('submit', handleVerifySubmit);
     document.getElementById('closeVerifyBtn').addEventListener('click', closeVerifyModal);
-    document.getElementById('challengeOverrideBtn').addEventListener('click', () => {
-      if (!state.selectedCardId || !isMyTurn()) return;
-      const custom = (document.getElementById('movieInput').value || '').trim() || 'Challenge Combo';
-      commitPlayCard(state.selectedCardId, `${custom} ★`);
-    });
+    document.getElementById('acceptVoteBtn').addEventListener('click', () => castVote('accept'));
+    document.getElementById('rejectVoteBtn').addEventListener('click', () => castVote('reject'));
 
     document.getElementById('hintToggleBtn').addEventListener('click', () => {
       state.options.hintsOn = !state.options.hintsOn;
