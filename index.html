@@ -1802,5 +1802,81 @@
       prefetchAllPortraits();
     });
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  // Paste the config object from Firebase Console -> Project settings -> Your apps
+  const firebaseConfig = {
+    apiKey: "AIzaSyASyzR3A4chR7trHp6G4ORGBQIrrNSo5FU",
+    authDomain: "tfi-combo-clash.firebaseapp.com",
+    projectId: "tfi-combo-clash",
+    storageBucket: "tfi-combo-clash.firebasestorage.app",
+    messagingSenderId: "108797022830",
+    appId: "1:108797022830:web:3e6f162acd08c927c14c7f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  let activeUnsub = null;
+  let lastWrittenRev = 0;
+
+  window.tfiCloud = {
+    enabled: true,
+
+    async saveRoom(roomCode, stateObj) {
+      if (!roomCode || !stateObj) return;
+      const code = String(roomCode).trim().toUpperCase();
+      const rev = (stateObj.rev || 0) + 1;
+      stateObj.rev = rev;
+      lastWrittenRev = rev;
+
+      await setDoc(
+        doc(db, "rooms", code),
+        {
+          ...stateObj,
+          roomCode: code,
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    },
+
+    async loadRoom(roomCode) {
+      const code = String(roomCode || "").trim().toUpperCase();
+      if (!code) return null;
+      const snap = await getDoc(doc(db, "rooms", code));
+      return snap.exists() ? snap.data() : null;
+    },
+
+    subscribeRoom(roomCode, onRemoteState) {
+      this.unsubscribe();
+      const code = String(roomCode || "").trim().toUpperCase();
+      if (!code) return;
+
+      activeUnsub = onSnapshot(doc(db, "rooms", code), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.rev && data.rev === lastWrittenRev) return;
+        onRemoteState(data);
+      });
+    },
+
+    unsubscribe() {
+      if (typeof activeUnsub === "function") {
+        activeUnsub();
+        activeUnsub = null;
+      }
+    }
+  };
+</script>
+
 </body>
 </html>
