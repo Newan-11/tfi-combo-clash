@@ -1984,5 +1984,674 @@
   })();
 </script>
 
+<!-- Upgraded Multiplayer Room Bar & Sync Lobby -->
+<div id="tfi-room-bar" style="
+  position: fixed; bottom: 12px; right: 12px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 6px; max-width: 310px;
+  background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 14px;
+  padding: 10px 12px; font-family: system-ui, sans-serif; color: #f5f5f5;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.65); font-size: 13px;">
+  
+  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+    <button id="tfi-create-room-btn" style="
+      background:#d4af37; color:#111; border:none; border-radius:8px;
+      padding:6px 10px; font-weight:700; cursor:pointer;">
+      Create Room
+    </button>
+    <input id="tfi-room-code-input" placeholder="CODE" maxlength="6" style="
+      width:66px; text-transform:uppercase; background:#1c1c24;
+      border:1px solid #3a3a4a; border-radius:8px; color:#fff;
+      padding:6px; font-weight:600; text-align:center;" />
+    <button id="tfi-join-room-btn" style="
+      background:#2b2b38; color:#fff; border:1px solid #4a4a5e;
+      border-radius:8px; padding:6px 10px; cursor:pointer;">
+      Join
+    </button>
+    <button id="tfi-copy-link-btn" style="
+      display:none; background:#1e3a2f; color:#7ef2b6;
+      border:1px solid #2e6b52; border-radius:8px; padding:6px 10px; cursor:pointer;">
+      Copy Link
+    </button>
+  </div>
+
+  <!-- Player Name Prompt (shown when joining or creating) -->
+  <div id="tfi-name-row" style="display:none; gap:6px; align-items:center;">
+    <input id="tfi-player-name-input" placeholder="Enter your name" maxlength="18" style="
+      flex:1; background:#1c1c24; border:1px solid #3a3a4a; border-radius:8px;
+      color:#fff; padding:6px 8px;" />
+    <button id="tfi-confirm-name-btn" style="
+      background:#d4af37; color:#111; border:none; border-radius:8px;
+      padding:6px 10px; font-weight:700; cursor:pointer;">
+      Save
+    </button>
+  </div>
+
+  <!-- Synced Players List -->
+  <div id="tfi-players-box" style="display:none; font-size:12px; color:#ddd;
+    background:rgba(255,255,255,0.04); border-radius:8px; padding:6px 8px;">
+  </div>
+
+  <!-- Host-Only Controls -->
+  <div id="tfi-host-controls" style="display:none; gap:6px; align-items:center;">
+    <button id="tfi-start-game-btn" style="
+      flex:1; background:#22c55e; color:#0b1910; border:none; border-radius:8px;
+      padding:7px 10px; font-weight:700; cursor:pointer;">
+      Start Game (Host)
+    </button>
+  </div>
+
+  <div id="tfi-room-status" style="color:#aaa; font-size:11px;">Not in a room</div>
+</div>
+
+<script>
+  (function () {
+    const createBtn = document.getElementById("tfi-create-room-btn");
+    const joinBtn = document.getElementById("tfi-join-room-btn");
+    const copyBtn = document.getElementById("tfi-copy-link-btn");
+    const codeInput = document.getElementById("tfi-room-code-input");
+    const nameRow = document.getElementById("tfi-name-row");
+    const nameInput = document.getElementById("tfi-player-name-input");
+    const confirmNameBtn = document.getElementById("tfi-confirm-name-btn");
+    const playersBox = document.getElementById("tfi-players-box");
+    const hostControls = document.getElementById("tfi-host-controls");
+    const startBtn = document.getElementById("tfi-start-game-btn");
+    const statusEl = document.getElementById("tfi-room-status");
+
+    // Unique ID for this phone/browser tab
+    let myId = localStorage.getItem("tfi_player_id");
+    if (!myId) {
+      myId = "p_" + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem("tfi_player_id", myId);
+    }
+
+    let myName = localStorage.getItem("tfi_player_name") || "";
+    let activeCode = "";
+    let latestRoom = null;
+    let gameStartedLocally = false;
+
+    function makeCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    }
+
+    function isHost() {
+      return latestRoom && latestRoom.hostId === myId;
+    }
+
+    function renderRoomUI(room) {
+      if (!room) return;
+      latestRoom = room;
+      const players = Array.isArray(room.players) ? room.players : [];
+
+      playersBox.style.display = "block";
+      playersBox.innerHTML =
+        `<strong style="color:#d4af37;">Players (${players.length})</strong><br>` +
+        players.map((p) =>
+          `${p.name}${p.id === room.hostId ? " (Host)" : ""}${p.id === myId ? " — You" : ""}`
+        ).join("<br>");
+
+      // Only the Host sees Start Game while in lobby
+      hostControls.style.display = (isHost() && room.status === "lobby") ? "flex" : "none";
+
+      // Lock options for non-host players
+      if (!isHost()) {
+        statusEl.textContent = room.status === "playing"
+          ? `Game Started (${activeCode})`
+          : `Waiting for Host (${activeCode})`;
+      } else {
+        statusEl.textContent = room.status === "playing"
+          ? `Live Match (${activeCode})`
+          : `You are Host (${activeCode})`;
+      }
+
+      // Trigger your game start when Host clicks Start Game
+      if (room.status === "playing" && !gameStartedLocally) {
+        gameStartedLocally = true;
+        if (typeof window.onTfiGameStart === "function") {
+          window.onTfiGameStart(room);
+        }
+      }
+
+      if (typeof window.applyRemoteSnapshot === "function") {
+        window.applyRemoteSnapshot(room);
+      }
+    }
+
+    function attachRoom(code) {
+      activeCode = code.toUpperCase();
+      codeInput.value = activeCode;
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", activeCode);
+      window.history.replaceState({}, "", url.toString());
+      copyBtn.style.display = "inline-block";
+
+      if (window.tfiCloud && window.tfiCloud.enabled) {
+        window.tfiCloud.subscribeRoom(activeCode, (data) => {
+          renderRoomUI(data);
+        });
+      }
+    }
+
+    async function saveMyPlayerToRoom(name) {
+      if (!activeCode || !window.tfiCloud) return;
+      const room = await window.tfiCloud.loadRoom(activeCode);
+      if (!room) {
+        statusEl.textContent = "Room not found";
+        return;
+      }
+      const players = Array.isArray(room.players) ? [...room.players] : [];
+      const existing = players.find((p) => p.id === myId);
+      if (existing) {
+        existing.name = name;
+      } else {
+        players.push({ id: myId, name });
+      }
+      room.players = players;
+      await window.tfiCloud.saveRoom(activeCode, room);
+      nameRow.style.display = "none";
+      renderRoomUI(room);
+    }
+
+    createBtn.addEventListener("click", async () => {
+      if (!window.tfiCloud || !window.tfiCloud.enabled) {
+        statusEl.textContent = "Firebase not loaded";
+        return;
+      }
+      const hostName = myName || prompt("Enter your name (Host):") || "Host";
+      myName = hostName.trim();
+      localStorage.setItem("tfi_player_name", myName);
+
+      const code = makeCode();
+      gameStartedLocally = false;
+      attachRoom(code);
+
+      const newRoom = {
+        rev: 0,
+        hostId: myId,
+        status: "lobby",
+        players: [{ id: myId, name: myName }],
+        createdAt: Date.now()
+      };
+      await window.tfiCloud.saveRoom(code, newRoom);
+      renderRoomUI(newRoom);
+    });
+
+    joinBtn.addEventListener("click", async () => {
+      const code = (codeInput.value || "").trim().toUpperCase();
+      if (!code) return;
+      attachRoom(code);
+      const room = await window.tfiCloud.loadRoom(code);
+      if (!room) {
+        statusEl.textContent = "No room found";
+        return;
+      }
+      nameInput.value = myName;
+      nameRow.style.display = "flex";
+      nameInput.focus();
+      renderRoomUI(room);
+    });
+
+    confirmNameBtn.addEventListener("click", async () => {
+      const entered = (nameInput.value || "").trim();
+      if (!entered) return;
+      myName = entered;
+      localStorage.setItem("tfi_player_name", myName);
+      await saveMyPlayerToRoom(myName);
+    });
+
+    startBtn.addEventListener("click", async () => {
+      if (!isHost() || !latestRoom) return;
+      const updated = {
+        ...latestRoom,
+        status: "playing",
+        startedAt: Date.now()
+      };
+      await window.tfiCloud.saveRoom(activeCode, updated);
+      renderRoomUI(updated);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        statusEl.textContent = "Link copied!";
+      } catch {
+        prompt("Copy this invite link:", window.location.href);
+      }
+    });
+
+    // Auto-open name prompt when a friend clicks ?room=CODE
+    const roomParam = new URLSearchParams(window.location.search).get("room");
+    if (roomParam) {
+      attachRoom(roomParam);
+      setTimeout(async () => {
+        if (!window.tfiCloud) return;
+        const room = await window.tfiCloud.loadRoom(roomParam);
+        if (room) {
+          renderRoomUI(room);
+          const alreadyIn = (room.players || []).some((p) => p.id === myId);
+          if (!alreadyIn) {
+            nameInput.value = myName;
+            nameRow.style.display = "flex";
+          }
+        }
+      }, 600);
+    }
+  })();
+</script>
+
+  <!-- Built-in Mobile-First Room Bar & Full Move Sync -->
+<div id="tfi-room-shell" style="
+  position: fixed; top: 10px; right: 10px; z-index: 9999;
+  font-family: system-ui, -apple-system, sans-serif; color: #f5f5f5;">
+
+  <!-- Compact pill (doesn't block gameplay on open) -->
+  <button id="tfi-room-toggle" type="button" style="
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    background: rgba(14, 14, 18, 0.94); color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.65); font-weight: 700;
+    font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    display: inline-flex; align-items: center; gap: 8px; touch-action: manipulation;">
+    <span id="tfi-pill-dot" style="width:8px;height:8px;border-radius:50%;background:#71717a;"></span>
+    <span id="tfi-pill-label">Room</span>
+  </button>
+
+  <!-- Expandable Room Drawer -->
+  <div id="tfi-room-drawer" style="
+    display: none; margin-top: 8px; width: min(340px, calc(100vw - 20px));
+    max-height: calc(100vh - 76px); overflow-y: auto;
+    background: rgba(12, 12, 16, 0.97); backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 16px;
+    padding: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.75); font-size: 14px;">
+
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button id="tfi-create-room-btn" type="button" style="
+        flex:1; min-height:48px; background:#d4af37; color:#111; border:none;
+        border-radius:12px; font-weight:800; font-size:14px; cursor:pointer; touch-action:manipulation;">
+        Create Room
+      </button>
+      <button id="tfi-copy-link-btn" type="button" style="
+        display:none; min-height:48px; padding:0 14px; background:#1e3a2f; color:#7ef2b6;
+        border:1px solid #2e6b52; border-radius:12px; font-weight:700; cursor:pointer; touch-action:manipulation;">
+        Copy Link
+      </button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <input id="tfi-room-code-input" placeholder="ROOM CODE" maxlength="6" style="
+        flex:1; min-height:46px; text-transform:uppercase; background:#1b1b23;
+        border:1px solid #3c3c4d; border-radius:10px; color:#fff;
+        padding:0 10px; font-weight:700; letter-spacing:2px; text-align:center; font-size:15px;" />
+      <button id="tfi-join-room-btn" type="button" style="
+        min-height:46px; padding:0 16px; background:#2b2b38; color:#fff;
+        border:1px solid #4d4d63; border-radius:10px; font-weight:700; cursor:pointer; touch-action:manipulation;">
+        Join
+      </button>
+    </div>
+
+    <!-- Name prompt -->
+    <div id="tfi-name-row" style="display:none; gap:8px; margin-bottom:10px;">
+      <input id="tfi-player-name-input" placeholder="Your name" maxlength="18" style="
+        flex:1; min-height:46px; background:#1b1b23; border:1px solid #3c3c4d;
+        border-radius:10px; color:#fff; padding:0 12px; font-size:15px;" />
+      <button id="tfi-confirm-name-btn" type="button" style="
+        min-height:46px; padding:0 16px; background:#d4af37; color:#111;
+        border:none; border-radius:10px; font-weight:800; cursor:pointer; touch-action:manipulation;">
+        Save
+      </button>
+    </div>
+
+    <!-- Host-only options -->
+    <div id="tfi-options-box" style="
+      display:none; background:rgba(255,255,255,0.04); border-radius:12px;
+      padding:10px; margin-bottom:10px; font-size:13px;">
+      <div style="color:#d4af37; font-weight:700; margin-bottom:6px;">Host Options</div>
+      <label style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <span>Turn Timer</span>
+        <select id="tfi-opt-timer" style="background:#1b1b23; color:#fff; border:1px solid #3c3c4d; border-radius:8px; padding:6px;">
+          <option value="45">45s</option>
+          <option value="60">60s</option>
+          <option value="30">30s</option>
+        </select>
+      </label>
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+        <input id="tfi-opt-ai" type="checkbox" checked style="width:18px;height:18px;" />
+        <span>AI combo verification</span>
+      </label>
+    </div>
+
+    <!-- Synced players -->
+    <div id="tfi-players-box" style="
+      display:none; background:rgba(255,255,255,0.04); border-radius:12px;
+      padding:10px; margin-bottom:10px; font-size:13px; line-height:1.5;">
+    </div>
+
+    <!-- Live move feed -->
+    <div id="tfi-move-feed" style="
+      display:none; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.25);
+      border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:12px; color:#f3e5ab;">
+    </div>
+
+    <!-- Big mobile Start button (Host only) -->
+    <button id="tfi-start-game-btn" type="button" style="
+      display:none; width:100%; min-height:54px; background:#22c55e; color:#08160d;
+      border:none; border-radius:14px; font-weight:900; font-size:16px;
+      letter-spacing:0.3px; cursor:pointer; touch-action:manipulation;">
+      START GAME
+    </button>
+
+    <div id="tfi-room-status" style="margin-top:8px; color:#a1a1aa; font-size:12px;">Not in a room</div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const toggleBtn = document.getElementById("tfi-room-toggle");
+    const drawer = document.getElementById("tfi-room-drawer");
+    const pillDot = document.getElementById("tfi-pill-dot");
+    const pillLabel = document.getElementById("tfi-pill-label");
+    const createBtn = document.getElementById("tfi-create-room-btn");
+    const joinBtn = document.getElementById("tfi-join-room-btn");
+    const copyBtn = document.getElementById("tfi-copy-link-btn");
+    const codeInput = document.getElementById("tfi-room-code-input");
+    const nameRow = document.getElementById("tfi-name-row");
+    const nameInput = document.getElementById("tfi-player-name-input");
+    const confirmNameBtn = document.getElementById("tfi-confirm-name-btn");
+    const optionsBox = document.getElementById("tfi-options-box");
+    const optTimer = document.getElementById("tfi-opt-timer");
+    const optAi = document.getElementById("tfi-opt-ai");
+    const playersBox = document.getElementById("tfi-players-box");
+    const moveFeed = document.getElementById("tfi-move-feed");
+    const startBtn = document.getElementById("tfi-start-game-btn");
+    const statusEl = document.getElementById("tfi-room-status");
+
+    let myId = localStorage.getItem("tfi_player_id");
+    if (!myId) {
+      myId = "p_" + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem("tfi_player_id", myId);
+    }
+
+    let myName = localStorage.getItem("tfi_player_name") || "";
+    let activeCode = "";
+    let latestRoom = null;
+    let lastSeenMoveSeq = 0;
+    let gameStartedLocally = false;
+
+    function setDrawerOpen(open) {
+      drawer.style.display = open ? "block" : "none";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      setDrawerOpen(drawer.style.display === "none");
+    });
+
+    function makeCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    }
+
+    function isHost() {
+      return !!(latestRoom && latestRoom.hostId === myId);
+    }
+
+    function syncOptionsInputs(room) {
+      const opts = room.options || { timerSec: 45, aiVerify: true };
+      optTimer.value = String(opts.timerSec || 45);
+      optAi.checked = opts.aiVerify !== false;
+      const host = isHost();
+      optTimer.disabled = !host;
+      optAi.disabled = !host;
+      optionsBox.style.display = (host || room.status === "lobby") ? "block" : "none";
+    }
+
+    function renderRoomUI(room) {
+      if (!room) return;
+      latestRoom = room;
+
+      pillDot.style.background = room.status === "playing" ? "#22c55e" : "#d4af37";
+      pillLabel.textContent = activeCode ? `${activeCode} · ${(room.players || []).length}P` : "Room";
+
+      const players = Array.isArray(room.players) ? room.players : [];
+      playersBox.style.display = "block";
+      playersBox.innerHTML =
+        `<div style="color:#d4af37;font-weight:700;margin-bottom:4px;">Players (${players.length})</div>` +
+        players.map((p) =>
+          `<div>${p.name}${p.id === room.hostId ? " <b>(Host)</b>" : ""}${p.id === myId ? " <i>(You)</i>" : ""}</div>`
+        ).join("");
+
+      syncOptionsInputs(room);
+
+      const showStart = isHost() && room.status === "lobby";
+      startBtn.style.display = showStart ? "block" : "none";
+
+      if (room.lastMove && room.lastMove.seq && room.lastMove.seq !== lastSeenMoveSeq) {
+        lastSeenMoveSeq = room.lastMove.seq;
+        moveFeed.style.display = "block";
+        moveFeed.textContent = room.lastMove.summary || `${room.lastMove.playerName || "Player"} made a move`;
+        if (typeof window.onTfiRemoteMove === "function") {
+          window.onTfiRemoteMove(room.lastMove, room);
+        }
+      }
+
+      if (room.status === "playing") {
+        setDrawerOpen(false);
+        statusEl.textContent = `Live match (${activeCode})`;
+        if (!gameStartedLocally) {
+          gameStartedLocally = true;
+          if (typeof window.onTfiGameStart === "function") {
+            window.onTfiGameStart(room);
+          }
+        }
+      } else {
+        statusEl.textContent = isHost()
+          ? `Host lobby (${activeCode}) — tap START GAME when ready`
+          : `Waiting for Host (${activeCode})`;
+      }
+
+      if (typeof window.applyRemoteSnapshot === "function") {
+        window.applyRemoteSnapshot(room);
+      }
+    }
+
+    function attachRoom(code) {
+      activeCode = String(code || "").trim().toUpperCase();
+      if (!activeCode) return;
+      codeInput.value = activeCode;
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", activeCode);
+      window.history.replaceState({}, "", url.toString());
+      copyBtn.style.display = "inline-block";
+
+      if (window.tfiCloud && window.tfiCloud.enabled) {
+        window.tfiCloud.subscribeRoom(activeCode, (data) => {
+          renderRoomUI(data);
+        });
+      }
+    }
+
+    async function pushOptions() {
+      if (!isHost() || !activeCode || !latestRoom || !window.tfiCloud) return;
+      const updated = {
+        ...latestRoom,
+        options: {
+          timerSec: Number(optTimer.value) || 45,
+          aiVerify: !!optAi.checked
+        }
+      };
+      await window.tfiCloud.saveRoom(activeCode, updated);
+      renderRoomUI(updated);
+    }
+
+    optTimer.addEventListener("change", pushOptions);
+    optAi.addEventListener("change", pushOptions);
+
+    async function saveMyPlayerToRoom(name) {
+      if (!activeCode || !window.tfiCloud) return;
+      const room = await window.tfiCloud.loadRoom(activeCode);
+      if (!room) {
+        statusEl.textContent = "Room not found";
+        return;
+      }
+      const players = Array.isArray(room.players) ? [...room.players] : [];
+      const existing = players.find((p) => p.id === myId);
+      if (existing) existing.name = name;
+      else players.push({ id: myId, name });
+      room.players = players;
+      await window.tfiCloud.saveRoom(activeCode, room);
+      nameRow.style.display = "none";
+      renderRoomUI(room);
+    }
+
+    createBtn.addEventListener("click", async () => {
+      if (!window.tfiCloud || !window.tfiCloud.enabled) {
+        statusEl.textContent = "Firebase not loaded";
+        return;
+      }
+      if (!myName) {
+        nameInput.value = "";
+        nameRow.style.display = "flex";
+        nameInput.focus();
+        statusEl.textContent = "Enter your Host name, then tap Save";
+        createBtn.dataset.pendingCreate = "1";
+        return;
+      }
+      const code = makeCode();
+      gameStartedLocally = false;
+      lastSeenMoveSeq = 0;
+      attachRoom(code);
+
+      const newRoom = {
+        rev: 0,
+        hostId: myId,
+        status: "lobby",
+        options: { timerSec: 45, aiVerify: true },
+        players: [{ id: myId, name: myName }],
+        moveSeq: 0,
+        lastMove: null,
+        gameState: null,
+        createdAt: Date.now()
+      };
+      await window.tfiCloud.saveRoom(code, newRoom);
+      renderRoomUI(newRoom);
+    });
+
+    joinBtn.addEventListener("click", async () => {
+      const code = (codeInput.value || "").trim().toUpperCase();
+      if (!code) return;
+      attachRoom(code);
+      const room = await window.tfiCloud.loadRoom(code);
+      if (!room) {
+        statusEl.textContent = "No room found";
+        return;
+      }
+      renderRoomUI(room);
+      nameInput.value = myName;
+      nameRow.style.display = "flex";
+      nameInput.focus();
+    });
+
+    confirmNameBtn.addEventListener("click", async () => {
+      const entered = (nameInput.value || "").trim();
+      if (!entered) return;
+      myName = entered;
+      localStorage.setItem("tfi_player_name", myName);
+      if (createBtn.dataset.pendingCreate === "1") {
+        delete createBtn.dataset.pendingCreate;
+        nameRow.style.display = "none";
+        createBtn.click();
+        return;
+      }
+      await saveMyPlayerToRoom(myName);
+    });
+
+    startBtn.addEventListener("click", async () => {
+      if (!isHost() || !latestRoom || !activeCode) return;
+      const updated = {
+        ...latestRoom,
+        status: "playing",
+        startedAt: Date.now()
+      };
+      await window.tfiCloud.saveRoom(activeCode, updated);
+      renderRoomUI(updated);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        statusEl.textContent = "Invite link copied!";
+      } catch {
+        prompt("Copy this invite link:", window.location.href);
+      }
+    });
+
+    // Public API for your game engine to publish every move & state snapshot
+    window.tfiRoomSync = {
+      getRoomCode: () => activeCode,
+      isHost,
+      getMyPlayer: () => ({ id: myId, name: myName || "Player" }),
+      async publishMove(move = {}, gameState = null) {
+        if (!activeCode || !latestRoom || !window.tfiCloud) return;
+        const nextSeq = (latestRoom.moveSeq || 0) + 1;
+        const moveRecord = {
+          seq: nextSeq,
+          playerId: myId,
+          playerName: myName || "Player",
+          type: move.type || "move",
+          summary: move.summary || `${myName || "Player"} played a move`,
+          payload: move.payload || null,
+          at: Date.now()
+        };
+        const updated = {
+          ...latestRoom,
+          moveSeq: nextSeq,
+          lastMove: moveRecord,
+          gameState: gameState !== null ? gameState : latestRoom.gameState
+        };
+        lastSeenMoveSeq = nextSeq;
+        await window.tfiCloud.saveRoom(activeCode, updated);
+        renderRoomUI(updated);
+      }
+    };
+
+    // Auto-open drawer with name prompt on ?room=CODE
+    const roomParam = new URLSearchParams(window.location.search).get("room");
+    if (roomParam) {
+      attachRoom(roomParam);
+      setDrawerOpen(true);
+      setTimeout(async () => {
+        if (!window.tfiCloud) return;
+        const room = await window.tfiCloud.loadRoom(roomParam);
+        if (room) {
+          renderRoomUI(room);
+          const alreadyIn = (room.players || []).some((p) => p.id === myId);
+          if (!alreadyIn) {
+            nameInput.value = myName;
+            nameRow.style.display = "flex";
+          }
+        }
+      }, 500);
+    }
+  })();
+
+
+// Runs on EVERY player's phone when the Host clicks "Start Game"
+window.onTfiGameStart = function(room) {
+  // Call your existing game start function here, e.g.:
+  // startGame();
+};
+
+  window.tfiRoomSync?.publishMove(
+  { type: "play", summary: `${playerName} matched ${actor} + ${movie}`, payload: { actor, movie } },
+  gameState // your serializable table state (turnIndex, discardTop, scores, deckCount)
+);
+
+  window.onTfiRemoteMove = (move, room) => {
+  if (room.gameState) {
+    // merge room.gameState into your local state & call your render() function
+  }
+};
+
+</script> 
+  
 </body>
 </html>
