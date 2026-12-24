@@ -16,11 +16,6 @@
       --bg-base: #050507;
       --gold: #f5c542;
       --gold-soft: rgba(245, 197, 66, 0.25);
-      --actor: #f59e0b;
-      --actress: #f43f5e;
-      --director: #38bdf8;
-      --music: #10b981;
-      --comedian: #a855f7;
     }
 
     * {
@@ -85,7 +80,8 @@
       position: relative;
       background: linear-gradient(160deg, rgba(28, 28, 36, 0.96), rgba(9, 9, 13, 0.98));
       border-radius: 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(245, 197, 66, 0.38);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.9), 0 0 18px -6px rgba(245, 197, 66, 0.22);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
       user-select: none;
     }
@@ -93,6 +89,8 @@
     .tfi-card.playable:hover {
       transform: translateY(-10px) scale(1.04);
       z-index: 20;
+      border-color: var(--gold);
+      box-shadow: 0 20px 38px -10px rgba(0, 0, 0, 0.95), 0 0 30px -2px rgba(245, 197, 66, 0.38);
     }
 
     .tfi-card.playable:active {
@@ -126,8 +124,8 @@
       min-height: 0;
       border-radius: 11px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--cat-color) 28%, #18181b), #09090b);
-      border: 1.5px solid color-mix(in srgb, var(--cat-color) 50%, rgba(255,255,255,0.12));
+      background: radial-gradient(circle at 50% 30%, rgba(245, 197, 66, 0.16), #09090b);
+      border: 1.5px solid rgba(245, 197, 66, 0.35);
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
     }
 
@@ -160,28 +158,6 @@
       font-size: 11px;
       z-index: 5;
       cursor: pointer;
-    }
-
-    .cat-Actor    { --cat-color: #f59e0b; --cat-glow: rgba(245, 158, 11, 0.42); --cat-bg: rgba(245, 158, 11, 0.16); }
-    .cat-Actress  { --cat-color: #f43f5e; --cat-glow: rgba(244, 63, 94, 0.42);  --cat-bg: rgba(244, 63, 94, 0.16); }
-    .cat-Director { --cat-color: #38bdf8; --cat-glow: rgba(56, 189, 248, 0.42); --cat-bg: rgba(56, 189, 248, 0.16); }
-    .cat-Music    { --cat-color: #10b981; --cat-glow: rgba(16, 185, 129, 0.42); --cat-bg: rgba(16, 185, 129, 0.16); }
-    .cat-Comedian { --cat-color: #a855f7; --cat-glow: rgba(168, 85, 247, 0.42); --cat-bg: rgba(168, 85, 247, 0.16); }
-
-    .tfi-card[class*="cat-"] {
-      border-color: color-mix(in srgb, var(--cat-color) 48%, rgba(255,255,255,0.12));
-      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.9), 0 0 18px -6px var(--cat-glow);
-    }
-
-    .tfi-card.playable:hover[class*="cat-"] {
-      border-color: var(--cat-color);
-      box-shadow: 0 20px 38px -10px rgba(0, 0, 0, 0.95), 0 0 30px -2px var(--cat-glow);
-    }
-
-    .cat-badge {
-      color: var(--cat-color);
-      background: var(--cat-bg);
-      border: 1px solid color-mix(in srgb, var(--cat-color) 45%, transparent);
     }
 
     /* Card placement animation onto previous table card when accepted */
@@ -315,8 +291,8 @@
         </div>
 
         <!-- Host-Only Options -->
-        <div id="lobbyHostOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10">
-          <label class="flex flex-col gap-1 text-xs text-zinc-300">
+        <div id="lobbyHostOptions" class="pt-2 border-t border-white/10">
+          <label class="flex flex-col gap-1 text-xs text-zinc-300 max-w-xs">
             <span class="text-[10px] uppercase tracking-wider text-zinc-400">Cards / Player</span>
             <select id="optHandSize" class="bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-2 text-white font-semibold">
               <option value="4">4 cards</option>
@@ -325,12 +301,6 @@
               <option value="7">7 cards</option>
             </select>
           </label>
-          <div class="flex flex-col gap-1 text-xs text-zinc-300">
-            <span class="text-[10px] uppercase tracking-wider text-zinc-400">Turn Timer</span>
-            <div class="bg-zinc-900/90 border border-white/10 rounded-xl px-3 py-2 text-amber-300 font-semibold">
-              30s Auto-Pass
-            </div>
-          </div>
         </div>
 
         <button id="startGameBtn" type="button"
@@ -374,13 +344,6 @@
         <span id="spectatorBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 border border-sky-400/45 text-sky-300">
           👁 Spectator Mode
         </span>
-        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-white/10">
-          <span class="text-[11px] font-medium text-zinc-400">Timer</span>
-          <span id="timerNumeric" class="font-display font-bold text-sm text-emerald-400 w-7 text-center">30s</span>
-          <div class="w-16 sm:w-24 h-2 rounded-full bg-zinc-800 overflow-hidden">
-            <div id="timerBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
-          </div>
-        </div>
       </div>
 
       <div class="flex items-center gap-1.5">
@@ -466,7 +429,7 @@
       <div id="playerHand" class="custom-scroll flex items-center gap-3 overflow-x-auto pb-2 pt-3 px-1 min-h-[210px] sm:min-h-[234px]"></div>
     </section>
 
-    <!-- Sequential Play History (non-intrusive panel below hand) -->
+    <!-- Sequential Play History -->
     <section class="glass-panel rounded-2xl p-3 sm:p-4 border border-white/10">
       <div class="flex items-center justify-between mb-2">
         <h3 class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-amber-300">
@@ -580,7 +543,7 @@
       <ul class="space-y-2.5 text-sm text-zinc-200 leading-relaxed">
         <li><strong class="text-amber-400">1.</strong> Every player gets unique TFI cards with no duplicates.</li>
         <li><strong class="text-amber-400">2.</strong> Anyone joining after the Host starts the match enters as a <strong>Spectator</strong> and cannot play or vote.</li>
-        <li><strong class="text-amber-400">3.</strong> On your 30s turn, pick a card and enter a connecting TFI movie name. When the timer hits 0s, the turn passes automatically.</li>
+        <li><strong class="text-amber-400">3.</strong> On your turn, pick a card and enter a connecting TFI movie name.</li>
         <li><strong class="text-amber-400">4.</strong> Other players vote to <strong>Accept</strong> or <strong>Reject</strong>. Every Reject adds <strong>+1 penalty card</strong> to the proposer.</li>
         <li><strong class="text-amber-400">5.</strong> For 3–8 players, the turn order reverses after every full circle!</li>
         <li><strong class="text-amber-400">6.</strong> First player to finish all their cards wins!</li>
@@ -706,179 +669,84 @@
   <!-- 7. DECK, EDITABLE IMAGES, VOTING & MULTIPLAYER ENGINE     -->
   <!-- ========================================================= -->
   <script>
-    const TURN_DURATION_SEC = 30;
-
     // =========================================================
     // EDITABLE INDIVIDUAL CARD IMAGE URLs
     // Paste any direct image URL inside '' to override a photo.
     // Leave '' to auto-load the Wikipedia portrait for that card.
     // =========================================================
     const CARDS = [
-      // ACTORS
-      { id: 'prabhas', name: 'Prabhas', category: 'Actor', initials: 'PB', wiki: 'Prabhas', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0sWOMwefwKLY01n9wQNH0NU4G_isNRPk-Ariq8LpuvA&s=10' },
-      { id: 'mahesh', name: 'Mahesh Babu', category: 'Actor', initials: 'MB', wiki: 'Mahesh_Babu', img: '' },
-      { id: 'alluarjun', name: 'Allu Arjun', category: 'Actor', initials: 'AA', wiki: 'Allu_Arjun', img: '' },
-      { id: 'ntr', name: 'Jr. NTR', category: 'Actor', initials: 'NT', wiki: 'N._T._Rama_Rao_Jr.', img: '' },
-      { id: 'ramcharan', name: 'Ram Charan', category: 'Actor', initials: 'RC', wiki: 'Ram_Charan', img: '' },
-      { id: 'pawankalyan', name: 'Pawan Kalyan', category: 'Actor', initials: 'PK', wiki: 'Pawan_Kalyan', img: '' },
-      { id: 'chiranjeevi', name: 'Chiranjeevi', category: 'Actor', initials: 'CH', wiki: 'Chiranjeevi', img: '' },
-      { id: 'balakrishna', name: 'Nandamuri Balakrishna', category: 'Actor', initials: 'NB', wiki: 'Nandamuri_Balakrishna', img: '' },
-      { id: 'nagarjuna', name: 'Akkineni Nagarjuna', category: 'Actor', initials: 'AN', wiki: 'Nagarjuna_(actor)', img: '' },
-      { id: 'venkatesh', name: 'Venkatesh Daggubati', category: 'Actor', initials: 'VD', wiki: 'Venkatesh_(actor)', img: '' },
-      { id: 'raviteja', name: 'Ravi Teja', category: 'Actor', initials: 'RT', wiki: 'Ravi_Teja', img: '' },
-      { id: 'nani', name: 'Nani', category: 'Actor', initials: 'NN', wiki: 'Nani_(actor)', img: '' },
-      { id: 'vijay', name: 'Vijay Deverakonda', category: 'Actor', initials: 'VD', wiki: 'Vijay_Deverakonda', img: '' },
-      { id: 'rana', name: 'Rana Daggubati', category: 'Actor', initials: 'RD', wiki: 'Rana_Daggubati', img: '' },
-      { id: 'rampothineni', name: 'Ram Pothineni', category: 'Actor', initials: 'RP', wiki: 'Ram_Pothineni', img: '' },
-      { id: 'nagachaitanya', name: 'Naga Chaitanya', category: 'Actor', initials: 'NC', wiki: 'Naga_Chaitanya', img: '' },
-      { id: 'saidurghatej', name: 'Sai Durgha Tej', category: 'Actor', initials: 'SD', wiki: 'Sai_Durgha_Tej', img: '' },
-      { id: 'varuntej', name: 'Varun Tej', category: 'Actor', initials: 'VT', wiki: 'Varun_Tej', img: '' },
-      { id: 'nithiin', name: 'Nithiin', category: 'Actor', initials: 'NT', wiki: 'Nithiin', img: '' },
-      { id: 'gopichand', name: 'Gopichand', category: 'Actor', initials: 'GC', wiki: 'Gopichand_(actor)', img: '' },
-      { id: 'akhil', name: 'Akhil Akkineni', category: 'Actor', initials: 'AA', wiki: 'Akhil_Akkineni', img: '' },
-      { id: 'adivisesh', name: 'Adivi Sesh', category: 'Actor', initials: 'AS', wiki: 'Adivi_Sesh', img: '' },
-      { id: 'naveen', name: 'Naveen Polishetty', category: 'Actor', initials: 'NP', wiki: 'Naveen_Polishetty', img: '' },
-      { id: 'siddu', name: 'Siddhu Jonnalagadda', category: 'Actor', initials: 'SJ', wiki: 'Siddhu_Jonnalagadda', img: '' },
-      { id: 'vishwaksen', name: 'Vishwak Sen', category: 'Actor', initials: 'VS', wiki: 'Vishwak_Sen', img: '' },
-      { id: 'sharwanand', name: 'Sharwanand', category: 'Actor', initials: 'SW', wiki: 'Sharwanand', img: '' },
-      { id: 'sreevishnu', name: 'Sree Vishnu', category: 'Actor', initials: 'SV', wiki: 'Sree_Vishnu', img: '' },
-      { id: 'tejasajja', name: 'Teja Sajja', category: 'Actor', initials: 'TS', wiki: 'Teja_Sajja', img: '' },
-      { id: 'nikhil', name: 'Nikhil Siddhartha', category: 'Actor', initials: 'NS', wiki: 'Nikhil_Siddhartha', img: '' },
-      { id: 'sundeepkishan', name: 'Sundeep Kishan', category: 'Actor', initials: 'SK', wiki: 'Sundeep_Kishan', img: '' },
-      { id: 'karthikeya', name: 'Karthikeya Gummakonda', category: 'Actor', initials: 'KG', wiki: 'Karthikeya_Gummakonda', img: '' },
-      { id: 'bellamkonda', name: 'Bellamkonda Sai Sreenivas', category: 'Actor', initials: 'BS', wiki: 'Bellamkonda_Sreenivas', img: '' },
-
-      // ACTRESSES
-      { id: 'rashmika', name: 'Rashmika Mandanna', category: 'Actress', initials: 'RM', wiki: 'Rashmika_Mandanna', img: '' },
-      { id: 'saipallavi', name: 'Sai Pallavi', category: 'Actress', initials: 'SP', wiki: 'Sai_Pallavi', img: '' },
-      { id: 'samantha', name: 'Samantha Ruth Prabhu', category: 'Actress', initials: 'SM', wiki: 'Samantha_Ruth_Prabhu', img: '' },
-      { id: 'anushka', name: 'Anushka Shetty', category: 'Actress', initials: 'AS', wiki: 'Anushka_Shetty', img: '' },
-      { id: 'pooja', name: 'Pooja Hegde', category: 'Actress', initials: 'PH', wiki: 'Pooja_Hegde', img: '' },
-      { id: 'sreeleela', name: 'Sreeleela', category: 'Actress', initials: 'SL', wiki: 'Sreeleela', img: '' },
-      { id: 'mrunal', name: 'Mrunal Thakur', category: 'Actress', initials: 'MT', wiki: 'Mrunal_Thakur', img: '' },
-      { id: 'shrutihaasan', name: 'Shruti Haasan', category: 'Actress', initials: 'SH', wiki: 'Shruti_Haasan', img: '' },
-      { id: 'kajal', name: 'Kajal Aggarwal', category: 'Actress', initials: 'KA', wiki: 'Kajal_Aggarwal', img: '' },
-      { id: 'tamannaah', name: 'Tamannaah Bhatia', category: 'Actress', initials: 'TB', wiki: 'Tamannaah_Bhatia', img: '' },
-      { id: 'nithyamenen', name: 'Nithya Menen', category: 'Actress', initials: 'NM', wiki: 'Nithya_Menen', img: '' },
-      { id: 'keerthysuresh', name: 'Keerthy Suresh', category: 'Actress', initials: 'KS', wiki: 'Keerthy_Suresh', img: '' },
-      { id: 'anupama', name: 'Anupama Parameswaran', category: 'Actress', initials: 'AP', wiki: 'Anupama_Parameswaran', img: '' },
-      { id: 'rakul', name: 'Rakul Preet Singh', category: 'Actress', initials: 'RP', wiki: 'Rakul_Preet_Singh', img: '' },
-      { id: 'raashi', name: 'Raashii Khanna', category: 'Actress', initials: 'RK', wiki: 'Raashii_Khanna', img: '' },
-      { id: 'nivetha', name: 'Nivetha Thomas', category: 'Actress', initials: 'NT', wiki: 'Nivetha_Thomas', img: '' },
-      { id: 'sobhita', name: 'Sobhita Dhulipala', category: 'Actress', initials: 'SD', wiki: 'Sobhita_Dhulipala', img: '' },
-      { id: 'rituvarma', name: 'Ritu Varma', category: 'Actress', initials: 'RV', wiki: 'Ritu_Varma', img: '' },
-      { id: 'nehashetty', name: 'Neha Shetty', category: 'Actress', initials: 'NS', wiki: 'Neha_Shetty', img: '' },
-      { id: 'samyuktha', name: 'Samyuktha Menon', category: 'Actress', initials: 'SM', wiki: 'Samyuktha_(actress)', img: '' },
-      { id: 'krithishetty', name: 'Krithi Shetty', category: 'Actress', initials: 'KS', wiki: 'Krithi_Shetty', img: '' },
-      { id: 'meenakshi', name: 'Meenakshi Chaudhary', category: 'Actress', initials: 'MC', wiki: 'Meenakshi_Chaudhary', img: '' },
-      { id: 'bhagyashri', name: 'Bhagyashri Borse', category: 'Actress', initials: 'BB', wiki: 'Bhagyashri_Borse', img: '' },
-      { id: 'faria', name: 'Faria Abdullah', category: 'Actress', initials: 'FA', wiki: 'Faria_Abdullah', img: '' },
-      { id: 'srinidhi', name: 'Srinidhi Shetty', category: 'Actress', initials: 'SS', wiki: 'Srinidhi_Shetty', img: '' },
-      { id: 'kayadu', name: 'Kayadu Lohar', category: 'Actress', initials: 'KL', wiki: 'Kayadu_Lohar', img: '' },
-      { id: 'vaishnavi', name: 'Vaishnavi Chaitanya', category: 'Actress', initials: 'VC', wiki: 'Vaishnavi_Chaitanya', img: '' },
-      { id: 'nabha', name: 'Nabha Natesh', category: 'Actress', initials: 'NN', wiki: 'Nabha_Natesh', img: '' },
-      { id: 'priyankamohan', name: 'Priyanka Arul Mohan', category: 'Actress', initials: 'PM', wiki: 'Priyanka_Arul_Mohan', img: '' },
-      { id: 'malavika', name: 'Malavika Mohanan', category: 'Actress', initials: 'MM', wiki: 'Malavika_Mohanan', img: '' },
-      { id: 'ramyakrishnan', name: 'Ramya Krishnan', category: 'Actress', initials: 'RK', wiki: 'Ramya_Krishnan', img: '' },
-      { id: 'bhumika', name: 'Bhumika Chawla', category: 'Actress', initials: 'BC', wiki: 'Bhumika_Chawla', img: '' },
-      { id: 'trisha', name: 'Trisha Krishnan', category: 'Actress', initials: 'TK', wiki: 'Trisha_Krishnan', img: '' },
-      { id: 'shriya', name: 'Shriya Saran', category: 'Actress', initials: 'SS', wiki: 'Shriya_Saran', img: '' },
-      { id: 'genelia', name: 'Genelia Deshmukh', category: 'Actress', initials: 'GD', wiki: 'Genelia_D%27Souza', img: '' },
-
-      // COMEDIANS
-      { id: 'brahmanandam', name: 'Brahmanandam', category: 'Comedian', initials: 'BR', wiki: 'Brahmanandam', img: '' },
-      { id: 'ali', name: 'Ali', category: 'Comedian', initials: 'AL', wiki: 'Ali_(actor)', img: '' },
-      { id: 'msnarayana', name: 'M. S. Narayana', category: 'Comedian', initials: 'MN', wiki: 'M._S._Narayana', img: '' },
-      { id: 'dharmavarapu', name: 'Dharmavarapu Subramanyam', category: 'Comedian', initials: 'DS', wiki: 'Dharmavarapu_Subramanyam', img: '' },
-      { id: 'kotasrinivasa', name: 'Kota Srinivasa Rao', category: 'Comedian', initials: 'KS', wiki: 'Kota_Srinivasa_Rao', img: '' },
-      { id: 'tanikella', name: 'Tanikella Bharani', category: 'Comedian', initials: 'TB', wiki: 'Tanikella_Bharani', img: '' },
-      { id: 'jayaprakash', name: 'Jaya Prakash Reddy', category: 'Comedian', initials: 'JP', wiki: 'Jaya_Prakash_Reddy', img: '' },
-      { id: 'sunil', name: 'Sunil', category: 'Comedian', initials: 'SN', wiki: 'Sunil_(actor)', img: '' },
-      { id: 'vennelakishore', name: 'Vennela Kishore', category: 'Comedian', initials: 'VK', wiki: 'Vennela_Kishore', img: '' },
-      { id: 'priyadarshi', name: 'Priyadarshi', category: 'Comedian', initials: 'PD', wiki: 'Priyadarshi_Pulikonda', img: '' },
-      { id: 'rahulramakrishna', name: 'Rahul Ramakrishna', category: 'Comedian', initials: 'RR', wiki: 'Rahul_Ramakrishna', img: '' },
-      { id: 'satyadev', name: 'Satyadev', category: 'Comedian', initials: 'SD', wiki: 'Satyadev_Kancharana', img: '' },
-      { id: 'srinivasareddy', name: 'Srinivasa Reddy', category: 'Comedian', initials: 'SR', wiki: 'Srinivasa_Reddy', img: '' },
-      { id: 'prudviraj', name: 'Prudhvi Raj', category: 'Comedian', initials: 'PR', wiki: 'Prudhvi_Raj', img: '' },
-      { id: 'raghubabu', name: 'Raghu Babu', category: 'Comedian', initials: 'RB', wiki: 'Raghu_Babu', img: '' },
-      { id: 'brahmaji', name: 'Brahmaji', category: 'Comedian', initials: 'BM', wiki: 'Brahmaji', img: '' },
-      { id: 'raoramesh', name: 'Rao Ramesh', category: 'Comedian', initials: 'RR', wiki: 'Rao_Ramesh', img: '' },
-      { id: 'satya', name: 'Satya', category: 'Comedian', initials: 'ST', wiki: 'Satya_(actor)', img: '' },
-      { id: 'harsha', name: 'Harsha Chemudu', category: 'Comedian', initials: 'HC', wiki: 'Viva_Harsha', img: '' },
-
-      // MUSIC DIRECTORS
-      { id: 'dsp', name: 'Devi Sri Prasad', category: 'Music', initials: 'DP', wiki: 'Devi_Sri_Prasad', img: '' },
-      { id: 'thaman', name: 'Thaman S', category: 'Music', initials: 'TH', wiki: 'Thaman_S', img: '' },
-      { id: 'anirudh', name: 'Anirudh Ravichander', category: 'Music', initials: 'AR', wiki: 'Anirudh_Ravichander', img: '' },
-      { id: 'mickey', name: 'Mickey J. Meyer', category: 'Music', initials: 'MJ', wiki: 'Mickey_J._Meyer', img: '' },
-      { id: 'arrahman', name: 'A. R. Rahman', category: 'Music', initials: 'AR', wiki: 'A._R._Rahman', img: '' },
-      { id: 'harris', name: 'Harris Jayaraj', category: 'Music', initials: 'HJ', wiki: 'Harris_Jayaraj', img: '' },
-      { id: 'yuvan', name: 'Yuvan Shankar Raja', category: 'Music', initials: 'YS', wiki: 'Yuvan_Shankar_Raja', img: '' },
-      { id: 'hesham', name: 'Hesham Abdul Wahab', category: 'Music', initials: 'HW', wiki: 'Hesham_Abdul_Wahab', img: '' },
-      { id: 'bheems', name: 'Bheems Ceciroleo', category: 'Music', initials: 'BC', wiki: 'Bheems_Ceciroleo', img: '' },
-      { id: 'viveksagar', name: 'Vivek Sagar', category: 'Music', initials: 'VS', wiki: 'Vivek_Sagar', img: '' },
-      { id: 'gowrahari', name: 'GowraHari', category: 'Music', initials: 'GH', wiki: 'GowraHari', img: '' },
-      { id: 'harshavardhan', name: 'Harshavardhan Rameshwar', category: 'Music', initials: 'HR', wiki: 'Harshavardhan_Rameshwar', img: '' },
-      { id: 'ravibasrur', name: 'Ravi Basrur', category: 'Music', initials: 'RB', wiki: 'Ravi_Basrur', img: '' },
-      { id: 'santhosh', name: 'Santhosh Narayanan', category: 'Music', initials: 'SN', wiki: 'Santhosh_Narayanan', img: '' },
-      { id: 'keeravani', name: 'M. M. Keeravani', category: 'Music', initials: 'MK', wiki: 'M._M._Keeravani', img: '' },
-      { id: 'manisharma', name: 'Mani Sharma', category: 'Music', initials: 'MS', wiki: 'Mani_Sharma', img: '' },
+      // HEROES
+      { id: 'prabhas', name: 'Prabhas', initials: 'PB', wiki: 'Prabhas', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0sWOMwefwKLY01n9wQNH0NU4G_isNRPk-Ariq8LpuvA&s=10' },
+      { id: 'mahesh', name: 'Mahesh Babu', initials: 'MB', wiki: 'Mahesh_Babu', img: '' },
+      { id: 'ramcharan', name: 'Ram Charan', initials: 'RC', wiki: 'Ram_Charan', img: '' },
+      { id: 'ntr', name: 'NTR Jr', initials: 'NT', wiki: 'N._T._Rama_Rao_Jr.', img: '' },
+      { id: 'pawankalyan', name: 'Pawan Kalyan', initials: 'PK', wiki: 'Pawan_Kalyan', img: '' },
+      { id: 'alluarjun', name: 'Allu Arjun', initials: 'AA', wiki: 'Allu_Arjun', img: '' },
+      { id: 'nani', name: 'Nani', initials: 'NN', wiki: 'Nani_(actor)', img: '' },
+      { id: 'raviteja', name: 'Ravi Teja', initials: 'RT', wiki: 'Ravi_Teja', img: '' },
+      { id: 'rana', name: 'Rana', initials: 'RN', wiki: 'Rana_Daggubati', img: '' },
+      { id: 'chiranjeevi', name: 'Chiranjeevi', initials: 'CH', wiki: 'Chiranjeevi', img: '' },
+      { id: 'venkatesh', name: 'Venkatesh', initials: 'VK', wiki: 'Venkatesh_(actor)', img: '' },
+      { id: 'balakrishna', name: 'Balakrishna', initials: 'BK', wiki: 'Nandamuri_Balakrishna', img: '' },
+      { id: 'nagarjuna', name: 'Nagarjuna', initials: 'NG', wiki: 'Nagarjuna_(actor)', img: '' },
+      { id: 'nagachaitanya', name: 'Naga Chaithanya', initials: 'NC', wiki: 'Naga_Chaitanya', img: '' },
+      { id: 'nithin', name: 'Nithin', initials: 'NT', wiki: 'Nithiin', img: '' },
+      { id: 'rampothineni', name: 'Ram Pothineni', initials: 'RP', wiki: 'Ram_Pothineni', img: '' },
+      { id: 'vijay', name: 'Vijay Devarkonda', initials: 'VD', wiki: 'Vijay_Deverakonda', img: '' },
+      { id: 'sharwanand', name: 'Sarwanandh', initials: 'SW', wiki: 'Sharwanand', img: '' },
+      { id: 'gopichand', name: 'Gopichandh', initials: 'GC', wiki: 'Gopichand_(actor)', img: '' },
+      { id: 'allarinaresh', name: 'Allari Naresh', initials: 'AN', wiki: 'Allari_Naresh', img: '' },
+      { id: 'kalyanram', name: 'Kalyan Ram', initials: 'KR', wiki: 'Nandamuri_Kalyan_Ram', img: '' },
+      { id: 'varuntej', name: 'Varun Tej', initials: 'VT', wiki: 'Varun_Tej', img: '' },
+      { id: 'dharamtej', name: 'Dharam Tej', initials: 'DT', wiki: 'Sai_Durgha_Tej', img: '' },
+      { id: 'sesh', name: 'Sesh', initials: 'AS', wiki: 'Adivi_Sesh', img: '' },
+      { id: 'sundeepkishan', name: 'Sundeep Kishan', initials: 'SK', wiki: 'Sundeep_Kishan', img: '' },
+      { id: 'akhil', name: 'Akhil', initials: 'AK', wiki: 'Akhil_Akkineni', img: '' },
+      { id: 'naveen', name: 'Naveen Polishetty', initials: 'NP', wiki: 'Naveen_Polishetty', img: '' },
 
       // DIRECTORS
-      { id: 'rajamouli', name: 'S. S. Rajamouli', category: 'Director', initials: 'SR', wiki: 'S._S._Rajamouli', img: '' },
-      { id: 'sukumar', name: 'Sukumar', category: 'Director', initials: 'SK', wiki: 'Sukumar', img: '' },
-      { id: 'sandeep', name: 'Sandeep Reddy Vanga', category: 'Director', initials: 'SV', wiki: 'Sandeep_Reddy_Vanga', img: '' },
-      { id: 'trivikram', name: 'Trivikram Srinivas', category: 'Director', initials: 'TS', wiki: 'Trivikram_Srinivas', img: '' },
-      { id: 'nagashwin', name: 'Nag Ashwin', category: 'Director', initials: 'NA', wiki: 'Nag_Ashwin', img: '' },
-      { id: 'prashanthneel', name: 'Prashanth Neel', category: 'Director', initials: 'PN', wiki: 'Prashanth_Neel', img: '' },
-      { id: 'boyapati', name: 'Boyapati Srinu', category: 'Director', initials: 'BS', wiki: 'Boyapati_Srinu', img: '' },
-      { id: 'koratala', name: 'Koratala Siva', category: 'Director', initials: 'KS', wiki: 'Koratala_Siva', img: '' },
-      { id: 'rgv', name: 'Ram Gopal Varma', category: 'Director', initials: 'RG', wiki: 'Ram_Gopal_Varma', img: '' },
-      { id: 'puri', name: 'Puri Jagannadh', category: 'Director', initials: 'PJ', wiki: 'Puri_Jagannadh', img: '' },
-      { id: 'vvvinayak', name: 'V. V. Vinayak', category: 'Director', initials: 'VV', wiki: 'V._V._Vinayak', img: '' },
-      { id: 'sekharkammula', name: 'Sekhar Kammula', category: 'Director', initials: 'SK', wiki: 'Sekhar_Kammula', img: '' },
-      { id: 'srinuvaitla', name: 'Srinu Vaitla', category: 'Director', initials: 'SV', wiki: 'Srinu_Vaitla', img: '' },
-      { id: 'anilravipudi', name: 'Anil Ravipudi', category: 'Director', initials: 'AR', wiki: 'Anil_Ravipudi', img: '' },
-      { id: 'harishshankar', name: 'Harish Shankar', category: 'Director', initials: 'HS', wiki: 'Harish_Shankar', img: '' },
-      { id: 'buchibabu', name: 'Buchi Babu Sana', category: 'Director', initials: 'BB', wiki: 'Buchi_Babu_Sana', img: '' },
-      { id: 'gowtam', name: 'Gowtam Tinnanuri', category: 'Director', initials: 'GT', wiki: 'Gowtam_Tinnanuri', img: '' },
-      { id: 'tharun', name: 'Tharun Bhascker', category: 'Director', initials: 'TB', wiki: 'Tharun_Bhascker_Dhaassyam', img: '' },
-      { id: 'vivekathreya', name: 'Vivek Athreya', category: 'Director', initials: 'VA', wiki: 'Vivek_Athreya', img: '' },
-      { id: 'shivanirvana', name: 'Shiva Nirvana', category: 'Director', initials: 'SN', wiki: 'Shiva_Nirvana', img: '' },
-      { id: 'venkyatluri', name: 'Venky Atluri', category: 'Director', initials: 'VA', wiki: 'Venky_Atluri', img: '' },
-      { id: 'venkykudumula', name: 'Venky Kudumula', category: 'Director', initials: 'VK', wiki: 'Venky_Kudumula', img: '' },
-      { id: 'chandoo', name: 'Chandoo Mondeti', category: 'Director', initials: 'CM', wiki: 'Chandoo_Mondeti', img: '' },
-      { id: 'prasanthvarma', name: 'Prasanth Varma', category: 'Director', initials: 'PV', wiki: 'Prasanth_Varma', img: '' },
-      { id: 'maruthi', name: 'Maruthi', category: 'Director', initials: 'MR', wiki: 'Maruthi_(director)', img: '' },
-      { id: 'gopichandmalineni', name: 'Gopichand Malineni', category: 'Director', initials: 'GM', wiki: 'Gopichand_Malineni', img: '' },
-      { id: 'surenderreddy', name: 'Surender Reddy', category: 'Director', initials: 'SR', wiki: 'Surender_Reddy', img: '' },
-      { id: 'hanu', name: 'Hanu Raghavapudi', category: 'Director', initials: 'HR', wiki: 'Hanu_Raghavapudi', img: '' },
-      { id: 'parasuram', name: 'Parasuram Petla', category: 'Director', initials: 'PP', wiki: 'Parasuram_(director)', img: '' },
-      { id: 'bobby', name: 'K. S. Ravindra', category: 'Director', initials: 'KR', wiki: 'Bobby_Kolli', img: '' },
-      { id: 'nandinireddy', name: 'B. V. Nandini Reddy', category: 'Director', initials: 'NR', wiki: 'B._V._Nandini_Reddy', img: '' },
-      { id: 'devakatta', name: 'Deva Katta', category: 'Director', initials: 'DK', wiki: 'Deva_Katta', img: '' },
-      { id: 'praveensattaru', name: 'Praveen Sattaru', category: 'Director', initials: 'PS', wiki: 'Praveen_Sattaru', img: '' },
-      { id: 'sudheervarma', name: 'Sudheer Varma', category: 'Director', initials: 'SV', wiki: 'Sudheer_Varma', img: '' },
-      { id: 'vikramkkumar', name: 'Vikram K. Kumar', category: 'Director', initials: 'VK', wiki: 'Vikram_Kumar', img: '' },
-      { id: 'indraganti', name: 'Mohana Krishna Indraganti', category: 'Director', initials: 'MI', wiki: 'Mohana_Krishna_Indraganti', img: '' },
-      { id: 'yeleti', name: 'Chandra Sekhar Yeleti', category: 'Director', initials: 'CY', wiki: 'Chandra_Sekhar_Yeleti', img: '' },
-      { id: 'srikanthodela', name: 'Srikanth Odela', category: 'Director', initials: 'SO', wiki: 'Srikanth_Odela', img: '' },
-      { id: 'shouryuv', name: 'Shouryuv', category: 'Director', initials: 'SH', wiki: 'Shouryuv', img: '' },
-      { id: 'sailesh', name: 'Sailesh Kolanu', category: 'Director', initials: 'SK', wiki: 'Sailesh_Kolanu', img: '' },
-      { id: 'vassishta', name: 'Vassishta', category: 'Director', initials: 'VS', wiki: 'Vassishta', img: '' },
-      { id: 'sandeepraj', name: 'Sandeep Raj', category: 'Director', initials: 'SR', wiki: 'Sandeep_Raj', img: '' },
-      { id: 'venkateshmaha', name: 'Venkatesh Maha', category: 'Director', initials: 'VM', wiki: 'Venkatesh_Maha', img: '' },
-      { id: 'kalyanshankar', name: 'Kalyan Shankar', category: 'Director', initials: 'KS', wiki: 'Kalyan_Shankar', img: '' },
-      { id: 'anudeep', name: 'K. V. Anudeep', category: 'Director', initials: 'KA', wiki: 'K._V._Anudeep', img: '' },
-      { id: 'riteshrana', name: 'Ritesh Rana', category: 'Director', initials: 'RR', wiki: 'Ritesh_Rana', img: '' },
-      { id: 'karthikdandu', name: 'Karthik Varma Dandu', category: 'Director', initials: 'KD', wiki: 'Karthik_Varma_Dandu', img: '' },
-      { id: 'venuyeldandi', name: 'Venu Yeldandi', category: 'Director', initials: 'VY', wiki: 'Venu_Yeldandi', img: '' },
-      { id: 'pavansadineni', name: 'Pavan Sadineni', category: 'Director', initials: 'PS', wiki: 'Pavan_Sadineni', img: '' },
-      { id: 'sagarkchandra', name: 'Sagar K Chandra', category: 'Director', initials: 'SC', wiki: 'Sagar_K_Chandra', img: '' },
-      { id: 'sujeeth', name: 'Sujeeth', category: 'Director', initials: 'SJ', wiki: 'Sujeeth', img: '' },
-      { id: 'meherramesh', name: 'Meher Ramesh', category: 'Director', initials: 'MR', wiki: 'Meher_Ramesh', img: '' },
-      { id: 'hasithgoli', name: 'Hasith Goli', category: 'Director', initials: 'HG', wiki: 'Hasith_Goli', img: '' },
-      { id: 'kishoretirumala', name: 'Kishore Tirumala', category: 'Director', initials: 'KT', wiki: 'Kishore_Tirumala', img: '' }
+      { id: 'rajamouli', name: 'SS Rajamouli', initials: 'SR', wiki: 'S._S._Rajamouli', img: '' },
+      { id: 'sukumar', name: 'Sukumar', initials: 'SK', wiki: 'Sukumar', img: '' },
+      { id: 'trivikram', name: 'Trivikram', initials: 'TV', wiki: 'Trivikram_Srinivas', img: '' },
+      { id: 'puri', name: 'Puri Jagannadh', initials: 'PJ', wiki: 'Puri_Jagannadh', img: '' },
+      { id: 'koratala', name: 'Koratala Siva', initials: 'KS', wiki: 'Koratala_Siva', img: '' },
+      { id: 'sekharkammula', name: 'Shekar Kamula', initials: 'SK', wiki: 'Sekhar_Kammula', img: '' },
+      { id: 'vamsipaidipally', name: 'Vamsi Paidapalli', initials: 'VP', wiki: 'Vamsi_Paidipally', img: '' },
+      { id: 'bobby', name: 'Bobby Kolli', initials: 'BK', wiki: 'Bobby_Kolli', img: '' },
+      { id: 'anilravipudi', name: 'Anil Ravipudi', initials: 'AR', wiki: 'Anil_Ravipudi', img: '' },
+      { id: 'vvvinayak', name: 'VV Vinayak', initials: 'VV', wiki: 'V._V._Vinayak', img: '' },
+
+      // HEROINES
+      { id: 'samantha', name: 'Samantha', initials: 'SM', wiki: 'Samantha_Ruth_Prabhu', img: '' },
+      { id: 'kajal', name: 'Kajal', initials: 'KJ', wiki: 'Kajal_Aggarwal', img: '' },
+      { id: 'anushka', name: 'Anushka', initials: 'AN', wiki: 'Anushka_Shetty', img: '' },
+      { id: 'tamannaah', name: 'Thamanna', initials: 'TM', wiki: 'Tamannaah_Bhatia', img: '' },
+      { id: 'pooja', name: 'Pooja Hegde', initials: 'PH', wiki: 'Pooja_Hegde', img: '' },
+      { id: 'shrutihaasan', name: 'Sruthi Hassan', initials: 'SH', wiki: 'Shruti_Haasan', img: '' },
+      { id: 'trisha', name: 'Trisha', initials: 'TR', wiki: 'Trisha_Krishnan', img: '' },
+      { id: 'rashmika', name: 'Rashmika', initials: 'RM', wiki: 'Rashmika_Mandanna', img: '' },
+      { id: 'ileana', name: 'Illeana', initials: 'IL', wiki: 'Ileana_D%27Cruz', img: '' },
+      { id: 'nayanthara', name: 'Nayantara', initials: 'NY', wiki: 'Nayanthara', img: '' },
+      { id: 'nivetha', name: 'Nivetha Thomas', initials: 'NT', wiki: 'Nivetha_Thomas', img: '' },
+      { id: 'nithyamenen', name: 'Nithya Menon', initials: 'NM', wiki: 'Nithya_Menen', img: '' },
+      { id: 'sreeleela', name: 'Sree Leela', initials: 'SL', wiki: 'Sreeleela', img: '' },
+      { id: 'shriya', name: 'Sriya Saran', initials: 'SS', wiki: 'Shriya_Saran', img: '' },
+      { id: 'lavanya', name: 'Lavanya Tripati', initials: 'LT', wiki: 'Lavanya_Tripathi', img: '' },
+
+      // COMEDIANS & CHARACTER ARTISTS
+      { id: 'brahmanandam', name: 'Bramanandham', initials: 'BR', wiki: 'Brahmanandam', img: '' },
+      { id: 'sunil', name: 'Sunil', initials: 'SN', wiki: 'Sunil_(actor)', img: '' },
+      { id: 'ali', name: 'Ali', initials: 'AL', wiki: 'Ali_(actor)', img: '' },
+      { id: 'satya', name: 'Satya', initials: 'ST', wiki: 'Satya_(actor)', img: '' },
+      { id: 'vennelakishore', name: 'Vennela Kishore', initials: 'VK', wiki: 'Vennela_Kishore', img: '' },
+      { id: 'venumadhav', name: 'Venu Madav', initials: 'VM', wiki: 'Venu_Madhav_(actor)', img: '' },
+      { id: 'msnarayana', name: 'MS Narayana', initials: 'MN', wiki: 'M._S._Narayana', img: '' },
+      { id: 'saptagiri', name: 'Saptagiri', initials: 'SG', wiki: 'Saptagiri', img: '' },
+      { id: 'jayaprakash', name: 'Jaya Prakash', initials: 'JP', wiki: 'Jaya_Prakash_Reddy', img: '' },
+      { id: 'kotasrinivasa', name: 'Kota Srinivas Rao', initials: 'KS', wiki: 'Kota_Srinivasa_Rao', img: '' },
+      { id: 'jagapathibabu', name: 'Jagapathi Babu', initials: 'JB', wiki: 'Jagapathi_Babu', img: '' },
+      { id: 'srikanth', name: 'Srikanth', initials: 'SK', wiki: 'Srikanth_(Telugu_actor)', img: '' },
+      { id: 'raoramesh', name: 'Rao Ramesh', initials: 'RR', wiki: 'Rao_Ramesh', img: '' }
     ];
 
     const getCardById = (id) => CARDS.find(c => c.id === id);
@@ -899,8 +767,7 @@
       doc: null,
       saving: false,
       lastMoveSeq: 0,
-      lastAcceptedSeq: 0,
-      lastTimeoutHandledDeadline: 0
+      lastAcceptedSeq: 0
     };
 
     const state = {
@@ -913,13 +780,10 @@
       turnDir: 1,        // 1 = forward, -1 = reverse (flips after full circle for 3–8 players)
       turnsInRound: 0,
       status: 'lobby',   // 'lobby' | 'playing' | 'ended'
-      options: { handSize: 6, timerSec: TURN_DURATION_SEC },
+      options: { handSize: 6 },
       winnerId: null,
       selectedCardId: null,
       pendingVote: null, // { proposerId, proposerName, cardId, tableCardId, movie, votes: {} }
-      turnDeadline: 0,
-      timerInterval: null,
-      timerSeconds: TURN_DURATION_SEC,
       moveSeq: 0,
       acceptedSeq: 0,
       lastMoveSummary: '',
@@ -1001,7 +865,7 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         const now = audioCtx.currentTime;
-        const map = { match: [523, 784], error: [220, 165], draw: [392, 330], timeout: [300, 220] };
+        const map = { match: [523, 784], error: [220, 165], draw: [392, 330] };
         const [f1, f2] = map[type] || [440, 440];
         osc.frequency.setValueAtTime(f1, now);
         osc.frequency.exponentialRampToValueAtTime(f2, now + 0.14);
@@ -1049,7 +913,6 @@
       state.turnsInRound = count;
       state.turnIndex = (fromIdx + dir + n) % n;
       state.stats.totalTurns = (state.stats.totalTurns || 0) + 1;
-      state.turnDeadline = Date.now() + TURN_DURATION_SEC * 1000;
     }
 
     function setRoomUrl(code) {
@@ -1088,7 +951,7 @@
           rev: (roomCtx.doc && roomCtx.doc.rev) || 0,
           hostId: (roomCtx.doc && roomCtx.doc.hostId) || myId,
           status: state.status,
-          options: { handSize: state.options.handSize, timerSec: TURN_DURATION_SEC },
+          options: { handSize: state.options.handSize },
           players: currentPlayers,
           deck: state.deck,
           discardPile: state.discardPile,
@@ -1098,7 +961,6 @@
           turnDir: state.turnDir,
           turnsInRound: state.turnsInRound,
           pendingVote: state.pendingVote ? { ...state.pendingVote, votes: { ...(state.pendingVote.votes || {}) } } : null,
-          turnDeadline: state.turnDeadline,
           winnerId: state.winnerId,
           moveSeq: state.moveSeq,
           acceptedSeq: state.acceptedSeq,
@@ -1124,8 +986,7 @@
 
       state.status = data.status || 'lobby';
       state.options = {
-        handSize: Number(data.options?.handSize) || 6,
-        timerSec: TURN_DURATION_SEC
+        handSize: Number(data.options?.handSize) || 6
       };
       state.players = Array.isArray(data.players) ? data.players.map(p => ({ id: p.id, name: p.name, hand: p.hand || [] })) : [];
       state.deck = Array.isArray(data.deck) ? data.deck : [];
@@ -1136,7 +997,6 @@
       state.turnDir = Number(data.turnDir) === -1 ? -1 : 1;
       state.turnsInRound = Number(data.turnsInRound) || 0;
       state.pendingVote = data.pendingVote || null;
-      state.turnDeadline = Number(data.turnDeadline) || 0;
       state.winnerId = data.winnerId || null;
       state.stats = data.stats || { accepted: 0, penalties: 0, totalTurns: 0 };
       state.history = Array.isArray(data.history) ? data.history : [];
@@ -1160,64 +1020,12 @@
         lobbyEl.classList.add('hidden');
         endEl.classList.add('hidden');
         endEl.classList.remove('flex');
-        startClockFromDeadline();
       } else if (state.status === 'ended') {
-        stopClock();
         closeVoteModal();
         const winner = state.players.find(p => p.id === state.winnerId) || state.players[0];
         if (winner) showWinnerModal(winner);
       } else {
-        stopClock();
         closeVoteModal();
-      }
-    }
-
-    function stopClock() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-    }
-
-    function startClockFromDeadline() {
-      stopClock();
-      const tick = () => {
-        if (state.status !== 'playing') {
-          stopClock();
-          return;
-        }
-        const rem = Math.max(0, Math.ceil((state.turnDeadline - Date.now()) / 1000));
-        state.timerSeconds = rem;
-        updateTimerUI();
-
-        // Auto-pass turn when 30s timer completes (no Skip button)
-        if (rem <= 0 && !state.pendingVote && !roomCtx.saving && state.turnDeadline > 0 && roomCtx.lastTimeoutHandledDeadline !== state.turnDeadline) {
-          if (isMyTurn() || (isHost() && Date.now() - state.turnDeadline > 1200)) {
-            roomCtx.lastTimeoutHandledDeadline = state.turnDeadline;
-            handleAutoTimeoutPass();
-          }
-        }
-      };
-      tick();
-      state.timerInterval = setInterval(tick, 400);
-    }
-
-    function updateTimerUI() {
-      const s = state.timerSeconds;
-      const numEl = document.getElementById('timerNumeric');
-      const barEl = document.getElementById('timerBar');
-      numEl.textContent = `${s}s`;
-      barEl.style.width = `${Math.min(100, (s / TURN_DURATION_SEC) * 100)}%`;
-
-      if (s > 15) {
-        numEl.className = 'font-display font-bold text-sm text-emerald-400 w-7 text-center';
-        barEl.className = 'h-full bg-emerald-400 transition-all duration-300';
-      } else if (s > 7) {
-        numEl.className = 'font-display font-bold text-sm text-amber-400 w-7 text-center';
-        barEl.className = 'h-full bg-amber-400 transition-all duration-300';
-      } else {
-        numEl.className = 'font-display font-bold text-sm text-red-400 w-7 text-center animate-pulse';
-        barEl.className = 'h-full bg-red-500 transition-all duration-300';
       }
     }
 
@@ -1296,7 +1104,7 @@
         rev: 0,
         hostId: myId,
         status: 'lobby',
-        options: { handSize: 6, timerSec: TURN_DURATION_SEC },
+        options: { handSize: 6 },
         players: [{ id: myId, name, hand: [] }],
         deck: [],
         discardPile: [],
@@ -1306,7 +1114,6 @@
         turnDir: 1,
         turnsInRound: 0,
         pendingVote: null,
-        turnDeadline: 0,
         winnerId: null,
         moveSeq: 0,
         acceptedSeq: 0,
@@ -1373,7 +1180,6 @@
       state.pendingVote = null;
       state.status = 'playing';
       state.winnerId = null;
-      state.turnDeadline = Date.now() + TURN_DURATION_SEC * 1000;
       state.stats = { accepted: 0, penalties: 0, totalTurns: 1 };
       state.history = [];
       state.acceptedSeq = 0;
@@ -1383,7 +1189,6 @@
       await syncRoomState();
       document.getElementById('lobbyScreen').classList.add('hidden');
       renderGame(false);
-      startClockFromDeadline();
     }
 
     function refillDeckIfNeeded() {
@@ -1406,18 +1211,13 @@
       const { playable = false, isCenter = false, compact = false, animateDrop = false, onClick = null } = opts;
       const el = document.createElement('div');
       const sizeClasses = compact ? 'w-28 h-40 p-1.5' : isCenter ? 'w-32 h-44 sm:w-44 sm:h-60 p-2' : 'w-28 h-44 sm:w-36 sm:h-52 p-2';
-      el.className = `tfi-card cat-${card.category} ${sizeClasses} flex flex-col justify-between gap-1.5 shrink-0 ${playable ? 'playable cursor-pointer' : ''} ${animateDrop ? 'card-accepted-drop' : ''}`;
+      el.className = `tfi-card ${sizeClasses} flex flex-col justify-between gap-1.5 shrink-0 ${playable ? 'playable cursor-pointer' : ''} ${animateDrop ? 'card-accepted-drop' : ''}`;
 
       const imgUrl = getCardImageUrl(card);
       el.innerHTML = `
         <div class="film-strip-left"></div>
         <div class="film-strip-right"></div>
-        <div class="flex items-center justify-between gap-1 px-1 z-10">
-          <span class="cat-badge text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md truncate">
-            ${card.category === 'Music' ? 'Music Dir' : card.category}
-          </span>
-        </div>
-        <div class="portrait-frame mx-0.5">
+        <div class="portrait-frame mx-0.5 mt-0.5">
           <img data-photo-id="${card.id}" src="${imgUrl}" alt="${card.name}" loading="lazy"
             class="portrait-img ${imgUrl ? 'opacity-100' : 'opacity-0'}"
             onerror="this.classList.remove('opacity-100'); this.classList.add('opacity-0'); if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
@@ -1426,7 +1226,7 @@
           </div>
           ${!compact ? '<button type="button" class="inspect-btn" title="Zoom card">&#128269;</button>' : ''}
         </div>
-        <div class="text-center px-1 z-10">
+        <div class="text-center px-1 z-10 pb-0.5">
           <div class="font-display font-bold text-white leading-tight truncate ${isCenter ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs'}">${card.name}</div>
         </div>
       `;
@@ -1559,8 +1359,7 @@
         <div class="w-40 h-52 rounded-2xl overflow-hidden border border-amber-400/45 bg-zinc-900 mb-3">
           ${imgUrl ? `<img src="${imgUrl}" alt="${card.name}" class="w-full h-full object-cover object-top" />` : `<div class="w-full h-full flex items-center justify-center font-display font-bold text-2xl text-amber-300">${card.initials}</div>`}
         </div>
-        <h3 class="font-display font-bold text-xl text-white mb-2">${card.name}</h3>
-        <span class="cat-badge text-xs font-bold uppercase px-3 py-1 rounded-full">${card.category === 'Music' ? 'Music Director' : card.category}</span>
+        <h3 class="font-display font-bold text-xl text-white">${card.name}</h3>
       `;
       const modal = document.getElementById('inspectModal');
       modal.classList.remove('hidden');
@@ -1716,7 +1515,6 @@
           if (proposer && proposer.hand.length === 0) {
             state.status = 'ended';
             state.winnerId = proposer.id;
-            stopClock();
           } else {
             advanceTurn(proposerIdx);
           }
@@ -1756,8 +1554,6 @@
       if (state.status === 'ended') {
         const winner = state.players.find(p => p.id === state.winnerId);
         if (winner) showWinnerModal(winner);
-      } else {
-        startClockFromDeadline();
       }
     }
 
@@ -1780,28 +1576,6 @@
       playSfx('draw');
       await syncRoomState();
       renderGame(false);
-      startClockFromDeadline();
-    }
-
-    async function handleAutoTimeoutPass() {
-      if (state.status !== 'playing' || state.pendingVote || roomCtx.saving) return;
-      const timedOut = state.players[state.turnIndex];
-      if (!timedOut) return;
-      closeVerifyModal();
-      state.history.push({
-        player: timedOut.name,
-        cardName: 'Time up (30s)',
-        movie: '',
-        status: 'timeout',
-        label: 'Auto-Pass'
-      });
-      advanceTurn(state.turnIndex);
-      state.moveSeq++;
-      state.lastMoveSummary = `⏱️ <strong>${timedOut.name}</strong> ran out of time (30s). Turn passed automatically.`;
-      playSfx('timeout');
-      await syncRoomState();
-      renderGame(false);
-      startClockFromDeadline();
     }
 
     function showWinnerModal(winner) {
