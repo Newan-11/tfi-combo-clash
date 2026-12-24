@@ -546,7 +546,7 @@
         <li><strong class="text-amber-400">3.</strong> On your turn, pick a card and enter a connecting TFI movie name.</li>
         <li><strong class="text-amber-400">4.</strong> Other players vote to <strong>Accept</strong> or <strong>Reject</strong>. Every Reject adds <strong>+1 penalty card</strong> to the proposer.</li>
         <li><strong class="text-amber-400">5.</strong> For 3–8 players, the turn order reverses after every full circle!</li>
-        <li><strong class="text-amber-400">6.</strong> First player to finish all their cards wins!</li>
+        <li><strong class="text-amber-400">6.</strong> First player to finish all their cards wins, and the Host can restart the round directly.</li>
       </ul>
       <div class="mt-6 flex justify-end">
         <button id="gotItRulesBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-sm">Got it!</button>
@@ -574,9 +574,12 @@
           <div class="text-[10px] text-zinc-400 uppercase">Turns</div>
         </div>
       </div>
-      <button id="playAgainBtn" type="button" class="hidden w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm mb-2">
-        Play Again (Host)
+      <button id="playAgainBtn" type="button" class="hidden w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-display font-bold text-sm mb-2 disabled:opacity-60">
+        Restart Round (Host)
       </button>
+      <div id="endWaitingNote" class="hidden text-xs text-amber-300/90 py-2 mb-2">
+        Waiting for the Host to restart the round...
+      </div>
       <button id="backToLobbyBtn" type="button" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 font-semibold text-xs">
         Back to Room Lobby
       </button>
@@ -1196,13 +1199,16 @@
       applyRemoteRoomDoc(updated);
     }
 
-    async function startMatchAsHost() {
-      if (!isHost() || !roomCtx.doc) return;
-      const players = (roomCtx.doc.players || []).slice(0, 8);
+    async function startMatchAsHost(isRestart = false) {
+      if (!isHost() || !roomCtx.doc || roomCtx.saving) return;
+      const players = (roomCtx.doc.players || state.players || []).slice(0, 8);
       if (players.length < 2) return;
 
       const handSize = Number(state.options.handSize) || 6;
       const { hands, deck } = dealUniqueDeck(players.length, handSize);
+
+      closeVerifyModal();
+      closeVoteModal();
 
       state.players = players.map((p, idx) => ({ id: p.id, name: p.name, hand: hands[idx] }));
       state.deck = deck;
@@ -1218,11 +1224,19 @@
       state.stats = { accepted: 0, penalties: 0, totalTurns: 1 };
       state.history = [];
       state.acceptedSeq = 0;
+      roomCtx.lastAcceptedSeq = 0;
       state.moveSeq = (roomCtx.doc.moveSeq || 0) + 1;
-      state.lastMoveSummary = `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
+      roomCtx.lastMoveSeq = state.moveSeq;
+      state.lastMoveSummary = isRestart
+        ? `🔄 Round restarted by <strong>${roomCtx.name || 'Host'}</strong>!`
+        : `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
 
       await syncRoomState();
       document.getElementById('lobbyScreen').classList.add('hidden');
+      const endEl = document.getElementById('endModal');
+      endEl.classList.add('hidden');
+      endEl.classList.remove('flex');
+      setToast(state.lastMoveSummary, 'neutral');
       renderGame(false);
     }
 
@@ -1614,11 +1628,17 @@
     }
 
     function showWinnerModal(winner) {
+      const host = isHost();
       document.getElementById('endTitle').textContent = `${winner.name} Wins!`;
       document.getElementById('statMovies').textContent = state.stats.accepted || 0;
       document.getElementById('statRejects').textContent = state.stats.penalties || 0;
       document.getElementById('statTurns').textContent = state.stats.totalTurns || 0;
-      document.getElementById('playAgainBtn').classList.toggle('hidden', !isHost());
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const waitingNote = document.getElementById('endWaitingNote');
+      playAgainBtn.classList.toggle('hidden', !host);
+      playAgainBtn.disabled = roomCtx.saving;
+      playAgainBtn.textContent = roomCtx.saving ? 'Restarting...' : 'Restart Round (Host)';
+      waitingNote.classList.toggle('hidden', host);
       const modal = document.getElementById('endModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1643,7 +1663,7 @@
       await syncRoomState();
     });
 
-    document.getElementById('startGameBtn').addEventListener('click', startMatchAsHost);
+    document.getElementById('startGameBtn').addEventListener('click', () => startMatchAsHost(false));
     document.getElementById('openLobbyBtn').addEventListener('click', () => {
       renderLobbyUI();
       document.getElementById('lobbyScreen').classList.remove('hidden');
@@ -1672,10 +1692,16 @@
     document.getElementById('closeInspectBtn').addEventListener('click', () => { inspectModal.classList.add('hidden'); inspectModal.classList.remove('flex'); });
 
     document.getElementById('playAgainBtn').addEventListener('click', async () => {
-      if (!isHost()) return;
-      state.status = 'lobby';
-      await syncRoomState();
-      await startMatchAsHost();
+      if (!isHost() || roomCtx.saving) return;
+      const btn = document.getElementById('playAgainBtn');
+      btn.disabled = true;
+      btn.textContent = 'Restarting...';
+      try {
+        await startMatchAsHost(true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Restart Round (Host)';
+      }
     });
     document.getElementById('backToLobbyBtn').addEventListener('click', () => {
       document.getElementById('endModal').classList.add('hidden');
@@ -1718,3 +1744,4 @@
   </script>
 </body>
 </html>
+```
