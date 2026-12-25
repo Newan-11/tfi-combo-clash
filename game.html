@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-screen editable background image layer */
     .bg-stage {
       position: fixed;
       inset: 0;
@@ -68,12 +67,13 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
+    /* Lighter blur for smoother performance with 3-8 players on mobile */
     .glass-panel {
-      background: rgba(14, 14, 20, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(14, 14, 20, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.85);
     }
 
     .tfi-card {
@@ -82,15 +82,15 @@
       border-radius: 16px;
       border: 1.5px solid rgba(245, 197, 66, 0.38);
       box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.9), 0 0 18px -6px rgba(245, 197, 66, 0.22);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
       user-select: none;
+      will-change: transform;
     }
 
     .tfi-card.playable:hover {
       transform: translateY(-10px) scale(1.04);
       z-index: 20;
       border-color: var(--gold);
-      box-shadow: 0 20px 38px -10px rgba(0, 0, 0, 0.95), 0 0 30px -2px rgba(245, 197, 66, 0.38);
     }
 
     .tfi-card.playable:active {
@@ -135,11 +135,7 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .tfi-card.playable:hover .portrait-img {
-      transform: scale(1.06);
+      transition: opacity 0.25s ease;
     }
 
     .inspect-btn {
@@ -160,12 +156,10 @@
       cursor: pointer;
     }
 
-    /* Card placement animation onto previous table card when accepted */
     @keyframes cardDropOnTable {
       0% {
         opacity: 0;
-        transform: translateY(-70px) scale(1.18) rotate(-6deg);
-        box-shadow: 0 25px 60px rgba(245, 197, 66, 0.55);
+        transform: translateY(-60px) scale(1.14) rotate(-5deg);
       }
       65% {
         opacity: 1;
@@ -178,7 +172,7 @@
     }
 
     .card-accepted-drop {
-      animation: cardDropOnTable 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cardDropOnTable 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .card-stack-under {
@@ -210,9 +204,6 @@
 </head>
 <body class="flex flex-col min-h-[100dvh] justify-between">
 
-  <!-- ========================================================= -->
-  <!-- EDITABLE BACKGROUND IMAGE (CHANGE src TO ANY IMAGE URL)   -->
-  <!-- ========================================================= -->
   <div class="bg-stage" aria-hidden="true">
     <img
       id="gameBgImage"
@@ -222,10 +213,8 @@
   </div>
   <div class="bg-scrim" aria-hidden="true"></div>
 
-  <!-- ========================================================= -->
-  <!-- 1. ROOM LOBBY / NAME MODAL (ONLINE MULTIPLAYER)           -->
-  <!-- ========================================================= -->
-  <div id="lobbyScreen" class="fixed inset-0 z-50 bg-[#050507]/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+  <!-- 1. ROOM LOBBY / NAME MODAL -->
+  <div id="lobbyScreen" class="fixed inset-0 z-50 bg-[#050507]/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-7 border border-amber-400/35 my-auto">
       <div class="flex flex-col items-center text-center mb-5">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/50 flex items-center justify-center mb-2.5 shadow-lg shadow-amber-500/10">
@@ -237,17 +226,15 @@
         <h1 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
           Peak <span class="text-amber-400">TFI Showdown</span>
         </h1>
-        <p class="text-xs text-zinc-300 mt-1">Real-time 2–8 Player Rooms • Spectator Mode • Group Accept/Reject Voting</p>
+        <p class="text-xs text-zinc-300 mt-1">Real-time 2–8 Player Rooms • First Accept Wins • Spectator Mode</p>
       </div>
 
-      <!-- Player Name -->
       <div class="mb-4">
         <label for="lobbyNameInput" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Your Name</label>
         <input id="lobbyNameInput" type="text" maxlength="18" placeholder="Enter your name"
           class="w-full px-4 py-3 rounded-2xl bg-zinc-900/90 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white" />
       </div>
 
-      <!-- Create or Join Room -->
       <div id="lobbyEntryActions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
         <button id="lobbyCreateRoomBtn" type="button"
           class="min-h-[48px] rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-zinc-950 font-display font-bold text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
@@ -263,7 +250,6 @@
         </div>
       </div>
 
-      <!-- Active Room Card -->
       <div id="lobbyRoomPanel" class="hidden rounded-2xl bg-zinc-950/80 border border-amber-400/35 p-4 mb-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -282,7 +268,6 @@
           </div>
         </div>
 
-        <!-- Synced Players -->
         <div>
           <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
             Joined Players (<span id="lobbyPlayerCount">0</span>/8)
@@ -290,7 +275,6 @@
           <div id="lobbySyncedPlayers" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Host-Only Options -->
         <div id="lobbyHostOptions" class="pt-2 border-t border-white/10">
           <label class="flex flex-col gap-1 text-xs text-zinc-300 max-w-xs">
             <span class="text-[10px] uppercase tracking-wider text-zinc-400">Cards / Player</span>
@@ -307,6 +291,10 @@
           class="hidden w-full min-h-[54px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-extrabold text-base tracking-wide transition shadow-lg shadow-emerald-500/25">
           START GAME FOR ALL PLAYERS
         </button>
+        <button id="lobbyRematchBtn" type="button"
+          class="hidden w-full min-h-[54px] rounded-2xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-display font-extrabold text-base tracking-wide transition shadow-lg shadow-amber-500/25 disabled:opacity-60">
+          REMATCH ALL PLAYERS (HOST)
+        </button>
         <div id="lobbyWaitingNote" class="hidden text-center text-xs text-amber-300/90 py-1">
           Waiting for the Host to start the match...
         </div>
@@ -316,9 +304,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 2. TOP BAR & PLAYERS SCOREBOARD                           -->
-  <!-- ========================================================= -->
+  <!-- 2. TOP BAR & PLAYERS SCOREBOARD -->
   <header class="w-full glass-panel border-b border-white/10 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -372,9 +358,7 @@
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- 3. MAIN GAME ARENA                                        -->
-  <!-- ========================================================= -->
+  <!-- 3. MAIN GAME ARENA -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col justify-between gap-3">
     <section class="flex-1 flex flex-col items-center justify-center gap-3 my-1">
       <div id="comboToast" class="w-full max-w-2xl min-h-[50px] glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-center text-center border border-amber-400/25 transition-all duration-300">
@@ -415,7 +399,6 @@
       </div>
     </section>
 
-    <!-- Player Hand (Hidden for Spectators) -->
     <section id="handSection" class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5 border border-white/10">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -429,7 +412,6 @@
       <div id="playerHand" class="custom-scroll flex items-center gap-3 overflow-x-auto pb-2 pt-3 px-1 min-h-[210px] sm:min-h-[234px]"></div>
     </section>
 
-    <!-- Sequential Play History -->
     <section class="glass-panel rounded-2xl p-3 sm:p-4 border border-white/10">
       <div class="flex items-center justify-between mb-2">
         <h3 class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-amber-300">
@@ -443,10 +425,8 @@
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 4. MOVIE ENTRY MODAL (PROPOSER)                           -->
-  <!-- ========================================================= -->
-  <div id="verifyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+  <!-- 4. MOVIE ENTRY MODAL -->
+  <div id="verifyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-amber-400/45 relative my-auto">
       <button id="closeVerifyBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-lg">&times;</button>
 
@@ -455,7 +435,7 @@
           🎬 Movie Request
         </span>
         <h3 class="font-display font-bold text-lg sm:text-xl text-white">Enter the Connecting TFI Movie</h3>
-        <p class="text-xs text-zinc-300 mt-1">All other players will vote to Accept or Reject.</p>
+        <p class="text-xs text-zinc-300 mt-1">Sent to all other players — if any single player accepts, it plays immediately.</p>
       </div>
 
       <div class="flex items-center justify-center gap-3 sm:gap-6 mb-4">
@@ -481,10 +461,8 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 4B. GROUP VOTE REQUEST MODAL (TWO CARDS + ACCEPT/REJECT)  -->
-  <!-- ========================================================= -->
-  <div id="voteModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+  <!-- 4B. GROUP VOTE REQUEST MODAL -->
+  <div id="voteModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-amber-400/45 relative my-auto">
       <div class="text-center mb-4">
         <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 mb-2">
@@ -492,9 +470,9 @@
         </span>
         <h3 id="voteTitle" class="font-display font-bold text-lg sm:text-xl text-white">Movie Check</h3>
         <p id="voteMovieBadge" class="mt-2 inline-block px-4 py-1.5 rounded-full bg-zinc-900 border border-amber-400/45 text-amber-300 font-display font-bold text-sm"></p>
+        <p class="text-[11px] text-zinc-400 mt-1.5">Any single Accept finalizes &amp; plays the card immediately.</p>
       </div>
 
-      <!-- Both Table Card and Chosen Card shown -->
       <div class="flex items-center justify-center gap-3 sm:gap-6 mb-4">
         <div class="flex flex-col items-center gap-1">
           <span class="text-[10px] uppercase tracking-wider text-zinc-400">On Table</span>
@@ -508,10 +486,10 @@
       </div>
 
       <div id="voteActionsRow" class="grid grid-cols-2 gap-3 mb-3">
-        <button id="acceptVoteBtn" type="button" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-extrabold text-sm transition">
+        <button id="acceptVoteBtn" type="button" class="py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-extrabold text-sm transition disabled:opacity-60">
           ✅ Accept
         </button>
-        <button id="rejectVoteBtn" type="button" class="py-3 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-display font-extrabold text-sm transition">
+        <button id="rejectVoteBtn" type="button" class="py-3 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-display font-extrabold text-sm transition disabled:opacity-60">
           ❌ Reject (+1 Penalty)
         </button>
       </div>
@@ -524,10 +502,8 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 5. CARD INSPECT / RULES / WINNER MODALS                   -->
-  <!-- ========================================================= -->
-  <div id="inspectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+  <!-- 5. CARD INSPECT / RULES / WINNER MODALS -->
+  <div id="inspectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-sm w-full p-5 border border-amber-400/45 relative">
       <button id="closeInspectBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-zinc-800/90 text-zinc-200 flex items-center justify-center text-lg">&times;</button>
       <div id="inspectContent" class="flex flex-col items-center text-center"></div>
@@ -542,11 +518,11 @@
       </div>
       <ul class="space-y-2.5 text-sm text-zinc-200 leading-relaxed">
         <li><strong class="text-amber-400">1.</strong> Every player gets unique TFI cards with no duplicates.</li>
-        <li><strong class="text-amber-400">2.</strong> Anyone joining after the Host starts the match enters as a <strong>Spectator</strong> and cannot play or vote.</li>
+        <li><strong class="text-amber-400">2.</strong> Anyone joining after the Host starts enters as a <strong>Spectator</strong> and cannot play or vote.</li>
         <li><strong class="text-amber-400">3.</strong> On your turn, pick a card and enter a connecting TFI movie name.</li>
-        <li><strong class="text-amber-400">4.</strong> Other players vote to <strong>Accept</strong> or <strong>Reject</strong>. Every Reject adds <strong>+1 penalty card</strong> to the proposer.</li>
-        <li><strong class="text-amber-400">5.</strong> For 3–8 players, the turn order reverses after every full circle!</li>
-        <li><strong class="text-amber-400">6.</strong> First player to finish all their cards wins, and the Host can restart the round directly.</li>
+        <li><strong class="text-amber-400">4.</strong> The request goes to all other players. If <strong>any single player accepts</strong>, it is final and the card is played onto the deck immediately.</li>
+        <li><strong class="text-amber-400">5.</strong> If all other players reject, the proposer gets <strong>+1 penalty card</strong> for each reject.</li>
+        <li><strong class="text-amber-400">6.</strong> For 3–8 players, the turn order reverses after every full circle!</li>
       </ul>
       <div class="mt-6 flex justify-end">
         <button id="gotItRulesBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-sm">Got it!</button>
@@ -554,7 +530,7 @@
     </div>
   </div>
 
-  <div id="endModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="endModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-md w-full p-7 border border-amber-400/45 text-center">
       <div class="text-4xl mb-3">🏆</div>
       <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold mb-1">Box Office Winner</div>
@@ -586,9 +562,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- 6. FIREBASE FIRESTORE SYNC BRIDGE (UNCHANGED KEYS)        -->
-  <!-- ========================================================= -->
+  <!-- 6. FIREBASE FIRESTORE SYNC BRIDGE (WITH ATOMIC TRANSACTIONS) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
@@ -597,6 +571,7 @@
       getDoc,
       setDoc,
       onSnapshot,
+      runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -630,6 +605,34 @@
         lastWrittenRev = rev;
         await setDoc(doc(db, "rooms", code), payload, { merge: true });
         return payload;
+      },
+
+      async transactRoom(roomCode, updaterFn) {
+        const code = String(roomCode || "").trim().toUpperCase();
+        if (!code) return null;
+        const ref = doc(db, "rooms", code);
+        let resultData = null;
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists()) return;
+          const current = snap.data();
+          const next = updaterFn(current);
+          if (!next) {
+            resultData = current;
+            return;
+          }
+          const rev = (current.rev || 0) + 1;
+          const payload = {
+            ...next,
+            rev,
+            roomCode: code,
+            updatedAt: serverTimestamp()
+          };
+          lastWrittenRev = rev;
+          tx.set(ref, payload);
+          resultData = payload;
+        });
+        return resultData;
       },
 
       async loadRoom(roomCode) {
@@ -668,15 +671,8 @@
     }
   </script>
 
-  <!-- ========================================================= -->
-  <!-- 7. DECK, EDITABLE IMAGES, VOTING & MULTIPLAYER ENGINE     -->
-  <!-- ========================================================= -->
+  <!-- 7. DECK, IMAGES, ATOMIC VOTING & OPTIMIZED RENDER ENGINE -->
   <script>
-    // =========================================================
-    // EDITABLE INDIVIDUAL CARD IMAGE URLs
-    // Paste any direct image URL inside '' to override a photo.
-    // Leave '' to auto-load the Wikipedia portrait for that card.
-    // =========================================================
     const CARDS = [
       // HEROES
       { id: 'prabhas', name: 'Prabhas', initials: 'PB', wiki: 'Prabhas', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0sWOMwefwKLY01n9wQNH0NU4G_isNRPk-Ariq8LpuvA&s=10' },
@@ -706,7 +702,6 @@
       { id: 'sundeepkishan', name: 'Sundeep Kishan', initials: 'SK', wiki: 'Sundeep_Kishan', img: '' },
       { id: 'akhil', name: 'Akhil', initials: 'AK', wiki: 'Akhil_Akkineni', img: '' },
       { id: 'naveen', name: 'Naveen Polishetty', initials: 'NP', wiki: 'Naveen_Polishetty', img: '' },
-
       // DIRECTORS
       { id: 'rajamouli', name: 'SS Rajamouli', initials: 'SR', wiki: 'S._S._Rajamouli', img: '' },
       { id: 'sukumar', name: 'Sukumar', initials: 'SK', wiki: 'Sukumar', img: '' },
@@ -718,7 +713,6 @@
       { id: 'bobby', name: 'Bobby Kolli', initials: 'BK', wiki: 'Bobby_Kolli', img: '' },
       { id: 'anilravipudi', name: 'Anil Ravipudi', initials: 'AR', wiki: 'Anil_Ravipudi', img: '' },
       { id: 'vvvinayak', name: 'VV Vinayak', initials: 'VV', wiki: 'V._V._Vinayak', img: '' },
-
       // HEROINES
       { id: 'samantha', name: 'Samantha', initials: 'SM', wiki: 'Samantha_Ruth_Prabhu', img: '' },
       { id: 'kajal', name: 'Kajal', initials: 'KJ', wiki: 'Kajal_Aggarwal', img: '' },
@@ -735,7 +729,6 @@
       { id: 'sreeleela', name: 'Sree Leela', initials: 'SL', wiki: 'Sreeleela', img: '' },
       { id: 'shriya', name: 'Sriya Saran', initials: 'SS', wiki: 'Shriya_Saran', img: '' },
       { id: 'lavanya', name: 'Lavanya Tripati', initials: 'LT', wiki: 'Lavanya_Tripathi', img: '' },
-
       // COMEDIANS & CHARACTER ARTISTS
       { id: 'brahmanandam', name: 'Bramanandham', initials: 'BR', wiki: 'Brahmanandam', img: '' },
       { id: 'sunil', name: 'Sunil', initials: 'SN', wiki: 'Sunil_(actor)', img: '' },
@@ -750,8 +743,6 @@
       { id: 'jagapathibabu', name: 'Jagapathi Babu', initials: 'JB', wiki: 'Jagapathi_Babu', img: '' },
       { id: 'srikanth', name: 'Srikanth', initials: 'SK', wiki: 'Srikanth_(Telugu_actor)', img: '' },
       { id: 'raoramesh', name: 'Rao Ramesh', initials: 'RR', wiki: 'Rao_Ramesh', img: '' },
-
-      // ADDITIONAL SUPPORTING & COMEDIANS
       { id: 'prakashraj', name: 'Prakash Raj', initials: 'PR', wiki: 'Prakash_Raj', img: '' },
       { id: 'ramyakrishna', name: 'Ramya Krishna', initials: 'RK', wiki: 'Ramya_Krishnan', img: '' },
       { id: 'jayasudha', name: 'Jaya Sudha', initials: 'JS', wiki: 'Jayasudha', img: '' },
@@ -775,7 +766,6 @@
       { id: 'priyadarshi', name: 'Priyadarshi', initials: 'PD', wiki: 'Priyadarshi_Pulikonda', img: '' },
       { id: 'rahulramakrishna', name: 'Rahul Ramakrishna', initials: 'RR', wiki: 'Rahul_Ramakrishna', img: '' },
       { id: 'surekhavani', name: 'Surekha Vani', initials: 'SV', wiki: 'Surekha_Vani', img: '' },
-
       // MUSIC DIRECTORS
       { id: 'dsp', name: 'DSP', initials: 'DP', wiki: 'Devi_Sri_Prasad', img: '' },
       { id: 'thaman', name: 'Thaman SS', initials: 'TH', wiki: 'Thaman_S', img: '' },
@@ -789,7 +779,6 @@
 
     const getCardById = (id) => CARDS.find(c => c.id === id);
 
-    // Identity persisted per browser
     const myId = (() => {
       let id = localStorage.getItem('tfi_player_id');
       if (!id) {
@@ -808,25 +797,33 @@
       lastAcceptedSeq: 0
     };
 
+    // DOM diff signatures to prevent laggy full rebuilds on every snapshot
+    const renderCache = {
+      handSig: '',
+      centerSig: '',
+      historySig: '',
+      voteModalSig: ''
+    };
+
     const state = {
-      players: [], // { id, name, hand: [] }
+      players: [],
       deck: [],
       discardPile: [],
       centerCard: null,
       prevCenterCard: null,
       turnIndex: 0,
-      turnDir: 1,        // 1 = forward, -1 = reverse (flips after full circle for 3–8 players)
+      turnDir: 1,
       turnsInRound: 0,
-      status: 'lobby',   // 'lobby' | 'playing' | 'ended'
+      status: 'lobby',
       options: { handSize: 6 },
       winnerId: null,
       selectedCardId: null,
-      pendingVote: null, // { proposerId, proposerName, cardId, tableCardId, movie, votes: {} }
+      pendingVote: null,
       moveSeq: 0,
       acceptedSeq: 0,
       lastMoveSummary: '',
       stats: { accepted: 0, penalties: 0, totalTurns: 0 },
-      history: []        // { seq, player, cardName, movie, status }
+      history: []
     };
 
     let soundEnabled = true;
@@ -866,12 +863,6 @@
       } catch {} finally {
         pendingPhotoFetches.delete(card.id);
       }
-    }
-
-    function prefetchAllPortraits() {
-      CARDS.forEach((card, idx) => {
-        if (!getCardImageUrl(card)) setTimeout(() => fetchPortraitForCard(card), Math.min(idx * 45, 4500));
-      });
     }
 
     function fisherYatesShuffle(arr) {
@@ -934,23 +925,25 @@
       return !!(cur && cur.id === myId);
     }
 
-    // Advance turn, reversing order after every full circle when 3–8 players are playing
-    function advanceTurn(fromIdx = state.turnIndex) {
-      const n = state.players.length;
-      if (n <= 0) return;
-
-      let dir = state.turnDir || 1;
-      let count = (state.turnsInRound || 0) + 1;
-
+    function computeNextTurn(obj, fromIdx) {
+      const n = obj.players.length;
+      if (n <= 0) return obj;
+      let dir = Number(obj.turnDir) === -1 ? -1 : 1;
+      let count = (Number(obj.turnsInRound) || 0) + 1;
       if (n >= 3 && count >= n) {
         dir = dir * -1;
         count = 0;
       }
+      obj.turnDir = dir;
+      obj.turnsInRound = count;
+      obj.turnIndex = (fromIdx + dir + n) % n;
+      obj.stats = obj.stats || { accepted: 0, penalties: 0, totalTurns: 0 };
+      obj.stats.totalTurns = (obj.stats.totalTurns || 0) + 1;
+      return obj;
+    }
 
-      state.turnDir = dir;
-      state.turnsInRound = count;
-      state.turnIndex = (fromIdx + dir + n) % n;
-      state.stats.totalTurns = (state.stats.totalTurns || 0) + 1;
+    function advanceTurn(fromIdx = state.turnIndex) {
+      computeNextTurn(state, fromIdx);
     }
 
     function setRoomUrl(code) {
@@ -981,7 +974,7 @@
       if (!roomCtx.code || !window.tfiCloud || !window.tfiCloud.enabled) return;
       roomCtx.saving = true;
       try {
-        const currentPlayers = (roomCtx.doc && Array.isArray(roomCtx.doc.players) && state.status === 'lobby')
+        const currentPlayers = (roomCtx.doc && Array.isArray(roomCtx.doc.players) && (state.status === 'lobby' || state.status === 'ended'))
           ? roomCtx.doc.players
           : state.players.map(p => ({ id: p.id, name: p.name, hand: p.hand || [] }));
 
@@ -1023,9 +1016,7 @@
       roomCtx.code = data.roomCode || roomCtx.code;
 
       state.status = data.status || 'lobby';
-      state.options = {
-        handSize: Number(data.options?.handSize) || 6
-      };
+      state.options = { handSize: Number(data.options?.handSize) || 6 };
       state.players = Array.isArray(data.players) ? data.players.map(p => ({ id: p.id, name: p.name, hand: p.hand || [] })) : [];
       state.deck = Array.isArray(data.deck) ? data.deck : [];
       state.discardPile = Array.isArray(data.discardPile) ? data.discardPile : [];
@@ -1061,7 +1052,7 @@
       } else if (state.status === 'ended') {
         closeVoteModal();
         const winner = state.players.find(p => p.id === state.winnerId) || state.players[0];
-        if (winner) showWinnerModal(winner);
+        if (winner && lobbyEl.classList.contains('hidden')) showWinnerModal(winner);
       } else {
         closeVoteModal();
       }
@@ -1094,7 +1085,7 @@
             ? 'bg-amber-400/20 text-amber-200 border-amber-400/50'
             : 'bg-zinc-900 text-zinc-200 border-white/10'
         }">
-          ${p.name}${p.id === roomCtx.doc.hostId ? ' (Host)' : ''}
+          ${p.name}${p.id === roomCtx.doc.hostId ? ' (Host)' : ''}${p.id === state.winnerId ? ' 🏆' : ''}
         </span>
       `).join('');
 
@@ -1103,28 +1094,49 @@
       handSel.disabled = !host;
 
       const startBtn = document.getElementById('startGameBtn');
+      const rematchBtn = document.getElementById('lobbyRematchBtn');
       const waitNote = document.getElementById('lobbyWaitingNote');
 
+      const isEnded = state.status === 'ended';
       if (host && state.status === 'lobby') {
         startBtn.classList.remove('hidden');
         startBtn.disabled = players.length < 2;
         startBtn.textContent = players.length < 2
           ? 'Waiting for at least 2 players...'
           : `START GAME FOR ALL (${players.length} PLAYERS)`;
+        rematchBtn.classList.add('hidden');
         waitNote.classList.add('hidden');
-      } else if (state.status === 'lobby') {
+      } else if (host && isEnded) {
         startBtn.classList.add('hidden');
+        rematchBtn.classList.remove('hidden');
+        rematchBtn.disabled = players.length < 2 || roomCtx.saving;
+        rematchBtn.textContent = roomCtx.saving
+          ? 'STARTING REMATCH...'
+          : players.length < 2
+            ? 'Waiting for at least 2 players...'
+            : `REMATCH ALL PLAYERS (${players.length})`;
+        waitNote.classList.add('hidden');
+      } else if (state.status === 'lobby' || isEnded) {
+        startBtn.classList.add('hidden');
+        rematchBtn.classList.add('hidden');
+        waitNote.textContent = isEnded
+          ? 'Match finished — waiting for the Host to start a rematch...'
+          : 'Waiting for the Host to start the match...';
         waitNote.classList.remove('hidden');
       } else {
         startBtn.classList.add('hidden');
+        rematchBtn.classList.add('hidden');
         waitNote.classList.add('hidden');
       }
 
-      document.getElementById('lobbyStatusText').textContent = state.status === 'playing' && isSpectator()
-        ? `Match in progress — you are watching as Spectator.`
-        : host
-          ? `You are Host • Share link so friends can join`
-          : `Connected to room ${roomCtx.code}`;
+      const winner = state.players.find(p => p.id === state.winnerId);
+      document.getElementById('lobbyStatusText').textContent = isEnded && winner
+        ? `${winner.name} won the last round — ${host ? 'adjust cards or start a rematch.' : 'waiting for Host rematch.'}`
+        : state.status === 'playing' && isSpectator()
+          ? `Match in progress — you are watching as Spectator.`
+          : host
+            ? `You are Host • Share link so friends can join`
+            : `Connected to room ${roomCtx.code}`;
     }
 
     async function createRoom() {
@@ -1181,7 +1193,6 @@
       roomCtx.code = code;
       setRoomUrl(code);
 
-      // Once game has started, late joiners are strictly Spectators (do not add to players)
       if (existing.status === 'playing' || existing.status === 'ended') {
         window.tfiCloud.subscribeRoom(code, applyRemoteRoomDoc);
         applyRemoteRoomDoc(existing);
@@ -1199,7 +1210,7 @@
       applyRemoteRoomDoc(updated);
     }
 
-    async function startMatchAsHost(isRestart = false) {
+    async function startMatchAsHost(mode = 'start') {
       if (!isHost() || !roomCtx.doc || roomCtx.saving) return;
       const players = (roomCtx.doc.players || state.players || []).slice(0, 8);
       if (players.length < 2) return;
@@ -1227,9 +1238,16 @@
       roomCtx.lastAcceptedSeq = 0;
       state.moveSeq = (roomCtx.doc.moveSeq || 0) + 1;
       roomCtx.lastMoveSeq = state.moveSeq;
-      state.lastMoveSummary = isRestart
-        ? `🔄 Round restarted by <strong>${roomCtx.name || 'Host'}</strong>!`
-        : `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
+      state.lastMoveSummary = mode === 'rematch'
+        ? `⚔️ Rematch started by <strong>${roomCtx.name || 'Host'}</strong>!`
+        : mode === 'restart'
+          ? `🔄 Round restarted by <strong>${roomCtx.name || 'Host'}</strong>!`
+          : `Match started by <strong>${roomCtx.name || 'Host'}</strong>!`;
+
+      // Reset render cache so fresh hands draw immediately
+      renderCache.handSig = '';
+      renderCache.centerSig = '';
+      renderCache.historySig = '';
 
       await syncRoomState();
       document.getElementById('lobbyScreen').classList.add('hidden');
@@ -1238,13 +1256,6 @@
       endEl.classList.remove('flex');
       setToast(state.lastMoveSummary, 'neutral');
       renderGame(false);
-    }
-
-    function refillDeckIfNeeded() {
-      if (!state.deck.length && state.discardPile.length) {
-        state.deck = fisherYatesShuffle(state.discardPile);
-        state.discardPile = [];
-      }
     }
 
     function setToast(html, tone = 'neutral') {
@@ -1317,65 +1328,69 @@
       }
 
       const bar = document.getElementById('playersBar');
-      bar.innerHTML = '';
-      state.players.forEach((p, idx) => {
+      bar.innerHTML = state.players.map((p, idx) => {
         const isActive = idx === state.turnIndex && state.status === 'playing';
-        const chip = document.createElement('div');
-        chip.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl border shrink-0 transition ${
-          isActive ? 'bg-amber-400/20 border-amber-400/70 shadow-lg shadow-amber-500/10' : 'bg-zinc-900/75 border-white/10 opacity-85'
-        }`;
-        chip.innerHTML = `
-          <span class="w-2 h-2 rounded-full ${isActive ? 'bg-amber-400 animate-pulse' : 'bg-zinc-600'}"></span>
-          <span class="text-xs font-semibold text-white">${p.name}${p.id === myId ? ' (You)' : ''}</span>
-          <span class="text-xs font-display font-bold text-amber-300">${(p.hand || []).length}</span>
+        return `
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl border shrink-0 transition ${
+            isActive ? 'bg-amber-400/20 border-amber-400/70' : 'bg-zinc-900/75 border-white/10 opacity-85'
+          }">
+            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-amber-400 animate-pulse' : 'bg-zinc-600'}"></span>
+            <span class="text-xs font-semibold text-white">${p.name}${p.id === myId ? ' (You)' : ''}</span>
+            <span class="text-xs font-display font-bold text-amber-300">${(p.hand || []).length}</span>
+          </div>
         `;
-        bar.appendChild(chip);
-      });
+      }).join('');
 
-      const centerSlot = document.getElementById('centerCardSlot');
-      centerSlot.innerHTML = '';
-      if (prevCard) {
-        const under = createCardElement(prevCard, { isCenter: true });
-        under.classList.add('card-stack-under');
-        centerSlot.appendChild(under);
-      }
-      if (centerCard) {
-        const top = createCardElement(centerCard, { isCenter: true, animateDrop });
-        top.style.position = 'relative';
-        top.style.zIndex = '2';
-        centerSlot.appendChild(top);
+      // Only rebuild center card DOM when card or drop state changes
+      const centerSig = `${state.prevCenterCard || ''}|${state.centerCard || ''}|${animateDrop ? 'drop' : ''}`;
+      if (renderCache.centerSig !== centerSig) {
+        renderCache.centerSig = centerSig;
+        const centerSlot = document.getElementById('centerCardSlot');
+        centerSlot.innerHTML = '';
+        if (prevCard) {
+          const under = createCardElement(prevCard, { isCenter: true });
+          under.classList.add('card-stack-under');
+          centerSlot.appendChild(under);
+        }
+        if (centerCard) {
+          const top = createCardElement(centerCard, { isCenter: true, animateDrop });
+          top.style.position = 'relative';
+          top.style.zIndex = '2';
+          centerSlot.appendChild(top);
+        }
       }
 
-      // Sequential play history
-      const histEl = document.getElementById('comboHistory');
-      document.getElementById('historyCount').textContent = `${state.history.length} ${state.history.length === 1 ? 'move' : 'moves'}`;
-      if (!state.history.length) {
-        histEl.innerHTML = '<p class="text-zinc-500 text-center py-2">No moves played yet.</p>';
-      } else {
-        histEl.innerHTML = state.history.map((h, i) => {
-          const badgeClass = h.status === 'accepted'
-            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
-            : h.status === 'rejected'
-              ? 'bg-red-500/15 text-red-300 border-red-400/35'
-              : 'bg-zinc-800 text-zinc-300 border-white/10';
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-zinc-950/65 border border-white/10">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-amber-400 font-display font-bold">#${i + 1}</span>
-                <span class="text-white font-semibold truncate">${h.player}</span>
-                <span class="text-zinc-400">•</span>
-                <span class="text-amber-200 truncate">${h.cardName}</span>
-                ${h.movie ? `<span class="text-zinc-300 truncate">— "${h.movie}"</span>` : ''}
+      // Only rebuild play history when length changes
+      const histSig = `${state.history.length}|${state.history.length ? state.history[state.history.length - 1].label : ''}`;
+      if (renderCache.historySig !== histSig) {
+        renderCache.historySig = histSig;
+        const histEl = document.getElementById('comboHistory');
+        document.getElementById('historyCount').textContent = `${state.history.length} ${state.history.length === 1 ? 'move' : 'moves'}`;
+        if (!state.history.length) {
+          histEl.innerHTML = '<p class="text-zinc-500 text-center py-2">No moves played yet.</p>';
+        } else {
+          histEl.innerHTML = state.history.map((h, i) => {
+            const badgeClass = h.status === 'accepted'
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+              : h.status === 'rejected'
+                ? 'bg-red-500/15 text-red-300 border-red-400/35'
+                : 'bg-zinc-800 text-zinc-300 border-white/10';
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-zinc-950/65 border border-white/10">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-amber-400 font-display font-bold">#${i + 1}</span>
+                  <span class="text-white font-semibold truncate">${h.player}</span>
+                  <span class="text-zinc-400">•</span>
+                  <span class="text-amber-200 truncate">${h.cardName}</span>
+                  ${h.movie ? `<span class="text-zinc-300 truncate">— "${h.movie}"</span>` : ''}
+                </div>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${badgeClass}">${h.label || h.status}</span>
               </div>
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${badgeClass}">${h.label || h.status}</span>
-            </div>
-          `;
-        }).join('');
-        histEl.scrollTop = histEl.scrollHeight;
+            `;
+          }).join('');
+          histEl.scrollTop = histEl.scrollHeight;
+        }
       }
-
-      const handEl = document.getElementById('playerHand');
-      handEl.innerHTML = '';
 
       document.getElementById('playerLabel').textContent = state.pendingVote
         ? `Voting on ${state.pendingVote.proposerName}'s movie...`
@@ -1388,14 +1403,22 @@
       const myHand = myPlayer ? (myPlayer.hand || []) : [];
       document.getElementById('playerCount').textContent = myHand.length;
 
-      myHand.forEach(cardId => {
-        const card = getCardById(cardId);
-        if (!card) return;
-        handEl.appendChild(createCardElement(card, {
-          playable: myTurn && !roomCtx.saving,
-          onClick: openVerifyModal
-        }));
-      });
+      // Only rebuild hand DOM when cards or turn-playability actually change
+      const canPlay = myTurn && !roomCtx.saving;
+      const handSig = `${myHand.join(',')}|${canPlay ? '1' : '0'}`;
+      if (renderCache.handSig !== handSig) {
+        renderCache.handSig = handSig;
+        const handEl = document.getElementById('playerHand');
+        handEl.innerHTML = '';
+        myHand.forEach(cardId => {
+          const card = getCardById(cardId);
+          if (!card) return;
+          handEl.appendChild(createCardElement(card, {
+            playable: canPlay,
+            onClick: openVerifyModal
+          }));
+        });
+      }
 
       document.getElementById('drawDeckBtn').disabled = !myTurn || spec;
       document.getElementById('drawPassBtn').disabled = !myTurn || spec;
@@ -1442,6 +1465,7 @@
     }
 
     function closeVoteModal() {
+      renderCache.voteModalSig = '';
       const modal = document.getElementById('voteModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -1455,36 +1479,42 @@
         return;
       }
 
-      const tableCard = getCardById(pv.tableCardId || state.centerCard);
-      const playedCard = getCardById(pv.cardId);
-      document.getElementById('voteTitle').textContent = `${pv.proposerName} entered a movie`;
-      document.getElementById('voteMovieBadge').textContent = `🎬 "${pv.movie}"`;
-
-      const tSlot = document.getElementById('voteTableCardSlot');
-      const pSlot = document.getElementById('voteCardSlot');
-      tSlot.innerHTML = '';
-      pSlot.innerHTML = '';
-      if (tableCard) tSlot.appendChild(createCardElement(tableCard, { compact: true }));
-      if (playedCard) pSlot.appendChild(createCardElement(playedCard, { compact: true }));
-
       const votes = pv.votes || {};
       const isProposer = pv.proposerId === myId;
       const spec = isSpectator();
       const alreadyVoted = Boolean(votes[myId]);
 
-      document.getElementById('voteActionsRow').classList.toggle('hidden', isProposer || spec || alreadyVoted);
-      document.getElementById('voteSpectatorNote').classList.toggle('hidden', !spec);
+      const sig = `${pv.proposerId}|${pv.cardId}|${pv.movie}|${JSON.stringify(votes)}|${alreadyVoted}`;
+      if (renderCache.voteModalSig !== sig) {
+        renderCache.voteModalSig = sig;
+        const tableCard = getCardById(pv.tableCardId || state.centerCard);
+        const playedCard = getCardById(pv.cardId);
+        document.getElementById('voteTitle').textContent = `${pv.proposerName} entered a movie`;
+        document.getElementById('voteMovieBadge').textContent = `🎬 "${pv.movie}"`;
 
-      const voters = state.players.filter(p => p.id !== pv.proposerId);
-      document.getElementById('voteStatusList').innerHTML = voters.map(p => {
-        const v = votes[p.id];
-        const badge = v === 'accept'
-          ? '<span class="text-emerald-400 font-bold">Accepted</span>'
-          : v === 'reject'
-            ? '<span class="text-red-400 font-bold">Rejected (+1)</span>'
-            : '<span class="text-zinc-500">Pending...</span>';
-        return `<div class="flex items-center justify-between"><span>${p.name}</span>${badge}</div>`;
-      }).join('');
+        const tSlot = document.getElementById('voteTableCardSlot');
+        const pSlot = document.getElementById('voteCardSlot');
+        tSlot.innerHTML = '';
+        pSlot.innerHTML = '';
+        if (tableCard) tSlot.appendChild(createCardElement(tableCard, { compact: true }));
+        if (playedCard) pSlot.appendChild(createCardElement(playedCard, { compact: true }));
+
+        document.getElementById('voteActionsRow').classList.toggle('hidden', isProposer || spec || alreadyVoted);
+        document.getElementById('voteSpectatorNote').classList.toggle('hidden', !spec);
+        document.getElementById('acceptVoteBtn').disabled = false;
+        document.getElementById('rejectVoteBtn').disabled = false;
+
+        const voters = state.players.filter(p => p.id !== pv.proposerId);
+        document.getElementById('voteStatusList').innerHTML = voters.map(p => {
+          const v = votes[p.id];
+          const badge = v === 'accept'
+            ? '<span class="text-emerald-400 font-bold">Accepted</span>'
+            : v === 'reject'
+              ? '<span class="text-red-400 font-bold">Rejected</span>'
+              : '<span class="text-zinc-500">Pending...</span>';
+          return `<div class="flex items-center justify-between"><span>${p.name}</span>${badge}</div>`;
+        }).join('');
+      }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1510,7 +1540,7 @@
         votes: {}
       };
       state.moveSeq++;
-      state.lastMoveSummary = `🗳️ <strong>${me.name}</strong> proposed <strong>"${movie}"</strong> — waiting for group vote.`;
+      state.lastMoveSummary = `🗳️ <strong>${me.name}</strong> proposed <strong>"${movie}"</strong> — waiting for any player to Accept.`;
 
       closeVerifyModal();
       await syncRoomState();
@@ -1518,91 +1548,124 @@
       renderVoteModal();
     }
 
+    // Atomic transaction: FIRST single player to click Accept finalizes & plays the card immediately
     async function castVote(decision) {
-      const pv = state.pendingVote;
-      if (!pv || isSpectator() || pv.proposerId === myId || roomCtx.saving) return;
+      if (!roomCtx.code || isSpectator() || roomCtx.saving) return;
+      const pvLocal = state.pendingVote;
+      if (!pvLocal || pvLocal.proposerId === myId) return;
 
-      pv.votes = { ...(pv.votes || {}), [myId]: decision };
+      document.getElementById('acceptVoteBtn').disabled = true;
+      document.getElementById('rejectVoteBtn').disabled = true;
+      roomCtx.saving = true;
 
-      const voters = state.players.filter(p => p.id !== pv.proposerId);
-      const allVoted = voters.every(p => pv.votes[p.id] === 'accept' || pv.votes[p.id] === 'reject');
-      let triggerDrop = false;
+      let sfxToPlay = null;
+      try {
+        const updated = await window.tfiCloud.transactRoom(roomCtx.code, (docData) => {
+          const pv = docData.pendingVote;
+          if (!pv || docData.status !== 'playing' || pv.proposerId === myId) return null;
 
-      if (allVoted) {
-        const accepts = voters.filter(p => pv.votes[p.id] === 'accept').length;
-        const rejects = voters.filter(p => pv.votes[p.id] === 'reject').length;
-        const proposerIdx = state.players.findIndex(p => p.id === pv.proposerId);
-        const proposer = proposerIdx >= 0 ? state.players[proposerIdx] : null;
-        const cardObj = getCardById(pv.cardId);
+          const players = Array.isArray(docData.players)
+            ? docData.players.map(p => ({ ...p, hand: Array.isArray(p.hand) ? [...p.hand] : [] }))
+            : [];
+          const deck = Array.isArray(docData.deck) ? [...docData.deck] : [];
+          const discardPile = Array.isArray(docData.discardPile) ? [...docData.discardPile] : [];
+          const history = Array.isArray(docData.history) ? [...docData.history] : [];
+          const stats = { accepted: 0, penalties: 0, totalTurns: 0, ...(docData.stats || {}) };
+          const votes = { ...(pv.votes || {}), [myId]: decision };
+          const voters = players.filter(p => p.id !== pv.proposerId);
+          const proposerIdx = players.findIndex(p => p.id === pv.proposerId);
+          const proposer = proposerIdx >= 0 ? players[proposerIdx] : null;
+          const cardObj = getCardById(pv.cardId);
 
-        if (rejects === 0 && accepts > 0) {
-          // Accepted: play card onto table with animation
-          if (proposer) {
-            const cIdx = proposer.hand.indexOf(pv.cardId);
-            if (cIdx > -1) proposer.hand.splice(cIdx, 1);
+          const nextDoc = {
+            ...docData,
+            players,
+            deck,
+            discardPile,
+            history: history.slice(-100),
+            stats
+          };
+
+          // RULE: If ANY single player accepts, it is FINAL and accepted by all immediately
+          if (decision === 'accept') {
+            if (proposer) {
+              const cIdx = proposer.hand.indexOf(pv.cardId);
+              if (cIdx > -1) proposer.hand.splice(cIdx, 1);
+            }
+            if (nextDoc.centerCard) {
+              nextDoc.prevCenterCard = nextDoc.centerCard;
+              nextDoc.discardPile.push(nextDoc.centerCard);
+            }
+            nextDoc.centerCard = pv.cardId;
+            nextDoc.stats.accepted = (nextDoc.stats.accepted || 0) + 1;
+            nextDoc.acceptedSeq = (Number(docData.acceptedSeq) || 0) + 1;
+            const acceptorName = (players.find(p => p.id === myId) || {}).name || 'A player';
+
+            nextDoc.history.push({
+              player: pv.proposerName,
+              cardName: cardObj ? cardObj.name : pv.cardId,
+              movie: pv.movie,
+              status: 'accepted',
+              label: `Accepted (${acceptorName})`
+            });
+            nextDoc.moveSeq = (Number(docData.moveSeq) || 0) + 1;
+            nextDoc.lastMoveSummary = `✅ Accepted by <strong>${acceptorName}</strong>! <strong>${pv.proposerName}</strong> played <strong>${pv.movie}</strong>.`;
+            nextDoc.pendingVote = null;
+
+            if (proposer && proposer.hand.length === 0) {
+              nextDoc.status = 'ended';
+              nextDoc.winnerId = proposer.id;
+            } else {
+              computeNextTurn(nextDoc, proposerIdx);
+            }
+            sfxToPlay = 'match';
+            return nextDoc;
           }
-          if (state.centerCard) {
-            state.prevCenterCard = state.centerCard;
-            state.discardPile.push(state.centerCard);
-          }
-          state.centerCard = pv.cardId;
-          state.stats.accepted++;
-          state.acceptedSeq = (state.acceptedSeq || 0) + 1;
-          roomCtx.lastAcceptedSeq = state.acceptedSeq;
-          triggerDrop = true;
 
-          state.history.push({
-            player: pv.proposerName,
-            cardName: cardObj ? cardObj.name : pv.cardId,
-            movie: pv.movie,
-            status: 'accepted',
-            label: 'Accepted'
-          });
-          state.moveSeq++;
-          state.lastMoveSummary = `✅ Accepted! <strong>${pv.proposerName}</strong> played <strong>${pv.movie}</strong>.`;
-
-          if (proposer && proposer.hand.length === 0) {
-            state.status = 'ended';
-            state.winnerId = proposer.id;
-          } else {
-            advanceTurn(proposerIdx);
+          // Reject vote: only finalize rejection when ALL other players have rejected
+          const allRejected = voters.length > 0 && voters.every(p => votes[p.id] === 'reject');
+          if (!allRejected) {
+            nextDoc.pendingVote = { ...pv, votes };
+            return nextDoc;
           }
-          playSfx('match');
-        } else {
-          // Rejected: add 1 penalty card for EACH player who rejected
+
           let added = 0;
           if (proposer) {
-            for (let i = 0; i < rejects; i++) {
-              refillDeckIfNeeded();
-              if (state.deck.length > 0) {
-                proposer.hand.push(state.deck.pop());
+            for (let i = 0; i < voters.length; i++) {
+              if (!nextDoc.deck.length && nextDoc.discardPile.length) {
+                nextDoc.deck = fisherYatesShuffle(nextDoc.discardPile);
+                nextDoc.discardPile = [];
+              }
+              if (nextDoc.deck.length > 0) {
+                proposer.hand.push(nextDoc.deck.pop());
                 added++;
               }
             }
           }
-          state.stats.penalties += added;
-          state.history.push({
+          nextDoc.stats.penalties = (nextDoc.stats.penalties || 0) + added;
+          nextDoc.history.push({
             player: pv.proposerName,
             cardName: cardObj ? cardObj.name : pv.cardId,
             movie: pv.movie,
             status: 'rejected',
             label: `Rejected (+${added})`
           });
-          state.moveSeq++;
-          state.lastMoveSummary = `❌ Rejected (${rejects})! <strong>${pv.proposerName}</strong> received <strong>+${added}</strong> penalty ${added === 1 ? 'card' : 'cards'}.`;
-          advanceTurn(proposerIdx);
-          playSfx('error');
-        }
+          nextDoc.moveSeq = (Number(docData.moveSeq) || 0) + 1;
+          nextDoc.lastMoveSummary = `❌ Rejected by all! <strong>${pv.proposerName}</strong> received <strong>+${added}</strong> penalty ${added === 1 ? 'card' : 'cards'}.`;
+          nextDoc.pendingVote = null;
+          computeNextTurn(nextDoc, proposerIdx);
+          sfxToPlay = 'error';
+          return nextDoc;
+        });
 
-        state.pendingVote = null;
-      }
-
-      await syncRoomState();
-      renderGame(triggerDrop);
-      renderVoteModal();
-      if (state.status === 'ended') {
-        const winner = state.players.find(p => p.id === state.winnerId);
-        if (winner) showWinnerModal(winner);
+        if (sfxToPlay) playSfx(sfxToPlay);
+        if (updated) applyRemoteRoomDoc(updated);
+      } catch (err) {
+        console.error('Vote transaction failed:', err);
+        document.getElementById('acceptVoteBtn').disabled = false;
+        document.getElementById('rejectVoteBtn').disabled = false;
+      } finally {
+        roomCtx.saving = false;
       }
     }
 
@@ -1610,7 +1673,10 @@
       if (!isMyTurn() || roomCtx.saving) return;
       const me = state.players[state.turnIndex];
       closeVerifyModal();
-      refillDeckIfNeeded();
+      if (!state.deck.length && state.discardPile.length) {
+        state.deck = fisherYatesShuffle(state.discardPile);
+        state.discardPile = [];
+      }
       if (state.deck.length > 0) me.hand.push(state.deck.pop());
       state.history.push({
         player: me.name,
@@ -1663,7 +1729,18 @@
       await syncRoomState();
     });
 
-    document.getElementById('startGameBtn').addEventListener('click', () => startMatchAsHost(false));
+    document.getElementById('startGameBtn').addEventListener('click', () => startMatchAsHost('start'));
+    document.getElementById('lobbyRematchBtn').addEventListener('click', async () => {
+      if (!isHost() || roomCtx.saving) return;
+      const btn = document.getElementById('lobbyRematchBtn');
+      btn.disabled = true;
+      btn.textContent = 'STARTING REMATCH...';
+      try {
+        await startMatchAsHost('rematch');
+      } finally {
+        renderLobbyUI();
+      }
+    });
     document.getElementById('openLobbyBtn').addEventListener('click', () => {
       renderLobbyUI();
       document.getElementById('lobbyScreen').classList.remove('hidden');
@@ -1697,7 +1774,7 @@
       btn.disabled = true;
       btn.textContent = 'Restarting...';
       try {
-        await startMatchAsHost(true);
+        await startMatchAsHost('restart');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Restart Round (Host)';
@@ -1715,7 +1792,6 @@
     };
 
     window.addEventListener('load', async () => {
-      prefetchAllPortraits();
       const params = new URLSearchParams(window.location.search);
       const roomParam = (params.get('room') || '').trim().toUpperCase();
       if (roomParam) {
@@ -1744,4 +1820,4 @@
   </script>
 </body>
 </html>
-```
+
